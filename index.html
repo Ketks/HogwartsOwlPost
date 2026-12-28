@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-house="gryffindor">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A cozy Hogwarts-themed dice roll, owl post letter, and customizable bulletin board app across all four houses." />
+  <title>The Hogwarts Owl Post</title>
+
+  <!-- Fonts: Cinzel (display), Cormorant Garamond (letters), Lora (body) with graceful serif fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Apply saved theme and house before first paint to prevent flashing
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('gryffindor-owl-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+        var savedHouse = localStorage.getItem('hogwarts-owl-house');
+        if (savedHouse === 'gryffindor' || savedHouse === 'hufflepuff' || savedHouse === 'ravenclaw' || savedHouse === 'slytherin') {
+          document.documentElement.setAttribute('data-house', savedHouse);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="">
+  <!-- Ambient floating hearth embers / candlelight sparkles -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="hearth-glow"></div>
+    <div class="hearth-vignette"></div>
+    <canvas id="emberCanvas" class="ember-canvas"></canvas>
+  </div>
+
+  <!-- Top Header -->
+  <header class="site-header">
+    <div class="brand">
+      <div class="brand-crest" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 4L54 12V30C54 45 43.5 55.2 32 60C20.5 55.2 10 45 10 30V12L32 4Z" fill="var(--crest-fill)" stroke="var(--accent)" stroke-width="2.2" />
+          <path d="M32 9L49 15.2V29.8C49 41.8 40.8 49.9 32 54C23.2 49.9 15 41.8 15 29.8V15.2L32 9Z" stroke="var(--accent-soft)" stroke-width="1" opacity="0.65" />
+          <path id="brandCrestGlyph" d="M32 16L35 24.5L44 25L36.8 30.2L39.5 39L32 33.8L24.5 39L27.2 30.2L20 25L29 24.5L32 16Z" fill="var(--accent)" />
+          <path d="M23 44.5C26 42.5 29 41.5 32 41.5C35 41.5 38 42.5 41 44.5" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span id="brandEyebrow" class="brand-eyebrow">Hogwarts Common Room</span>
+        <h1 id="brandTitle" class="brand-title">The Gryffindor Owl Post</h1>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <!-- Account / Cross-Device Sync (Supabase Auth) -->
+      <button
+        id="accountBtn"
+        class="icon-pill-btn"
+        type="button"
+        title="Local-only until signed in. Sign in with email to save and sync progress across devices."
+      >
+        <svg id="accountDefaultIcon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+        <span id="accountBtnLabel" class="btn-label">Sign in</span>
+        <span id="accountModePill" class="count-pill">Local</span>
+        <span id="syncStatusDot" class="sync-dot" aria-hidden="true" hidden></span>
+      </button>
+
+      <!-- House Selector Button -->
+      <button
+        id="houseBtn"
+        class="icon-pill-btn"
+        type="button"
+        title="Visit the Sorting Hat to change house design"
+      >
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l8 4v6c0 5-3.4 7.8-8 9-4.6-1.2-8-4-8-9V7l8-4z" />
+        </svg>
+        <span id="houseBtnLabel" class="btn-label">House</span>
+      </button>
+
+      <!-- Bulletin Board Toggle Button (Same-Page Smooth Train Transition) -->
+      <button
+        id="boardNavBtn"
+        class="icon-pill-btn"
+        type="button"
+        title="Board the Hogwarts Express to your Personal Bulletin Board"
+      >
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <path d="M8 9h8M8 13h5" />
+          <circle cx="12" cy="4" r="1.2" fill="currentColor" stroke="none" />
+        </svg>
+        <span id="boardNavLabel" class="btn-label">Board</span>
+        <span id="boardNavBadge" class="count-pill">0/25</span>
+      </button>
+
+      <!-- Normal Mode: Archive Button (hidden while in Endless Mode or Bulletin Board view) -->
+      <button
+        id="archiveToggleBtn"
+        class="icon-pill-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="lessonArchive"
+        title="View lesson archive"
+      >
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+          <path d="M8 7h8M8 11h6" />
+        </svg>
+        <span class="btn-label">Archive</span>
+        <span id="discoveredBadge" class="count-pill">0/22</span>
+      </button>
+
+      <!-- Unlocked after completing a batch: Switch into Endless Mode from Normal Mode -->
+      <button
+        id="enterEndlessBtn"
+        class="icon-pill-btn"
+        type="button"
+        hidden
+        title="Switch to Endless Mode and track every message you receive"
+      >
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z" />
+        </svg>
+        <span class="btn-label">Endless</span>
+      </button>
+
+      <!-- Endless Mode: Messages Log Button -->
+      <button
+        id="endlessLogBtn"
+        class="icon-pill-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="endlessPanel"
+        hidden
+        title="View every message you received in Endless Mode"
+      >
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h10" />
+        </svg>
+        <span class="btn-label">Messages</span>
+        <span id="endlessCountBadge" class="count-pill">0</span>
+      </button>
+
+      <!-- Endless Mode: Return to Normal Archive Mode (auto-resets to fresh batch) -->
+      <button
+        id="backToNormalBtn"
+        class="icon-pill-btn"
+        type="button"
+        hidden
+        title="Go back to Archive Mode and start a fresh new batch"
+      >
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+        <span class="btn-label">New Archive Batch</span>
+      </button>
+
+      <!-- Theme Toggle -->
+      <button
+        id="themeToggle"
+        class="theme-toggle"
+        type="button"
+        role="switch"
+        aria-checked="true"
+        aria-label="Toggle dark and light common room theme"
+      >
+        <span class="theme-icon sun-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+        </span>
+        <span class="theme-icon moon-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </span>
+        <span class="theme-label" id="themeLabel">Night</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Stage: Dice & Owl Post -->
+  <main id="diceView" class="main-stage">
+    <section class="intro-block">
+      <p class="intro-flourish" aria-hidden="true">✦ &nbsp; <span id="modeBannerText">For quiet evenings &amp; heavy hearts</span> &nbsp; ✦</p>
+      <p id="phtContextLine" class="pht-context-line" aria-live="polite"></p>
+      <p class="intro-copy">
+        Whenever the day feels too heavy and you have no one to talk to, roll the die.
+        An owl will arrive with a lesson and a note meant just for you.
+      </p>
+    </section>
+
+    <!-- 3D Dice Arena -->
+    <section class="dice-arena" aria-label="Magical Dice Roller">
+      <div class="rune-ring rune-ring-outer" aria-hidden="true"></div>
+      <div class="rune-ring rune-ring-inner" aria-hidden="true"></div>
+      <div id="diceAura" class="dice-aura" aria-hidden="true"></div>
+      <div id="diceTrail" class="dice-trail" aria-hidden="true"></div>
+
+      <div class="dice-scene" id="diceScene">
+        <div class="dice-cube" id="diceCube" data-face="1" aria-hidden="true">
+          <!-- Face 1 -->
+          <div class="dice-face face-1">
+            <div class="face-corner tl"></div><div class="face-corner tr"></div>
+            <div class="face-corner bl"></div><div class="face-corner br"></div>
+            <svg class="face-emblem" viewBox="0 0 64 64" fill="none">
+              <path d="M32 8L48 26L32 56L16 26L32 8Z" stroke="currentColor" stroke-width="2.2" fill="currentColor" fill-opacity="0.14" />
+              <path d="M16 26H48M32 8V56" stroke="currentColor" stroke-width="1.3" opacity="0.65" />
+            </svg>
+            <span class="face-numeral">I</span>
+            <span class="face-caption">Stone</span>
+          </div>
+
+          <!-- Face 2 -->
+          <div class="dice-face face-2">
+            <div class="face-corner tl"></div><div class="face-corner tr"></div>
+            <div class="face-corner bl"></div><div class="face-corner br"></div>
+            <svg class="face-emblem" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="19" stroke="currentColor" stroke-width="2.1" fill="currentColor" fill-opacity="0.1" />
+              <path d="M22 38C25 22 39 22 42 38" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M32 13V23M32 41V51M13 32H23M41 32H51" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
+            </svg>
+            <span class="face-numeral">II</span>
+            <span class="face-caption">Chamber</span>
+          </div>
+
+          <!-- Face 3 -->
+          <div class="dice-face face-3">
+            <div class="face-corner tl"></div><div class="face-corner tr"></div>
+            <div class="face-corner bl"></div><div class="face-corner br"></div>
+            <svg class="face-emblem" viewBox="0 0 64 64" fill="none">
+              <path d="M32 11C21 15 15 26 19 38C22 47 30 52 38 51C28 49 24 39 26 28C27.5 20 32 14 38 12C36 11.2 34 11 32 11Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              <path d="M41 20L42.8 25L48 26.8L42.8 28.6L41 33.6L39.2 28.6L34 26.8L39.2 25L41 20Z" fill="currentColor" />
+            </svg>
+            <span class="face-numeral">III</span>
+            <span class="face-caption">Azkaban</span>
+          </div>
+
+          <!-- Face 4 -->
+          <div class="dice-face face-4">
+            <div class="face-corner tl"></div><div class="face-corner tr"></div>
+            <div class="face-corner bl"></div><div class="face-corner br"></div>
+            <svg class="face-emblem" viewBox="0 0 64 64" fill="none">
+              <path d="M32 9C36 17 41 21 38 28C36 32 30 33 28 28C26.5 24 29 19 32 9Z" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+              <path d="M21 33H43L39 45H25L21 33Z" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.12" />
+              <path d="M32 45V53M24 53H40" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+            </svg>
+            <span class="face-numeral">IV</span>
+            <span class="face-caption">Goblet</span>
+          </div>
+
+          <!-- Face 5 -->
+          <div class="dice-face face-5">
+            <div class="face-corner tl"></div><div class="face-corner tr"></div>
+            <div class="face-corner bl"></div><div class="face-corner br"></div>
+            <svg class="face-emblem" viewBox="0 0 64 64" fill="none">
+              <path d="M12 29C19 23 27 25 32 33C37 25 45 23 52 29C45 36 38 39 32 49C26 39 19 36 12 29Z" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.18" stroke-linejoin="round" />
+              <circle cx="32" cy="19" r="3.5" fill="currentColor" />
+            </svg>
+            <span class="face-numeral">V</span>
+            <span class="face-caption">Phoenix</span>
+          </div>
+
+          <!-- Face 6 -->
+          <div class="dice-face face-6">
+            <div class="face-corner tl"></div><div class="face-corner tr"></div>
+            <div class="face-corner bl"></div><div class="face-corner br"></div>
+            <svg class="face-emblem" viewBox="0 0 64 64" fill="none">
+              <path d="M26 12H38M28 12V24L18 45C16.8 47.6 18.7 51 21.6 51H42.4C45.3 51 47.2 47.6 46 45L36 24V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M22.5 39H41.5L45 46C45.6 47.3 44.6 49 43 49H21C19.4 49 18.4 47.3 19 46L22.5 39Z" fill="currentColor" fill-opacity="0.28" />
+            </svg>
+            <span class="face-numeral">VI</span>
+            <span class="face-caption">Prince</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dice-shadow" aria-hidden="true"></div>
+    </section>
+
+    <!-- Status readout & Primary CTA -->
+    <section class="controls-panel">
+      <p id="statusText" class="status-text" aria-live="polite" aria-atomic="true">
+        The owlery is quiet and waiting for your roll.
+      </p>
+
+      <div class="cta-row">
+        <button id="rollBtn" class="roll-btn" type="button">
+          <span class="roll-btn-shimmer" aria-hidden="true"></span>
+          <svg class="roll-btn-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="4" />
+            <circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none" />
+            <circle cx="15.5" cy="8.5" r="1.2" fill="currentColor" stroke="none" />
+            <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none" />
+            <circle cx="8.5" cy="15.5" r="1.2" fill="currentColor" stroke="none" />
+            <circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" stroke="none" />
+          </svg>
+          <span id="rollBtnLabel">Roll the Dice</span>
+        </button>
+      </div>
+
+      <div class="session-meta">
+        <span class="meta-item">Owls received: <strong id="totalRolls">0</strong></span>
+        <span class="meta-dot" aria-hidden="true">•</span>
+        <span class="meta-item" id="lastRollMeta">22 lessons waiting</span>
+      </div>
+    </section>
+
+    <!-- Collapsible Lesson Archive (Normal Mode) -->
+    <section id="lessonArchive" class="archive-panel" hidden aria-label="Hogwarts Lesson Archive">
+      <div class="archive-header">
+        <div>
+          <h2 id="archiveTitle" class="archive-title">Owl Post Archive (Batch 1)</h2>
+          <p class="archive-subtitle">
+            Discover all 22 lessons to unlock a fresh batch or Endless Mode.
+          </p>
+        </div>
+        <button id="archiveCloseBtn" class="archive-close-btn" type="button" aria-label="Close lesson archive">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="archiveGrid" class="archive-grid"></div>
+      <div class="archive-footer">
+        <p class="archive-hint">Click any unlocked lesson to re-read its letter.</p>
+        <button id="resetHistoryBtn" class="subtle-link-btn" type="button">Reset archive</button>
+      </div>
+    </section>
+
+    <!-- Collapsible Endless Mode Messages Log (replaces Archive in Endless Mode) -->
+    <section id="endlessPanel" class="archive-panel" hidden aria-label="Endless Mode Messages">
+      <div class="archive-header">
+        <div>
+          <h2 class="archive-title">Endless Mode Messages</h2>
+          <p class="archive-subtitle">
+            Every letter delivered to you during Endless Mode. Click any note to read it again.
+          </p>
+        </div>
+        <button id="endlessCloseBtn" class="archive-close-btn" type="button" aria-label="Close endless messages log">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <ul id="endlessList" class="endless-list"></ul>
+      <div class="archive-footer">
+        <p class="archive-hint">Your house design can change anytime without losing these messages.</p>
+        <button id="endlessToNormalLink" class="subtle-link-btn" type="button">Return to Archive Mode (resets to new batch)</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Combined Same-Page Bulletin Board View (Smooth Hogwarts Express transition) -->
+  <main id="bulletinView" class="bulletin-stage" hidden aria-label="Personal Bulletin Board">
+    <section class="bulletin-topbar">
+      <div class="bulletin-heading-group">
+        <p class="intro-flourish" aria-hidden="true">✦ &nbsp; Personal Bulletin Board &nbsp; ✦</p>
+        <div class="board-title-row">
+          <h2 id="activeBoardTitle" class="bulletin-title">My Quiet Board</h2>
+          <button id="renameBoardBtn" class="mini-ghost-btn" type="button" title="Rename this bulletin board">
+            Rename
+          </button>
+        </div>
+        <p id="boardCapacityText" class="bulletin-subtitle">0 of 25 envelopes pinned on this board</p>
+      </div>
+
+      <div class="bulletin-top-actions">
+        <button id="typeNoteBtn" class="roll-btn board-primary-btn" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+          </svg>
+          <span>Type a Note</span>
+        </button>
+
+        <button id="backToDiceBtn" class="icon-pill-btn" type="button" title="Board the Hogwarts Express back to the Dice & Owl Post">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+          <span>Back to Dice</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Board Switcher, Board Look & Share-by-File Export/Import -->
+    <section class="bulletin-toolbar">
+      <div class="board-switcher-wrap">
+        <span class="toolbar-label">Boards:</span>
+        <div id="boardTabs" class="board-tabs" role="tablist" aria-label="Switch between bulletin boards"></div>
+      </div>
+
+      <div class="board-tools-right">
+        <div class="board-style-wrap">
+          <span class="toolbar-label">Look:</span>
+          <div id="boardStylePicker" class="board-style-picker" role="group" aria-label="Choose bulletin board background style">
+            <button type="button" class="style-dot style-cork" data-board-style="cork" title="Classic Cork"></button>
+            <button type="button" class="style-dot style-parchment" data-board-style="parchment" title="Warm Parchment"></button>
+            <button type="button" class="style-dot style-linen" data-board-style="linen" title="Night Linen"></button>
+            <button type="button" class="style-dot style-sage" data-board-style="sage" title="Quiet Sage"></button>
+          </div>
+        </div>
+
+        <div class="board-file-actions">
+          <button id="exportBoardBtn" class="mini-ghost-btn" type="button" title="Export this board as a shareable .json file">
+            Export Board
+          </button>
+          <button id="importBoardBtn" class="mini-ghost-btn" type="button" title="Import a shared board .json file">
+            Import Board
+          </button>
+          <input id="importBoardFileInput" type="file" accept=".json,application/json" hidden />
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Board Notice Banner (Appears automatically at 25/25 messages) -->
+    <section id="boardFullBanner" class="board-full-banner" hidden>
+      <div>
+        <h3 class="board-full-title">This board is full (25/25)</h3>
+        <p class="board-full-copy">
+          Create a new bulletin board to keep pinning notes. You can still switch back and open any envelope on this board anytime.
+        </p>
+      </div>
+      <button id="createNewBoardBtn" class="roll-btn board-new-btn" type="button">
+        Create New Board
+      </button>
+    </section>
+
+    <!-- Pinned Envelopes Surface -->
+    <section id="bulletinSurface" class="bulletin-surface" data-board-style="cork">
+      <div id="envelopeGrid" class="envelope-grid"></div>
+    </section>
+
+    <!-- Opt-In Automatic Gmail Notices & Transcripts Card (Completely Her Choice) -->
+    <section class="share-consent-card" aria-labelledby="shareTitle">
+      <div class="share-consent-header">
+        <div>
+          <h3 id="shareTitle" class="share-consent-title">Optional: Automatic Check-Ins &amp; Transcripts</h3>
+          <p class="share-consent-copy">
+            Everything here stays private on this device unless you turn this on. When enabled, opening the site and pinning new board notes will automatically send a notice and board transcript to the other party's Gmail so they know when you might need someone to talk to.
+          </p>
+        </div>
+
+        <label class="share-toggle-label" for="shareConsentToggle">
+          <input id="shareConsentToggle" type="checkbox" class="share-toggle-input" />
+          <span class="share-toggle-track" aria-hidden="true"><span class="share-toggle-thumb"></span></span>
+          <span id="shareConsentStateText" class="share-toggle-text">Keep private</span>
+        </label>
+      </div>
+
+      <div id="shareActionsRow" class="share-actions-row" hidden>
+        <button id="sendNoticeBtn" class="icon-pill-btn" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="M22 6L12 13 2 6" />
+          </svg>
+          <span>Send Visit Notice Now</span>
+        </button>
+
+        <button id="sendTranscriptBtn" class="icon-pill-btn" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <path d="M14 2v6h6M8 13h8M8 17h6" />
+          </svg>
+          <span>Send Board Transcript Now</span>
+        </button>
+
+        <button id="copyTranscriptBtn" class="icon-pill-btn" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          <span id="copyTranscriptLabel">Copy Transcript</span>
+        </button>
+      </div>
+      <p id="shareFeedback" class="share-feedback" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Always remember: courage is not always loud. Sometimes it is just staying until tomorrow. <span aria-hidden="true">✦</span></p>
+  </footer>
+
+  <!-- Supabase Auth & Cross-Device Progress Sync Modal -->
+  <div id="accountModal" class="letter-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle" hidden>
+    <div class="composer-card auth-sync-card">
+      <div class="letter-top-row">
+        <span id="authStatusBadge" class="film-lesson-badge">Local Only</span>
+        <button id="accountCloseX" class="letter-close-x" type="button" aria-label="Close sign in window">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <h2 id="accountModalTitle" class="composer-title">Save &amp; Sync Across Devices</h2>
+      <p id="accountSubtitle" class="composer-subtitle">
+        Currently saving locally on this browser only. Sign in with email (Magic Link / OTP or password) to sync your letters, archive, Endless messages, house, and bulletin boards across devices.
+      </p>
+
+      <!-- Signed-out view -->
+      <div id="authSignedOutView" class="auth-view">
+        <div class="auth-mode-tabs" role="tablist" aria-label="Sign in method">
+          <button id="authTabOtp" class="board-tab-btn is-active" type="button" role="tab" aria-selected="true">Magic Link / OTP</button>
+          <button id="authTabPassword" class="board-tab-btn" type="button" role="tab" aria-selected="false">Email &amp; Password</button>
+        </div>
+
+        <form id="authOtpForm" class="composer-form">
+          <label class="composer-label" for="authOtpEmailInput">Email address</label>
+          <input id="authOtpEmailInput" class="composer-input" type="email" autocomplete="email" placeholder="you@example.com" required />
+
+          <div id="authOtpCodeWrap" class="auth-otp-code-wrap" hidden>
+            <label class="composer-label" for="authOtpCodeInput">6-digit code from email (optional if you click the link)</label>
+            <div class="auth-otp-row">
+              <input id="authOtpCodeInput" class="composer-input" type="text" inputmode="numeric" maxlength="10" placeholder="123456" />
+              <button id="authVerifyOtpBtn" class="mini-ghost-btn" type="button">Verify Code</button>
+            </div>
+          </div>
+
+          <div class="composer-actions auth-actions-row">
+            <button id="authSendOtpBtn" class="close-letter-btn" type="submit">Send Magic Link / Code</button>
+          </div>
+        </form>
+
+        <form id="authPasswordForm" class="composer-form" hidden>
+          <label class="composer-label" for="authEmailInput">Email address</label>
+          <input id="authEmailInput" class="composer-input" type="email" autocomplete="email" placeholder="you@example.com" required />
+
+          <label class="composer-label" for="authPasswordInput">Password (min 6 characters)</label>
+          <input id="authPasswordInput" class="composer-input" type="password" minlength="6" autocomplete="current-password" placeholder="••••••••" required />
+
+          <div class="composer-actions auth-actions-row">
+            <button id="authSignInPasswordBtn" class="close-letter-btn" type="submit">Sign In</button>
+            <button id="authSignUpPasswordBtn" class="completion-btn completion-btn-secondary" type="button">Create Account</button>
+          </div>
+        </form>
+
+        <!-- Shown only if SUPABASE_URL / SUPABASE_ANON_KEY are not yet configured -->
+        <div id="supabaseSetupBox" class="supabase-setup-box" hidden>
+          <p class="supabase-setup-note">
+            Site setup needed once: enter your <code>SUPABASE_URL</code> and publishable <code>SUPABASE_ANON_KEY</code> (never use a service_role key), or set them in <code>window.__ENV__</code> / <code>app.js</code>.
+          </p>
+          <input id="supabaseUrlInput" class="composer-input" type="url" placeholder="https://your-project.supabase.co" />
+          <div class="supabase-setup-row">
+            <input id="supabaseAnonKeyInput" class="composer-input" type="text" placeholder="eyJ... (Supabase anon / publishable key)" />
+            <button id="saveSupabaseConfigBtn" class="mini-ghost-btn" type="button">Save Keys</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Signed-in view -->
+      <div id="authSignedInView" class="auth-view" hidden>
+        <div class="auth-profile-card">
+          <div class="auth-profile-avatar" aria-hidden="true">✦</div>
+          <div class="auth-profile-info">
+            <p id="authProfileEmail" class="auth-profile-email">Signed in</p>
+            <p id="authSyncMeta" class="auth-last-synced">Realtime cloud sync active</p>
+          </div>
+        </div>
+
+        <div class="composer-actions auth-actions-row">
+          <button id="supabaseSyncNowBtn" class="close-letter-btn" type="button">Sync Now</button>
+          <button id="supabaseSignOutBtn" class="subtle-danger-btn" type="button">Sign Out</button>
+        </div>
+      </div>
+
+      <p id="syncFeedback" class="share-feedback" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- Holiday Fade Splash (Shown BEFORE Sorting Hat on Philippine holidays & Valentine's Day, PHT UTC+8) -->
+  <div id="holidaySplashOverlay" class="holiday-overlay" hidden aria-hidden="true">
+    <div class="holiday-card">
+      <p id="holidayBadgeText" class="holiday-badge">Philippine Standard Time</p>
+      <div class="reveal-divider" aria-hidden="true">
+        <span></span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+          <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" />
+        </svg>
+        <span></span>
+      </div>
+      <h2 id="holidayHeadline" class="holiday-headline">Happy New Year!</h2>
+      <p id="holidaySubtext" class="holiday-subtext">Wishing you calm, steadier days ahead.</p>
+    </div>
+  </div>
+
+  <!-- Sorting Hat Overlay (Shown on page load & whenever House button is clicked) -->
+  <div id="sortingOverlay" class="sorting-overlay" role="dialog" aria-modal="true" aria-labelledby="sortingTitle" hidden>
+    <div class="sorting-card">
+      <div class="sorting-hat-wrap" id="sortingHatWrap">
+        <svg class="sorting-hat-svg" viewBox="0 0 220 155" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="110" cy="128" rx="88" ry="18" fill="#2A1B12" stroke="#8C6738" stroke-width="2.5" />
+          <path d="M48 122C56 96 66 64 82 40C94 22 108 12 124 10C118 24 128 38 140 50C156 66 164 98 172 122C136 130 84 130 48 122Z" fill="#3D2618" stroke="#9C7340" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="M78 74C92 66 102 68 106 74" stroke="#1F120A" stroke-width="4" stroke-linecap="round" />
+          <path d="M114 74C122 68 134 66 144 74" stroke="#1F120A" stroke-width="4" stroke-linecap="round" />
+          <path class="hat-mouth" d="M84 94C98 104 124 104 138 92" stroke="#190E08" stroke-width="5.5" stroke-linecap="round" />
+          <path class="hat-stitch" d="M68 112C94 118 128 118 154 110" stroke="#7A562C" stroke-width="1.8" stroke-dasharray="4 4" opacity="0.65" />
+        </svg>
+      </div>
+
+      <h2 id="sortingTitle" class="sorting-title">The Sorting Hat</h2>
+      <p id="sortingSpeech" class="sorting-speech">
+        Choose the house common room you would like to sit in today. Your letters, archive, and messages will stay safe.
+      </p>
+
+      <div id="houseGrid" class="house-grid">
+        <button class="house-choice" type="button" data-pick-house="gryffindor">
+          <span class="house-swatch swatch-gryffindor" aria-hidden="true"></span>
+          <span class="house-choice-name">Gryffindor</span>
+          <span class="house-choice-desc">Scarlet &amp; gold hearth</span>
+        </button>
+
+        <button class="house-choice" type="button" data-pick-house="hufflepuff">
+          <span class="house-swatch swatch-hufflepuff" aria-hidden="true"></span>
+          <span class="house-choice-name">Hufflepuff</span>
+          <span class="house-choice-desc">Honey &amp; warm timber</span>
+        </button>
+
+        <button class="house-choice" type="button" data-pick-house="ravenclaw">
+          <span class="house-swatch swatch-ravenclaw" aria-hidden="true"></span>
+          <span class="house-choice-name">Ravenclaw</span>
+          <span class="house-choice-desc">Sapphire &amp; bronze sky</span>
+        </button>
+
+        <button class="house-choice" type="button" data-pick-house="slytherin">
+          <span class="house-swatch swatch-slytherin" aria-hidden="true"></span>
+          <span class="house-choice-name">Slytherin</span>
+          <span class="house-choice-desc">Emerald &amp; quiet silver</span>
+        </button>
+      </div>
+
+      <p class="sorting-note">Changing houses updates only the look and feel. Your progress stays untouched.</p>
+    </div>
+  </div>
+
+  <!-- Completion Modal (Shown when all 22 lessons in the current batch are finished) -->
+  <div id="completionModal" class="completion-backdrop" role="dialog" aria-modal="true" aria-labelledby="completionTitle" hidden>
+    <div class="completion-card">
+      <p class="completion-eyebrow">✦ &nbsp; Batch Complete &nbsp; ✦</p>
+      <h2 id="completionTitle" class="completion-title">You Opened Every Lesson</h2>
+      <p id="completionCopy" class="completion-copy">
+        You have received all 22 owl letters in this batch. Thank you for coming back whenever things felt heavy.
+        Choose how you want to continue from here.
+      </p>
+
+      <div class="completion-actions">
+        <div class="choice-with-tooltip">
+          <button id="completionResetBtn" class="completion-btn completion-btn-primary" type="button">
+            Reset &amp; Start Fresh Batch
+          </button>
+          <p class="choice-tooltip" role="tooltip">
+            Resets your Archive back to 0/22 and unlocks a completely new batch of letters that are different from this one.
+          </p>
+        </div>
+
+        <div class="choice-with-tooltip">
+          <button id="completionEndlessBtn" class="completion-btn completion-btn-secondary" type="button">
+            Enter Endless Mode
+          </button>
+          <p class="choice-tooltip" role="tooltip">
+            Removes the Archive button and replaces it with a running list of every message you receive in Endless Mode. You can return to Archive Mode anytime.
+          </p>
+        </div>
+      </div>
+
+      <p id="hoverPreviewText" class="hover-preview-text" aria-live="polite">
+        Hover or focus an option above to see what happens.
+      </p>
+    </div>
+  </div>
+
+  <!-- Cinematic Lesson Reveal Cutscene -->
+  <div id="lessonRevealOverlay" class="reveal-overlay" hidden aria-hidden="true">
+    <div class="reveal-card">
+      <p class="reveal-eyebrow">✦ &nbsp; The Die Has Chosen &nbsp; ✦</p>
+      <p id="revealBookText" class="reveal-film">Prisoner of Azkaban</p>
+      <div class="reveal-divider" aria-hidden="true">
+        <span></span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+          <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" />
+        </svg>
+        <span></span>
+      </div>
+      <h2 id="revealLessonText" class="reveal-lesson">Care of Magical Creatures</h2>
+      <p class="reveal-hint">Dispatching an owl from the tower…</p>
+    </div>
+  </div>
+
+  <!-- Owl Delivery Flight Overlay -->
+  <div id="owlOverlay" class="owl-overlay" hidden aria-hidden="true">
+    <div class="owl-flight-path" id="owlFlightPath">
+      <div class="owl-carrier">
+        <span class="feather-spark s1">✦</span>
+        <span class="feather-spark s2">✧</span>
+        <span class="feather-spark s3">•</span>
+
+        <svg class="owl-svg" viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g class="owl-wing owl-wing-back">
+            <path d="M106 62C88 30 56 14 26 22C34 38 50 50 70 58C56 60 44 64 36 72C60 76 86 74 108 68Z" fill="#EFE4CC" stroke="#9C7A47" stroke-width="2" stroke-linejoin="round" />
+            <path d="M44 33C64 36 82 44 96 57M50 51C68 54 84 58 98 63" stroke="#B79A6B" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
+          </g>
+          <path d="M148 80L192 94L180 100L190 108L142 96Z" fill="#F4EBDA" stroke="#9C7A47" stroke-width="2" stroke-linejoin="round" />
+          <ellipse cx="116" cy="78" rx="40" ry="22" transform="rotate(-12 116 78)" fill="#FAF3E3" stroke="#9C7A47" stroke-width="2.2" />
+          <path d="M106 76C108 79 111 79 113 76M120 79C122 82 125 82 127 79M114 86C116 89 119 89 121 86M131 74C133 77 136 77 138 74" stroke="#B89B72" stroke-width="1.7" stroke-linecap="round" />
+          <circle cx="80" cy="64" r="18" fill="#FFF9EE" stroke="#9C7A47" stroke-width="2.2" />
+          <path d="M68 50L75 56M86 48L82 55" stroke="#9C7A47" stroke-width="2" stroke-linecap="round" />
+          <circle cx="71" cy="62" r="3.4" fill="#1E1410" />
+          <circle cx="70.2" cy="61" r="1.1" fill="#F8D27A" />
+          <circle cx="83" cy="60" r="3.4" fill="#1E1410" />
+          <circle cx="82.2" cy="59" r="1.1" fill="#F8D27A" />
+          <path d="M75 65L79 71L71 69Z" fill="#D59A38" stroke="#8C5F17" stroke-width="1.2" stroke-linejoin="round" />
+          <path d="M102 96L100 107M106 96L105 107M114 95L113 106M118 95L119 106" stroke="#8F6B35" stroke-width="2.2" stroke-linecap="round" />
+          <g class="owl-envelope" transform="translate(86, 102) rotate(-6)">
+            <rect x="0" y="0" width="54" height="34" rx="3" fill="#F5E5C2" stroke="#9F783C" stroke-width="2" />
+            <path d="M2 2L27 21L52 2" fill="#ECD6A8" stroke="#9F783C" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M2 32L19 17M52 32L35 17" stroke="#C09A5E" stroke-width="1.2" opacity="0.6" />
+            <circle class="owl-seal-fill" cx="27" cy="19" r="6.5" fill="var(--house-solid)" stroke="var(--accent-soft)" stroke-width="1.4" />
+            <circle cx="27" cy="19" r="2.6" fill="var(--house-bright)" />
+          </g>
+          <g class="owl-wing owl-wing-front">
+            <path d="M110 66C134 26 168 8 206 16C196 34 176 49 152 58C168 62 182 68 188 78C160 80 132 78 108 72Z" fill="#FFF9EC" stroke="#9C7A47" stroke-width="2.1" stroke-linejoin="round" />
+            <path d="M188 28C166 33 144 43 122 60M176 48C156 54 136 60 118 66M168 67C148 69 130 70 114 70" stroke="#B79A6B" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Parchment Letter Modal -->
+  <div
+    id="letterModal"
+    class="letter-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="letterLessonTitle"
+    aria-describedby="letterBody"
+    hidden
+  >
+    <div class="letter-scroll" id="letterScroll">
+      <div class="letter-ribbon" aria-hidden="true"></div>
+
+      <div class="letter-inner-frame">
+        <span class="parchment-corner tl" aria-hidden="true"></span>
+        <span class="parchment-corner tr" aria-hidden="true"></span>
+        <span class="parchment-corner bl" aria-hidden="true"></span>
+        <span class="parchment-corner br" aria-hidden="true"></span>
+
+        <div class="letter-top-row">
+          <span id="letterLessonBadge" class="film-lesson-badge">Potions</span>
+          <button id="letterCloseX" class="letter-close-x" type="button" aria-label="Close letter">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <header class="letter-header">
+          <p id="letterBookSubtitle" class="letter-film-subtitle">Sorcerer's Stone</p>
+          <h2 id="letterLessonTitle" class="letter-title">Potions</h2>
+          <p id="letterPostmark" class="letter-postmark">Owl Post • Just for you</p>
+        </header>
+
+        <div class="letter-divider" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" />
+          </svg>
+          <span></span>
+        </div>
+
+        <article id="letterBody" class="letter-body"></article>
+
+        <blockquote id="letterQuote" class="letter-quote"></blockquote>
+
+        <p id="letterSignoff" class="letter-signoff"></p>
+
+        <footer class="letter-footer">
+          <button
+            id="waxSealBtn"
+            class="wax-seal-btn"
+            type="button"
+            aria-label="Break wax seal and close letter"
+            title="Click the wax seal to close and return to the dice"
+          >
+            <span class="wax-seal-disc" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="38" height="38" fill="none">
+                <circle cx="32" cy="32" r="24" stroke="var(--accent-soft)" stroke-width="1.6" stroke-dasharray="3 2.5" opacity="0.85" />
+                <path d="M32 15L35.4 25.5H46.5L37.5 32L40.9 42.5L32 36L23.1 42.5L26.5 32L17.5 25.5H28.6L32 15Z" fill="var(--accent-soft)" />
+              </svg>
+            </span>
+            <span class="wax-seal-hint">Tap seal to close</span>
+          </button>
+
+          <button id="letterCloseBtn" class="close-letter-btn" type="button">
+            Close Letter
+          </button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <!-- Note Composer Modal -->
+  <div id="noteComposerModal" class="letter-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="composerTitle" hidden>
+    <div class="composer-card">
+      <div class="letter-top-row">
+        <span class="film-lesson-badge">Personal Note</span>
+        <button id="composerCloseX" class="letter-close-x" type="button" aria-label="Close note composer">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <h2 id="composerTitle" class="composer-title">Write a Note for Yourself</h2>
+      <p class="composer-subtitle">When you submit, your message will slide gently into an envelope, fold shut, seal, and pin to your board.</p>
+
+      <form id="noteComposerForm" class="composer-form">
+        <label class="composer-label" for="noteTitleInput">Short label (optional)</label>
+        <input id="noteTitleInput" class="composer-input" type="text" maxlength="42" placeholder="Reminder, quiet thought, small win..." />
+
+        <label class="composer-label" for="noteBodyInput">Your message</label>
+        <textarea id="noteBodyInput" class="composer-textarea" rows="6" maxlength="1200" placeholder="Write whatever you need to remember or let out right now..." required></textarea>
+
+        <div class="composer-meta-row">
+          <span id="noteCharCount" class="composer-char-count">0 / 1200</span>
+          <span id="composerBoardHint" class="composer-board-hint">Saved privately on this device</span>
+        </div>
+
+        <div class="composer-actions">
+          <button id="composerCancelBtn" class="completion-btn completion-btn-secondary" type="button">Cancel</button>
+          <button id="composerSubmitBtn" class="close-letter-btn" type="submit">Seal &amp; Pin Envelope</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Read Pinned Board Envelope Modal -->
+  <div id="boardNoteModal" class="letter-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="boardNoteTitle" hidden>
+    <div class="letter-scroll">
+      <div class="letter-ribbon" aria-hidden="true"></div>
+      <div class="letter-inner-frame">
+        <span class="parchment-corner tl" aria-hidden="true"></span>
+        <span class="parchment-corner tr" aria-hidden="true"></span>
+        <span class="parchment-corner bl" aria-hidden="true"></span>
+        <span class="parchment-corner br" aria-hidden="true"></span>
+
+        <div class="letter-top-row">
+          <span id="boardNoteBadge" class="film-lesson-badge">Bulletin Note</span>
+          <button id="boardNoteCloseX" class="letter-close-x" type="button" aria-label="Close note">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <header class="letter-header">
+          <h2 id="boardNoteTitle" class="letter-title">Note</h2>
+          <p id="boardNoteTimestamp" class="letter-postmark">Pinned on your board</p>
+        </header>
+
+        <div class="letter-divider" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" />
+          </svg>
+          <span></span>
+        </div>
+
+        <article id="boardNoteBody" class="letter-body board-note-text"></article>
+
+        <footer class="letter-footer">
+          <button id="deleteBoardNoteBtn" class="subtle-danger-btn" type="button">Remove note</button>
+          <button id="boardNoteCloseBtn" class="close-letter-btn" type="button">Close Note</button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed Slow Closing-Envelope Cutscene Overlay -->
+  <div id="envelopeCutsceneOverlay" class="env-cutscene-overlay" hidden aria-hidden="true">
+    <div class="env-cutscene-stage">
+      <p id="envCutsceneCaption" class="env-cutscene-caption">Sliding your note into an envelope...</p>
+
+      <div class="env-actor">
+        <div class="env-back"></div>
+        <div class="env-letter-slot">
+          <div class="env-letter-sheet">
+            <span class="env-sheet-line w70"></span>
+            <span class="env-sheet-line w90"></span>
+            <span class="env-sheet-line w60"></span>
+            <span class="env-sheet-line w80"></span>
+            <span class="env-sheet-line w70"></span>
+          </div>
+        </div>
+        <div class="env-front-pocket">
+          <div class="env-front-left"></div>
+          <div class="env-front-right"></div>
+          <div class="env-front-bottom"></div>
+        </div>
+        <div class="env-top-flap"></div>
+        <div class="env-wax-stamp">
+          <svg viewBox="0 0 64 64" width="32" height="32" fill="none">
+            <path d="M32 14L35.4 24.5H46.5L37.5 31L40.9 41.5L32 35L23.1 41.5L26.5 31L17.5 24.5H28.6L32 14Z" fill="var(--accent-soft)" />
+          </svg>
+        </div>
+        <div class="env-pushpin"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Same-Page Smooth Hogwarts Express Train Transition Overlay -->
+  <div id="trainOverlay" class="train-overlay" hidden aria-hidden="true">
+    <p id="trainCaption" class="train-caption">All aboard the Hogwarts Express...</p>
+    <div class="train-track-wrap">
+      <div class="train-carriage-group" id="trainGroup">
+        <span class="steam-puff p1"></span>
+        <span class="steam-puff p2"></span>
+        <span class="steam-puff p3"></span>
+        <svg class="train-svg" viewBox="0 0 920 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="68" width="230" height="82" rx="8" fill="#6e161d" stroke="#d9aa52" stroke-width="3" />
+          <rect x="20" y="62" width="230" height="10" rx="4" fill="#231814" />
+          <rect x="38" y="84" width="36" height="30" rx="4" fill="#fce19e" stroke="#2c1610" stroke-width="2" />
+          <rect x="90" y="84" width="36" height="30" rx="4" fill="#fce19e" stroke="#2c1610" stroke-width="2" />
+          <rect x="142" y="84" width="36" height="30" rx="4" fill="#fce19e" stroke="#2c1610" stroke-width="2" />
+          <rect x="194" y="84" width="36" height="30" rx="4" fill="#fce19e" stroke="#2c1610" stroke-width="2" />
+          <rect x="28" y="130" width="214" height="6" fill="#d9aa52" />
+          <circle cx="62" cy="158" r="14" fill="#1e1714" stroke="#8f7045" stroke-width="3" />
+          <circle cx="208" cy="158" r="14" fill="#1e1714" stroke="#8f7045" stroke-width="3" />
+          <rect x="250" y="128" width="24" height="8" fill="#1d1614" />
+          <rect x="274" y="68" width="230" height="82" rx="8" fill="#7d1921" stroke="#d9aa52" stroke-width="3" />
+          <rect x="274" y="62" width="230" height="10" rx="4" fill="#231814" />
+          <rect x="292" y="84" width="36" height="30" rx="4" fill="#fce19e" stroke="#2c1610" stroke-width="2" />
+          <rect x="344" y="84" width="36" height="30" rx="4" fill="#fce19e" stroke="#2c1610" stroke-width="2" />
+          <rect x="396" y="84" width="36" height="30" rx="4" fill="#fce19e" stroke="#2c1610" stroke-width="2" />
+          <rect x="448" y="84" width="36" height="30" rx="4" fill="#fce19e" stroke="#2c1610" stroke-width="2" />
+          <rect x="282" y="130" width="214" height="6" fill="#d9aa52" />
+          <circle cx="316" cy="158" r="14" fill="#1e1714" stroke="#8f7045" stroke-width="3" />
+          <circle cx="462" cy="158" r="14" fill="#1e1714" stroke="#8f7045" stroke-width="3" />
+          <rect x="504" y="128" width="24" height="8" fill="#1d1614" />
+          <rect x="528" y="88" width="108" height="62" rx="5" fill="#5e1319" stroke="#d9aa52" stroke-width="3" />
+          <path d="M534 88L546 72H618L630 88Z" fill="#1d1816" />
+          <circle cx="556" cy="158" r="13" fill="#1e1714" stroke="#8f7045" stroke-width="3" />
+          <circle cx="608" cy="158" r="13" fill="#1e1714" stroke="#8f7045" stroke-width="3" />
+          <rect x="636" y="128" width="18" height="8" fill="#1d1614" />
+          <rect x="654" y="48" width="84" height="102" rx="6" fill="#8e1b24" stroke="#d9aa52" stroke-width="3" />
+          <rect x="646" y="42" width="100" height="10" rx="4" fill="#1f1714" />
+          <rect x="674" y="64" width="44" height="34" rx="4" fill="#fce19e" stroke="#2c1610" stroke-width="2" />
+          <rect x="738" y="76" width="126" height="74" rx="8" fill="#231c1a" stroke="#d9aa52" stroke-width="2.5" />
+          <rect x="758" y="76" width="5" height="74" fill="#d9aa52" />
+          <rect x="798" y="76" width="5" height="74" fill="#d9aa52" />
+          <rect x="838" y="76" width="5" height="74" fill="#d9aa52" />
+          <rect x="814" y="34" width="26" height="44" rx="3" fill="#1f1917" stroke="#8f7045" stroke-width="2" />
+          <rect x="808" y="28" width="38" height="9" rx="3" fill="#2a211d" stroke="#d9aa52" stroke-width="2" />
+          <path d="M770 76C770 58 794 58 794 76" fill="#d9aa52" stroke="#231c1a" stroke-width="2" />
+          <circle cx="864" cy="100" r="9" fill="#fff2be" stroke="#d9aa52" stroke-width="2.5" />
+          <path d="M864 134L900 156H864Z" fill="#2b211d" stroke="#8f7045" stroke-width="2" />
+          <circle cx="696" cy="154" r="22" fill="#1e1714" stroke="#d9aa52" stroke-width="3.5" />
+          <circle cx="764" cy="154" r="22" fill="#1e1714" stroke="#d9aa52" stroke-width="3.5" />
+          <circle cx="826" cy="156" r="15" fill="#1e1714" stroke="#8f7045" stroke-width="3" />
+          <line x1="696" y1="158" x2="770" y2="158" stroke="#d9aa52" stroke-width="4" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="train-rails"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
