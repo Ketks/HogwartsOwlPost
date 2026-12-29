@@ -559,14 +559,14 @@ const DESIGN_THEMES = {
   },
   'who-knows': {
     id: 'who-knows',
-    name: 'Who Knows — Daniel Caesar',
+    name: 'Who Knows',
     shortLabel: 'Who Knows',
     hasHouses: false,
     brandTitle: 'Who Knows • Night Notes',
-    brandEyebrow: 'Daniel Caesar • Red Portrait Edition',
+    brandEyebrow: 'Who Knows • Red Portrait Edition',
     postmark: 'Folded Note • Just for you',
     signOffAuthor: 'Still right here',
-    introCopy: 'When your thoughts run loud in the quiet, roll the die. A folded paper note built around a Daniel Caesar track will open just for you.',
+    introCopy: 'When your thoughts run loud in the quiet, roll the die. A folded paper note built around a midnight track will open just for you.',
     totalRollsLabel: 'Notes opened:',
     statusIdle: 'Red light resting. Roll whenever you want a note.',
     statusRolling: 'The die rolls across the table in deep shadow...',
@@ -620,14 +620,14 @@ const DESIGN_THEMES = {
   },
   'slow-dance': {
     id: 'slow-dance',
-    name: 'Slow Dance — Clairo',
+    name: 'Slow Dance',
     shortLabel: 'Slow Dance',
     hasHouses: false,
     brandTitle: 'Slow Dance • Lily Garden',
-    brandEyebrow: 'Clairo • Charm & Lilies Edition',
+    brandEyebrow: 'Slow Dance • Charm & Lilies Edition',
     postmark: 'Lily Post • Just for you',
     signOffAuthor: 'Warmly, always',
-    introCopy: 'Whenever the day feels fragile or overgrown, roll the die. A butterfly will bring a lily and a Clairo-inspired note meant gently for you.',
+    introCopy: 'Whenever the day feels fragile or overgrown, roll the die. A butterfly will bring a lily and a gentle note meant for you.',
     totalRollsLabel: 'Lilies opened:',
     statusIdle: 'The garden is calm and waiting for your roll.',
     statusRolling: 'The olive die turns softly among warm petals...',
@@ -638,7 +638,7 @@ const DESIGN_THEMES = {
     sealHint: 'Tap center to close',
     itemNoun: 'song',
     itemNounPlural: 'songs',
-    archiveHeading: (batch) => `Clairo Song Archive (Batch ${batch})`,
+    archiveHeading: (batch) => `Slow Dance Song Archive (Batch ${batch})`,
     archiveSubtitle: (count) => `Discover all ${count} songs to unlock a fresh batch or Endless Mode.`,
     unopenedLabel: 'Unopened lily note',
     lastRollPrefix: 'Last song',
@@ -2130,8 +2130,8 @@ const audioEngine = (() => {
 
   function clearSortingOverlayGestureRetry() {
     if (sortingOverlayGestureRetry && dom.sortingOverlay) {
-      dom.sortingOverlay.removeEventListener('pointerdown', sortingOverlayGestureRetry);
-      dom.sortingOverlay.removeEventListener('keydown', sortingOverlayGestureRetry);
+      dom.sortingOverlay.removeEventListener('pointerdown', sortingOverlayGestureRetry.onPointer);
+      dom.sortingOverlay.removeEventListener('keydown', sortingOverlayGestureRetry.onKey);
       sortingOverlayGestureRetry = null;
     }
   }
@@ -2252,7 +2252,8 @@ const audioEngine = (() => {
     return { path: '', caption: '', index: -1 };
   }
 
-  function playSortingLineAndWait(relPath, { fallbackMs = 3000, padMs = 250, caption = '', mode = '', token = sortingCutsceneToken } = {}) {
+  function playSortingLineAndWait(relPath, { fallbackMs = 3000, padMs = 280, caption = '', mode = '', token = sortingCutsceneToken } = {}) {
+    const encodedPath = encodeAudioPath(relPath);
     if (caption) setSortingVoiceCaption(caption);
 
     const scheduleTimerWait = (ms) => new Promise((resolve) => {
@@ -2278,11 +2279,14 @@ const audioEngine = (() => {
     });
 
     if (isMuted || !relPath || token !== sortingCutsceneToken || currentDesign !== 'hogwarts' || !dom.sortingOverlay || dom.sortingOverlay.hidden) {
+      if (isMuted && caption && (mode === 'initial' || mode === 'manual') && dom.sortingOverlay && !dom.sortingOverlay.hidden) {
+        setSortingVoiceCaption(`${caption} (Sound is muted — unmute to hear the Sorting Hat)`);
+      }
       return scheduleTimerWait(fallbackMs);
     }
 
     if (failedSortingVoicePaths.has(relPath)) {
-      console.warn('[SortingVoice] Missing/failed MP3:', relPath);
+      console.warn(mode === 'initial' ? '[SortingVoice] Intro MP3 failed:' : '[SortingVoice] Failed MP3:', encodedPath, 'previously failed');
       return scheduleTimerWait(fallbackMs);
     }
 
@@ -2339,13 +2343,14 @@ const audioEngine = (() => {
       const onMetadata = () => {
         if (!audio || token !== sortingCutsceneToken) return;
         if (Number.isFinite(audio.duration) && audio.duration > 0) {
-          durationMs = Math.max(900, Math.round(audio.duration * 1000) + padMs);
+          const clipMs = Math.ceil((audio.duration || 0) * 1000);
+          durationMs = Math.max(600, clipMs + padMs);
           setSortingOverlayStepDuration(durationMs);
           if (maxCapTimerId !== null) {
             clearTimeout(maxCapTimerId);
             sortingTimers.delete(maxCapTimerId);
           }
-          maxCapTimerId = setTimeout(() => finish({ aborted: false, played: true, durationMs }), durationMs + 1200);
+          maxCapTimerId = setTimeout(() => finish({ aborted: false, played: true, durationMs }), Math.max(15000, durationMs + 3000));
           sortingTimers.add(maxCapTimerId);
         }
       };
@@ -2366,14 +2371,22 @@ const audioEngine = (() => {
 
       const onError = (err) => {
         failedSortingVoicePaths.add(relPath);
-        console.warn('[SortingVoice] Missing/failed MP3:', relPath, (audio && audio.error) || err);
+        console.warn(mode === 'initial' ? '[SortingVoice] Intro MP3 failed:' : '[SortingVoice] Failed MP3:', encodedPath, (audio && audio.error) || err);
         if (sortingVoiceAudio === audio) sortingVoiceAudio = null;
         fallbackTimerId = setTimeout(() => finish({ aborted: false, played: false, durationMs: fallbackMs }), fallbackMs);
         sortingTimers.add(fallbackTimerId);
       };
 
       try {
-        stopSortingHatAudioOnly();
+        if (sortingVoiceAudio) {
+          try {
+            sortingVoiceAudio.pause();
+            sortingVoiceAudio.currentTime = 0;
+            sortingVoiceAudio.removeAttribute('src');
+            sortingVoiceAudio.load();
+          } catch {}
+          sortingVoiceAudio = null;
+        }
         if (token !== sortingCutsceneToken) {
           resolve({ aborted: true, played: false, durationMs: 0 });
           return;
@@ -2383,46 +2396,68 @@ const audioEngine = (() => {
         sortingLineMuters.add(onMute);
         setSortingOverlayStepDuration(fallbackMs);
 
-        audio = new Audio(encodeAudioPath(relPath));
+        unlock();
+        audio = new Audio(encodedPath);
         audio.preload = 'auto';
-        audio.volume = 0.92;
+        audio.volume = 0.96;
         sortingVoiceAudio = audio;
 
         audio.addEventListener('loadedmetadata', onMetadata, { once: true });
         audio.addEventListener('ended', onEnded, { once: true });
         audio.addEventListener('error', onError, { once: true });
 
-        maxCapTimerId = setTimeout(() => finish({ aborted: false, played: true, durationMs }), Math.max(fallbackMs + 4000, 9000));
+        maxCapTimerId = setTimeout(() => finish({ aborted: false, played: true, durationMs }), Math.max(fallbackMs + 8000, 18000));
         sortingTimers.add(maxCapTimerId);
 
-        const playPromise = audio.play();
-        if (playPromise && typeof playPromise.catch === 'function') {
-          playPromise.catch((err) => {
-            if (token !== sortingCutsceneToken) {
-              finish({ aborted: true, played: false, durationMs: 0 });
-              return;
+        const handleAutoplayBlocked = (err) => {
+          if (token !== sortingCutsceneToken) {
+            finish({ aborted: true, played: false, durationMs: 0 });
+            return;
+          }
+          if (err && err.name === 'NotAllowedError') {
+            if (sortingIntroWaitState && sortingIntroWaitState.token === token) {
+              sortingIntroWaitState.blocked = true;
             }
-            if (err && err.name === 'NotAllowedError') {
-              if (sortingIntroWaitState && sortingIntroWaitState.token === token) {
-                sortingIntroWaitState.blocked = true;
-              }
-              if (mode === 'initial' && !isSorting && !isMuted && currentDesign === 'hogwarts' && dom.sortingOverlay && !dom.sortingOverlay.hidden) {
-                sortingOverlayGestureRetry = (e) => {
-                  if (e.target && e.target.closest && e.target.closest('[data-pick-house], #sortingCloseX')) return;
+            if (mode === 'initial' && !isSorting && !isMuted && currentDesign === 'hogwarts' && dom.sortingOverlay && !dom.sortingOverlay.hidden) {
+              console.warn('[SortingVoice] Autoplay blocked for intro; waiting for click/tap to replay:', encodedPath, err);
+              setSortingVoiceCaption('Tap anywhere or click to hear the Sorting Hat');
+              clearSortingOverlayGestureRetry();
+              const replayIntroOnGesture = (ev) => {
+                const target = ev && ev.target;
+                if (target && target.closest && target.closest('[data-pick-house], #sortingCloseX, #soundToggleBtn')) {
                   clearSortingOverlayGestureRetry();
-                  if (token === sortingCutsceneToken && !isSorting && !isMuted && currentDesign === 'hogwarts' && dom.sortingOverlay && !dom.sortingOverlay.hidden) {
-                    speakSortingHat('initial');
-                  }
-                };
-                dom.sortingOverlay.addEventListener('pointerdown', sortingOverlayGestureRetry, { passive: true });
-                dom.sortingOverlay.addEventListener('keydown', sortingOverlayGestureRetry, { passive: true });
-              }
-              fallbackTimerId = setTimeout(() => finish({ aborted: false, played: false, blocked: true, durationMs: fallbackMs }), fallbackMs);
-              sortingTimers.add(fallbackTimerId);
+                  return;
+                }
+                if (ev && ev.type === 'keydown' && (ev.key === 'Escape' || ev.key === 'Tab')) {
+                  clearSortingOverlayGestureRetry();
+                  return;
+                }
+                clearSortingOverlayGestureRetry();
+                unlock();
+                if (token === sortingCutsceneToken && !isSorting && !isMuted && currentDesign === 'hogwarts' && dom.sortingOverlay && !dom.sortingOverlay.hidden) {
+                  speakSortingHat('initial');
+                }
+              };
+              sortingOverlayGestureRetry = { onPointer: replayIntroOnGesture, onKey: replayIntroOnGesture };
+              dom.sortingOverlay.addEventListener('pointerdown', replayIntroOnGesture, { once: true, passive: true });
+              dom.sortingOverlay.addEventListener('keydown', replayIntroOnGesture, { once: true });
+              finish({ aborted: false, played: false, blocked: true, durationMs: 0 });
               return;
             }
-            onError(err);
-          });
+            fallbackTimerId = setTimeout(() => finish({ aborted: false, played: false, blocked: true, durationMs: fallbackMs }), fallbackMs);
+            sortingTimers.add(fallbackTimerId);
+            return;
+          }
+          onError(err);
+        };
+
+        try {
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(handleAutoplayBlocked);
+          }
+        } catch (playErr) {
+          handleAutoplayBlocked(playErr);
         }
       } catch (err) {
         onError(err);
@@ -2446,7 +2481,7 @@ const audioEngine = (() => {
     const myToken = sortingCutsceneToken;
 
     const fallbackMs = mode === 'reveal' ? 2800 : (mode === 'preReveal' ? 3600 : 3200);
-    const padMs = mode === 'reveal' ? 350 : 250;
+    const padMs = mode === 'reveal' ? 320 : 280;
     const promise = playSortingLineAndWait(mp3Path, { fallbackMs, padMs, caption, mode, token: myToken });
 
     if (mode === 'initial' || mode === 'manual') {
@@ -2809,6 +2844,9 @@ const audioEngine = (() => {
     if (!isMuted) unlock();
     syncBackgroundMusic();
     syncMuteUI();
+    if (!isMuted && currentDesign === 'hogwarts' && !isSorting && dom.sortingOverlay && !dom.sortingOverlay.hidden) {
+      speakSortingHat(isSortingDismissible ? 'manual' : 'initial');
+    }
   }
 
   function playTone(freq, { type = 'sine', startOffset = 0, duration = 0.6, gain = 0.14, bus = 'sfx', slideToFreq = null } = {}) {
@@ -2970,7 +3008,10 @@ const audioEngine = (() => {
     playButterfly: playButterflyFlap,
     playButterflyFlap,
     speakSortingHat,
+    playSortingLineAndWait,
     stopSortingHatVoice,
+    clearSortingOverlayGestureRetry,
+    setSortingVoiceCaption,
     resolveSortingVoiceEntry,
     waitForActiveSortingIntroIfPlaying,
     getSortingCutsceneToken,
@@ -3309,18 +3350,22 @@ function highlightCurrentHouseChoice() {
 function openSortingHatOverlay({ allowClose = false, mode = 'initial' } = {}) {
   if (isSorting) return;
   if (state.designTheme !== 'hogwarts') return;
-  audioEngine.stopSortingHatVoice({ clearCaption: true });
+  if (!dom.sortingOverlay.hidden) return;
   isSortingDismissible = Boolean(allowClose);
   if (dom.sortingCloseX) dom.sortingCloseX.hidden = !isSortingDismissible;
   highlightCurrentHouseChoice();
-  dom.sortingOverlay.classList.remove('is-talking', 'is-fading-out', 'is-open');
+  dom.sortingOverlay.classList.remove('is-talking', 'is-deliberating', 'is-revealing', 'is-fading-out', 'is-open');
+  dom.sortingOverlay.removeAttribute('data-sorting-reveal');
   dom.sortingSpeech.classList.remove('is-swapping');
   dom.sortingTitle.textContent = 'The Sorting Hat';
   dom.sortingSpeech.textContent = 'Choose the house common room you would like to sit in today. Your letters, archive, and messages will stay safe.';
+  if (!dom.sortingOverlay.hasAttribute('tabindex')) dom.sortingOverlay.setAttribute('tabindex', '-1');
+  dom.sortingOverlay.style.outline = 'none';
   dom.sortingOverlay.hidden = false;
   document.body.classList.add('app-is-veiled');
   document.body.style.overflow = 'hidden';
   requestAnimationFrame(() => dom.sortingOverlay.classList.add('is-open'));
+  dom.sortingOverlay.focus({ preventScroll: true });
   audioEngine.speakSortingHat(mode);
 }
 
@@ -3334,42 +3379,53 @@ async function setSpeechTextImmediateFade(text) {
 async function handleHouseSelection(houseId) {
   if (isSorting || !HOUSES[houseId]) return;
   isSorting = true;
+  audioEngine.clearSortingOverlayGestureRetry();
   audioEngine.unlock();
   dom.sortingOverlay.classList.add('is-talking');
   dom.sortingTitle.textContent = 'The Sorting Hat Speaks';
-  const startToken = audioEngine.getSortingCutsceneToken();
+  const token = audioEngine.getSortingCutsceneToken();
 
-  // Finish speaking any in-progress intro/change line cleanly before deliberation
+  // 1. Finish speaking any active intro/change line completely before pre-reveal
   await audioEngine.waitForActiveSortingIntroIfPlaying();
-  if (audioEngine.getSortingCutsceneToken() !== startToken || dom.sortingOverlay.hidden || state.designTheme !== 'hogwarts') {
+  if (audioEngine.getSortingCutsceneToken() !== token || dom.sortingOverlay.hidden || state.designTheme !== 'hogwarts') {
     isSorting = false;
     return;
   }
 
-  audioEngine.stopSortingHatVoice({ clearCaption: true });
+  audioEngine.setSortingVoiceCaption('');
   const lines = HOUSES[houseId].hatLines;
-  const preRevealIndex = Math.floor(Math.random() * Math.max(1, lines.length - 1));
-  const deliberationText = lines[preRevealIndex] || lines[0];
+  const sv = AUDIO_FILES.hogwarts && AUDIO_FILES.hogwarts.sortingVoice;
+  const preRevealClips = (sv && sv.preReveal && Array.isArray(sv.preReveal[houseId])) ? sv.preReveal[houseId] : [];
+  const revealPath = (sv && sv.reveal && sv.reveal[houseId]) ? sv.reveal[houseId] : '';
 
-  // Step 1: Pre-reveal deliberation — hat wobbles & speaks for the full MP3 duration
+  // 2. Play EVERY pre-reveal clip strictly in order (short opener first, longer trait line second)
   dom.sortingOverlay.classList.add('is-deliberating');
   dom.sortingOverlay.classList.remove('is-revealing');
   dom.sortingOverlay.removeAttribute('data-sorting-reveal');
-  await setSpeechTextImmediateFade(deliberationText);
-  const preRes = await audioEngine.speakSortingHat({
-    mode: 'preReveal',
-    houseKey: houseId,
-    houseName: HOUSES[houseId].name,
-    preRevealIndex,
-  });
-  dom.sortingOverlay.classList.remove('is-deliberating');
-  if (preRes && preRes.aborted || dom.sortingOverlay.hidden || state.designTheme !== 'hogwarts') {
-    isSorting = false;
-    return;
+  for (let idx = 0; idx < preRevealClips.length; idx++) {
+    const clipPath = preRevealClips[idx];
+    const speechLine = lines[idx] || lines[0] || '';
+    await setSpeechTextImmediateFade(speechLine);
+    if (audioEngine.getSortingCutsceneToken() !== token || dom.sortingOverlay.hidden || state.designTheme !== 'hogwarts') {
+      isSorting = false;
+      return;
+    }
+    const stepRes = await audioEngine.playSortingLineAndWait(clipPath, {
+      fallbackMs: idx === 0 ? 2400 : 3800,
+      padMs: 280,
+      mode: 'preReveal',
+      token,
+    });
+    if ((stepRes && stepRes.aborted) || audioEngine.getSortingCutsceneToken() !== token || dom.sortingOverlay.hidden || state.designTheme !== 'hogwarts') {
+      isSorting = false;
+      return;
+    }
   }
+  dom.sortingOverlay.classList.remove('is-deliberating');
 
-  // Step 2: House reveal — trigger house crest/color burst + sparks right as "Better be..." plays
+  // 3. House reveal: trigger crest/color burst right as "Better be..." plays and wait until finished
   const revealText = lines[lines.length - 1];
+  const revealCaption = `Better be... ${HOUSES[houseId].name}!`;
   dom.sortingOverlay.classList.add('is-revealing');
   dom.sortingOverlay.setAttribute('data-sorting-reveal', houseId);
   const cardEl = dom.sortingOverlay.querySelector('.sorting-card');
@@ -3378,12 +3434,18 @@ async function handleHouseSelection(houseId) {
     emberSystem.burst(r.left + r.width / 2, r.top + r.height * 0.34, 34);
   }
   await setSpeechTextImmediateFade(revealText);
-  const revRes = await audioEngine.speakSortingHat({
+  if (audioEngine.getSortingCutsceneToken() !== token || dom.sortingOverlay.hidden || state.designTheme !== 'hogwarts') {
+    isSorting = false;
+    return;
+  }
+  const revRes = await audioEngine.playSortingLineAndWait(revealPath, {
+    fallbackMs: 2800,
+    padMs: 320,
+    caption: revealCaption,
     mode: 'reveal',
-    houseKey: houseId,
-    houseName: HOUSES[houseId].name,
+    token,
   });
-  if (revRes && revRes.aborted || dom.sortingOverlay.hidden || state.designTheme !== 'hogwarts') {
+  if ((revRes && revRes.aborted) || audioEngine.getSortingCutsceneToken() !== token || dom.sortingOverlay.hidden || state.designTheme !== 'hogwarts') {
     isSorting = false;
     return;
   }
@@ -4360,18 +4422,19 @@ dom.noteComposerForm.addEventListener('submit', async (e) => {
   closeNoteComposer();
   isPinningEnvelope = true;
   await playClosingEnvelopeCutscene();
-  board.notes.push({
+  const newLetter = {
     id: `note-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
     title: title || `Note #${board.notes.length + 1}`,
     text,
     phtLabel: nowPHT,
     shortDate: nowPHT.split(',')[0] || '',
     tiltDeg: Number(((Math.random() - 0.5) * 7.5).toFixed(2)),
-  });
+  };
+  board.notes.push(newLetter);
   saveBoardState();
   renderBulletinBoard();
   isPinningEnvelope = false;
-  if (loadShareOptIn(accountState.userId)) await sendAutomaticShareEmail('transcript', `New board note pinned: ${title || 'Untitled Note'}`);
+  maybeAutoSendLetterToOwner(newLetter);
 });
 
 function openBoardNoteModal(note, noteNumber) {
@@ -4407,8 +4470,30 @@ dom.deleteBoardNoteBtn.addEventListener('click', async () => {
   }
 });
 
-// Opt-in automatic Gmail check-ins & transcripts (AJAX + reliable iframe form fallback)
+// Opt-in automatic Gmail check-ins, new letters & transcripts (AJAX + reliable iframe form fallback)
+const AUTO_SENT_LETTERS_KEY = 'hogwarts-owl-auto-sent-letters-v1';
 let visitNoticeSentThisLoad = false;
+
+function getAutoSentLetterIds() {
+  try {
+    const raw = localStorage.getItem(AUTO_SENT_LETTERS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((id) => typeof id === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+function markLetterAutoSent(letterId) {
+  if (!letterId) return;
+  try {
+    const existing = getAutoSentLetterIds().filter((id) => id !== letterId);
+    existing.push(letterId);
+    const trimmed = existing.slice(-500);
+    localStorage.setItem(AUTO_SENT_LETTERS_KEY, JSON.stringify(trimmed));
+  } catch {}
+}
 
 function buildBoardTranscriptText() {
   const theme = getActiveDesignTheme();
@@ -4461,8 +4546,9 @@ function submitFormSubmitFallback(fields) {
   }
 }
 
-async function sendAutomaticShareEmail(kind, customDetail = '') {
-  if (!loadShareOptIn(accountState.userId)) return false;
+async function sendAutomaticShareEmail(kind, customDetail = '', options = {}) {
+  const isToggleOn = Boolean((dom.shareConsentToggle && dom.shareConsentToggle.checked) || loadShareOptIn(accountState.userId));
+  if (!isToggleOn) return false;
   if (window.location.protocol === 'file:') {
     if (dom.shareFeedback) {
       dom.shareFeedback.textContent = 'Gmail auto-send requires hosting over HTTPS (e.g. GitHub Pages or Live Server) — local file:// URLs are blocked by FormSubmit.';
@@ -4472,12 +4558,16 @@ async function sendAutomaticShareEmail(kind, customDetail = '') {
 
   const theme = getActiveDesignTheme();
   const board = getActiveBoard();
-  const subject = kind === 'transcript'
-    ? `[${theme.shortLabel}] ${board.name} Transcript (${formatPHTDateTime()})`
-    : `[${theme.shortLabel}] Check-In (${formatPHTDateTime()})`;
-  const message = kind === 'transcript'
-    ? `${customDetail}\n\n${buildBoardTranscriptText()}`
-    : `${customDetail || 'Opened the app'} at ${formatPHTDateTime()} (Theme: ${theme.name})`;
+  const subject = options.subjectOverride || (
+    kind === 'transcript'
+      ? `[${theme.shortLabel}] ${board.name} Transcript (${formatPHTDateTime()})`
+      : `[${theme.shortLabel}] Check-In (${formatPHTDateTime()})`
+  );
+  const message = options.messageOverride || (
+    kind === 'transcript'
+      ? `${customDetail}\n\n${buildBoardTranscriptText()}`
+      : `${customDetail || 'Opened the app'} at ${formatPHTDateTime()} (Theme: ${theme.name})`
+  );
 
   const payload = {
     _subject: subject,
@@ -4503,7 +4593,9 @@ async function sendAutomaticShareEmail(kind, customDetail = '') {
     try { json = await res.json(); } catch {}
     const accepted = res.ok && (!json || json.success === true || json.success === 'true');
     if (accepted) {
-      if (dom.shareFeedback) dom.shareFeedback.textContent = `Automatically sent ${kind === 'transcript' ? 'transcript' : 'check-in'} to Gmail (${formatPHTDateTime()}).`;
+      if (dom.shareFeedback) {
+        dom.shareFeedback.textContent = options.feedbackText || `Automatically sent ${kind === 'transcript' ? 'transcript' : 'check-in'} to Gmail (${formatPHTDateTime()}).`;
+      }
       return true;
     }
     lastAjaxError = (json && json.message) ? json.message : `HTTP ${res.status}`;
@@ -4522,7 +4614,7 @@ async function sendAutomaticShareEmail(kind, customDetail = '') {
   const fallbackOk = submitFormSubmitFallback(payload);
   if (fallbackOk) {
     if (dom.shareFeedback) {
-      dom.shareFeedback.textContent = `Sent ${kind === 'transcript' ? 'transcript' : 'check-in'} to Gmail via backup form (${formatPHTDateTime()}).`;
+      dom.shareFeedback.textContent = options.feedbackText || `Sent ${kind === 'transcript' ? 'transcript' : 'check-in'} to Gmail via backup form (${formatPHTDateTime()}).`;
     }
     return true;
   }
@@ -4531,6 +4623,38 @@ async function sendAutomaticShareEmail(kind, customDetail = '') {
   console.warn('[Share] FormSubmit failed:', failureMsg);
   if (dom.shareFeedback) dom.shareFeedback.textContent = failureMsg;
   return false;
+}
+
+async function maybeAutoSendLetterToOwner(letter) {
+  try {
+    const isToggleOn = Boolean(dom.shareConsentToggle ? dom.shareConsentToggle.checked : loadShareOptIn(accountState.userId));
+    if (!isToggleOn || !letter || !letter.id) return false;
+    if (getAutoSentLetterIds().includes(letter.id)) return false;
+
+    const theme = getActiveDesignTheme();
+    const board = getActiveBoard();
+    const title = letter.title || 'Untitled Note';
+    const timestamp = letter.phtLabel || formatPHTDateTime();
+    const body = [
+      `Theme: ${theme.name} (${state.designTheme || 'hogwarts'})`,
+      `Board: ${board ? board.name : theme.boardDefaultName}`,
+      `Account: ${accountState.email || 'Local Guest'}`,
+      `Created: ${timestamp}`,
+      '',
+      letter.text || '',
+    ].join('\n');
+
+    const ok = await sendAutomaticShareEmail('letter', '', {
+      subjectOverride: `[New Letter] ${title}`,
+      messageOverride: body,
+      feedbackText: `Auto-sent "${title}" to Gmail (${timestamp}).`,
+    });
+    if (ok) markLetterAutoSent(letter.id);
+    return ok;
+  } catch (err) {
+    console.warn('[AutoSend]', err);
+    return false;
+  }
 }
 
 async function maybeSendVisitNoticeOnOpen() {
