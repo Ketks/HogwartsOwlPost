@@ -399,7 +399,7 @@ button:focus-visible {
 /* ---------- Header ---------- */
 .site-header {
   position: relative;
-  z-index: 2;
+  z-index: 30;
   width: min(100%, 1180px);
   margin: 0 auto;
   padding: 1.2rem 1.4rem 0.7rem;
@@ -741,6 +741,36 @@ button:focus-visible {
   text-transform: uppercase;
   opacity: 0.8;
 }
+
+.dice-pips {
+  display: none;
+  position: absolute;
+  inset: 14%;
+  pointer-events: none;
+}
+
+.dice-pip {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pip-heart {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.dice-pip.pip-tl { top: 0; left: 0; }
+.dice-pip.pip-tr { top: 0; right: 0; }
+.dice-pip.pip-top { top: 0; left: 50%; transform: translateX(-50%); }
+.dice-pip.pip-bottom { bottom: 0; left: 50%; transform: translateX(-50%); }
+.dice-pip.pip-bl { bottom: 0; left: 0; }
+.dice-pip.pip-br { bottom: 0; right: 0; }
 
 .face-1 { transform: translateZ(var(--half)); }
 .face-2 { transform: rotateY(180deg) translateZ(var(--half)); }
@@ -1254,13 +1284,53 @@ button:focus-visible {
   transform: scale(1.08) translateY(4px);
 }
 
+.sorting-overlay.is-deliberating .sorting-hat-wrap {
+  animation: hatWobble 1.6s ease-in-out infinite alternate;
+}
+
 .sorting-overlay.is-talking .hat-mouth {
   animation: hatSpeak 0.42s ease-in-out infinite alternate;
+}
+
+@keyframes hatWobble {
+  0% { transform: scale(1.07) translateY(4px) rotate(-2.4deg); }
+  50% { transform: scale(1.1) translateY(2px) rotate(1.8deg); }
+  100% { transform: scale(1.08) translateY(5px) rotate(2.6deg); }
 }
 
 @keyframes hatSpeak {
   from { transform: scaleY(0.75) translateY(1px); }
   to { transform: scaleY(1.6) translateY(-2px); }
+}
+
+.sorting-overlay.is-revealing .sorting-card {
+  animation: sortingRevealBurst var(--sorting-step-duration, 2400ms) var(--ease-magical) forwards;
+}
+
+.sorting-overlay[data-sorting-reveal="gryffindor"] .sorting-card {
+  border-color: rgba(232, 178, 72, 0.85);
+  box-shadow: 0 22px 68px rgba(162, 26, 36, 0.55), 0 0 36px rgba(232, 178, 72, 0.35), inset 0 0 36px rgba(162, 26, 36, 0.32);
+}
+
+.sorting-overlay[data-sorting-reveal="hufflepuff"] .sorting-card {
+  border-color: rgba(242, 200, 74, 0.88);
+  box-shadow: 0 22px 68px rgba(176, 132, 34, 0.5), 0 0 36px rgba(242, 200, 74, 0.35), inset 0 0 36px rgba(176, 132, 34, 0.28);
+}
+
+.sorting-overlay[data-sorting-reveal="ravenclaw"] .sorting-card {
+  border-color: rgba(212, 166, 114, 0.86);
+  box-shadow: 0 22px 68px rgba(34, 74, 152, 0.55), 0 0 36px rgba(114, 158, 232, 0.35), inset 0 0 36px rgba(34, 74, 152, 0.32);
+}
+
+.sorting-overlay[data-sorting-reveal="slytherin"] .sorting-card {
+  border-color: rgba(188, 212, 202, 0.86);
+  box-shadow: 0 22px 68px rgba(28, 108, 76, 0.55), 0 0 36px rgba(110, 204, 162, 0.34), inset 0 0 36px rgba(28, 108, 76, 0.32);
+}
+
+@keyframes sortingRevealBurst {
+  0% { transform: scale(1); }
+  22% { transform: scale(1.03); }
+  100% { transform: scale(1); }
 }
 
 .sorting-title {
@@ -1285,6 +1355,21 @@ button:focus-visible {
 }
 
 .sorting-speech.is-swapping { opacity: 0; }
+
+.sorting-voice-caption {
+  margin: -0.35rem auto 0.85rem;
+  max-width: 390px;
+  padding: 0.38rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(242, 198, 102, 0.12);
+  border: 1px solid rgba(242, 198, 102, 0.28);
+  font-family: var(--font-letter);
+  font-style: italic;
+  font-size: 0.86rem;
+  line-height: 1.35;
+  color: #f6ddb0;
+  transition: opacity calc(var(--sorting-step-duration, 2400ms) * 0.18) ease;
+}
 
 .house-grid {
   display: grid;
@@ -3019,25 +3104,1437 @@ button:focus-visible {
   .bulletin-surface { border-width: 5px; }
 }
 
+/* ==========================================================================
+   HEADER MOBILE DROPDOWN & BOARD PENCIL EDIT DROPDOWN
+   ========================================================================== */
+.header-utility-wrap {
+  position: relative;
+  display: contents;
+}
+
+.mobile-menu-btn {
+  display: none;
+}
+
+.header-utility-menu {
+  display: contents;
+}
+
+@media (max-width: 768px) {
+  .site-header {
+    padding: 1rem 1rem 0.65rem;
+    gap: 0.75rem;
+  }
+
+  .brand {
+    width: 100%;
+    padding-right: 96px;
+  }
+
+  .header-actions {
+    width: 100%;
+    gap: 0.42rem;
+  }
+
+  .header-actions > .icon-pill-btn {
+    min-height: 38px;
+    padding: 0.36rem 0.72rem;
+    font-size: 0.69rem;
+  }
+
+  .header-utility-wrap {
+    display: inline-flex;
+    align-items: center;
+    position: absolute;
+    top: 1.05rem;
+    right: 1rem;
+    z-index: 55;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+    min-height: 38px;
+    padding: 0.36rem 0.78rem;
+    font-size: 0.7rem;
+  }
+
+  .header-utility-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    z-index: 60;
+    width: min(230px, calc(100vw - 2rem));
+    padding: 0.55rem;
+    border-radius: 16px;
+    border: 1px solid var(--accent);
+    background: var(--bg-base);
+    box-shadow: 0 20px 46px rgba(0, 0, 0, 0.52);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.4rem;
+  }
+
+  .header-utility-menu.is-open {
+    display: flex;
+    animation: fadeSlideUp 0.2s var(--ease-magical);
+  }
+
+  .header-utility-menu .icon-pill-btn,
+  .header-utility-menu .theme-toggle {
+    width: 100%;
+    min-height: 40px;
+    padding: 0.45rem 0.78rem;
+    border-radius: 11px;
+    justify-content: flex-start;
+  }
+
+  .header-utility-menu .count-pill {
+    margin-left: auto;
+  }
+}
+
+.board-edit-menu-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.board-edit-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+}
+
+.board-edit-dropdown {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  z-index: 35;
+  min-width: 148px;
+  padding: 0.38rem;
+  border-radius: 12px;
+  border: 1px solid var(--surface-border);
+  background: var(--bg-base);
+  box-shadow: var(--shadow-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.board-dropdown-item {
+  width: 100%;
+  text-align: left;
+  padding: 0.48rem 0.72rem;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.board-dropdown-item:hover {
+  background: var(--surface);
+  color: var(--accent-bright);
+}
+
+/* ==========================================================================
+   SPECIAL DESIGN / MUSIC / SFX PICKER MODAL
+   ========================================================================== */
+.design-picker-card {
+  width: min(92vw, 520px);
+}
+
+.design-choice-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.35rem;
+}
+
+.design-choice-card {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.85rem 0.95rem;
+  border-radius: 12px;
+  border: 1.5px solid rgba(130, 96, 48, 0.38);
+  background: rgba(255, 255, 255, 0.56);
+  color: var(--parchment-ink);
+  text-align: left;
+  transition: transform 0.2s var(--ease-magical), border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.design-choice-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--house-solid);
+  background: rgba(255, 255, 255, 0.84);
+}
+
+.design-choice-card.is-selected {
+  border-color: var(--house-solid);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 2px rgba(168, 122, 42, 0.22);
+}
+
+.design-swatch {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 2px solid rgba(40, 20, 12, 0.28);
+}
+
+.swatch-hogwarts { background: linear-gradient(135deg, #8e1922 48%, #dfa94a 52%); }
+.swatch-who-knows { background: linear-gradient(135deg, #8a0e14 52%, #200a0b 78%, #8ac4af 100%); }
+.swatch-slow-dance { background: linear-gradient(135deg, #e391aa 58%, #f7dce3 76%, #7e7437 100%); }
+
+.design-choice-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.design-choice-title {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--letter-heading);
+}
+
+.design-choice-desc {
+  font-size: 0.78rem;
+  line-height: 1.38;
+  color: var(--parchment-subtle);
+}
+
+.design-active-pill {
+  display: none;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: var(--house-solid);
+  color: #fff8ee;
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.design-choice-card.is-selected .design-active-pill {
+  display: inline-block;
+}
+
+/* ==========================================================================
+   AMBIENT EMBLEMS & YOUTUBE BGM HOST
+   ========================================================================== */
+.who-knows-emblems,
+.slow-dance-lilies {
+  display: none;
+  position: absolute;
+  pointer-events: none;
+}
+
+[data-design="who-knows"] .who-knows-emblems {
+  display: block;
+  top: 1.1rem;
+  left: 1.25rem;
+  width: clamp(135px, 22vw, 210px);
+  color: rgba(242, 206, 198, 0.22);
+}
+
+[data-design="who-knows"][data-theme="light"] .who-knows-emblems {
+  color: rgba(120, 14, 20, 0.18);
+}
+
+[data-design="slow-dance"] .slow-dance-lilies {
+  display: block;
+  bottom: 1.2rem;
+  right: 1.2rem;
+  width: clamp(150px, 24vw, 220px);
+  color: rgba(246, 213, 220, 0.26);
+}
+
+[data-design="slow-dance"][data-theme="light"] .slow-dance-lilies {
+  color: rgba(126, 116, 55, 0.2);
+}
+
+.yt-bgm-host {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  left: -9999px;
+  top: -9999px;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Default visibility for Hogwarts delivery, transition, and board-pinning actors */
+.sd-garden-fence-top,
+.sd-garden-fence-bottom,
+.paper-delivery-stage,
+.butterfly-delivery-stage,
+.car-road-stage,
+.lily-butterfly-stage,
+.crumple-actor,
+.flower-unbloom-actor {
+  display: none;
+}
+
+/* ==========================================================================
+   SPECIAL DESIGN 1: WHO KNOWS (Daniel Caesar)
+   ========================================================================== */
+[data-design="who-knows"][data-theme="dark"] {
+  --bg-base: #6e0b10;
+  --bg-gradient-1: rgba(196, 22, 30, 0.56);
+  --bg-gradient-2: rgba(18, 5, 6, 0.72);
+  --bg-vignette: rgba(16, 3, 4, 0.84);
+  --surface: rgba(28, 9, 11, 0.86);
+  --surface-border: rgba(220, 178, 168, 0.28);
+  --text-primary: #f3e6e0;
+  --text-secondary: #d8beb6;
+  --text-muted: #b08a82;
+  --house-solid: #8f1117;
+  --house-bright: #b81b23;
+  --house-deep: #4e070b;
+  --accent: #dfc1b6;
+  --accent-bright: #f4ded6;
+  --accent-soft: #9ed1bd; /* Subtle Coke Bottle Green edition accent */
+  --crest-fill: #35090c;
+  --die-face-bg: linear-gradient(145deg, #7d1016 0%, #3d090c 60%, #1c0507 100%);
+  --die-face-border: #d8b5aa;
+  --die-face-ink: #f4e4dd;
+  --die-glow: rgba(196, 28, 36, 0.52);
+  --die-shadow: rgba(0, 0, 0, 0.72);
+  --modal-backdrop: rgba(14, 4, 5, 0.84);
+  --ember-color: 224, 176, 164;
+  --ring-color: rgba(226, 184, 172, 0.22);
+  --letter-heading: #4e0b10;
+  --ribbon-grad: linear-gradient(90deg, #3a0609 0%, #8f1117 38%, #8ac4af 50%, #8f1117 62%, #3a0609 100%);
+  --seal-grad: radial-gradient(circle at 32% 30%, #a81c24 0%, #660b10 62%, #360407 100%);
+  --reveal-bg: linear-gradient(160deg, rgba(84, 10, 15, 0.95) 0%, rgba(26, 7, 8, 0.97) 100%);
+  --parchment-bg:
+    radial-gradient(ellipse at 20% 15%, rgba(249, 243, 240, 0.96), transparent 55%),
+    radial-gradient(ellipse at 82% 86%, rgba(198, 168, 162, 0.34), transparent 55%),
+    linear-gradient(165deg, #f3ebe7 0%, #e4d6d0 55%, #d6c2ba 100%);
+  --parchment-ink: #231112;
+  --parchment-subtle: #663d3f;
+  --parchment-border: #8b3b40;
+  --shadow-elevated: 0 28px 72px rgba(0, 0, 0, 0.72);
+}
+
+[data-design="who-knows"][data-theme="light"] {
+  --bg-base: #efe3df;
+  --bg-gradient-1: rgba(168, 28, 36, 0.16);
+  --bg-gradient-2: rgba(138, 196, 175, 0.18);
+  --bg-vignette: rgba(82, 16, 20, 0.16);
+  --surface: rgba(252, 246, 244, 0.9);
+  --surface-border: rgba(140, 26, 32, 0.28);
+  --text-primary: #260d0e;
+  --text-secondary: #5e2c2f;
+  --text-muted: #7c4b4e;
+  --house-solid: #8f1117;
+  --house-bright: #b81b23;
+  --house-deep: #59080c;
+  --accent: #8f1117;
+  --accent-bright: #b81b23;
+  --accent-soft: #8ac4af;
+  --crest-fill: #6a0c11;
+  --die-face-bg: linear-gradient(145deg, #881218 0%, #520a0e 60%, #2a0608 100%);
+  --die-face-border: #e0c3ba;
+  --die-face-ink: #f7eae4;
+  --die-glow: rgba(154, 24, 32, 0.34);
+  --die-shadow: rgba(46, 12, 14, 0.3);
+  --modal-backdrop: rgba(34, 10, 12, 0.64);
+  --ember-color: 158, 32, 38;
+  --ring-color: rgba(142, 28, 34, 0.22);
+  --letter-heading: #4e0b10;
+  --ribbon-grad: linear-gradient(90deg, #3a0609 0%, #8f1117 38%, #8ac4af 50%, #8f1117 62%, #3a0609 100%);
+  --seal-grad: radial-gradient(circle at 32% 30%, #a81c24 0%, #660b10 62%, #360407 100%);
+  --reveal-bg: linear-gradient(160deg, rgba(252, 244, 242, 0.96) 0%, rgba(232, 212, 208, 0.96) 100%);
+  --parchment-bg:
+    radial-gradient(ellipse at 20% 15%, rgba(252, 248, 246, 0.96), transparent 55%),
+    radial-gradient(ellipse at 82% 86%, rgba(198, 168, 162, 0.3), transparent 55%),
+    linear-gradient(165deg, #f5efec 0%, #e7dbd6 55%, #d8c6bf 100%);
+  --parchment-ink: #231112;
+  --parchment-subtle: #663d3f;
+  --parchment-border: #8b3b40;
+  --shadow-elevated: 0 24px 64px rgba(48, 14, 16, 0.24);
+}
+
+[data-design="who-knows"] .count-pill {
+  color: var(--accent-soft);
+}
+
+/* Who Knows: Clean Home Screen Typography (no background logo glyphs or opaque text boxes) */
+[data-design="who-knows"] .hearth-glow {
+  background:
+    radial-gradient(ellipse 68% 54% at 50% 42%, var(--bg-gradient-1), transparent 72%),
+    radial-gradient(ellipse 60% 46% at 50% 88%, rgba(56, 22, 46, 0.36), transparent 70%);
+}
+
+[data-design="who-knows"] #diceView .intro-block,
+[data-design="who-knows"] #diceView .controls-panel {
+  background: transparent;
+  border: none;
+  padding: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+/* Who Knows: Classic White Dice with Black Dots + Center Title Text */
+[data-design="who-knows"] .dice-face {
+  background: linear-gradient(145deg, #ffffff 0%, #f1efe9 100%);
+  border: 2px solid #d5cfc4;
+  box-shadow:
+    inset 0 0 14px rgba(0, 0, 0, 0.08),
+    inset 0 0 0 4px rgba(255, 255, 255, 0.72),
+    0 10px 26px rgba(0, 0, 0, 0.44);
+  color: #161414;
+}
+
+[data-design="who-knows"] .face-emblem,
+[data-design="who-knows"] .face-corner {
+  display: none;
+}
+
+[data-design="who-knows"] .dice-pips {
+  display: block;
+}
+
+[data-design="who-knows"] .dice-pip {
+  background: #171515;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.25), 0 1px 1px rgba(0, 0, 0, 0.25);
+}
+
+[data-design="who-knows"] .face-numeral {
+  font-size: clamp(0.88rem, 1.9vw, 1.15rem);
+  color: #171515;
+}
+
+[data-design="who-knows"] .face-caption {
+  font-weight: 700;
+  color: #3a191b;
+  opacity: 0.92;
+}
+
+[data-design="who-knows"] .roll-btn {
+  border-color: rgba(228, 194, 162, 0.85);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.42),
+    0 0 22px rgba(196, 36, 44, 0.34),
+    inset 0 1px 0 rgba(255, 242, 232, 0.32);
+}
+
+/* Who Knows: Crumpled Paper Delivery Overlay */
+[data-design="who-knows"] .owl-flight-path,
+[data-design="who-knows"] .butterfly-delivery-stage {
+  display: none;
+}
+
+[data-design="who-knows"] .paper-delivery-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.paper-crumple-actor {
+  position: relative;
+  width: min(290px, 78vw);
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.paper-ball-shadow {
+  position: absolute;
+  bottom: 24px;
+  width: 112px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.55) 0%, transparent 72%);
+  animation: paperShadowPulse 2.9s ease forwards;
+}
+
+.paper-ball-shell {
+  width: 132px;
+  height: 132px;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.52));
+  animation: paperBallArrive 2.9s cubic-bezier(0.24, 0.72, 0.28, 1) forwards;
+}
+
+.paper-unfold-sheet {
+  position: absolute;
+  width: 230px;
+  height: 162px;
+  padding: 22px 24px;
+  border-radius: 6px;
+  background:
+    linear-gradient(132deg, transparent 42%, rgba(120, 32, 36, 0.14) 48%, transparent 52%),
+    linear-gradient(48deg, transparent 36%, rgba(80, 20, 24, 0.12) 42%, transparent 46%),
+    linear-gradient(160deg, #f5ede9 0%, #dfd0c9 100%);
+  border: 1.5px solid #8b3b40;
+  clip-path: polygon(2% 0%, 97% 2%, 100% 96%, 94% 100%, 4% 98%, 0% 7%);
+  box-shadow: 0 22px 42px rgba(0, 0, 0, 0.48);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 11px;
+  opacity: 0;
+  transform: scale(0.32) rotate(-14deg);
+  animation: paperSheetUnfold 2.9s cubic-bezier(0.24, 0.72, 0.28, 1) forwards;
+}
+
+.paper-unfold-title {
+  display: block;
+  width: 44%;
+  height: 6px;
+  margin-bottom: 4px;
+  border-radius: 4px;
+  background: rgba(125, 24, 30, 0.52);
+}
+
+.paper-unfold-line {
+  display: block;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(94, 34, 38, 0.36);
+}
+.paper-unfold-line.w70 { width: 70%; }
+.paper-unfold-line.w90 { width: 90%; }
+.paper-unfold-line.w80 { width: 80%; }
+.paper-unfold-line.w60 { width: 60%; }
+
+@keyframes paperShadowPulse {
+  0% { opacity: 0; transform: scale(0.5); }
+  28%, 68% { opacity: 0.85; transform: scale(1.05); }
+  100% { opacity: 0; transform: scale(1.3); }
+}
+
+@keyframes paperBallArrive {
+  0% { opacity: 0; transform: translateY(-110px) scale(0.45) rotate(-38deg); }
+  26% { opacity: 1; transform: translateY(4px) scale(1.08) rotate(12deg); }
+  40% { opacity: 1; transform: translateY(-6px) scale(0.96) rotate(-8deg); }
+  54% { opacity: 1; transform: translateY(0) scale(1.04) rotate(4deg); }
+  74% { opacity: 0; transform: scale(1.42) rotate(0deg); }
+  100% { opacity: 0; transform: scale(1.45); }
+}
+
+@keyframes paperSheetUnfold {
+  0%, 44% { opacity: 0; transform: scale(0.32) rotate(-14deg); }
+  66% { opacity: 1; transform: scale(1.06) rotate(2deg); }
+  84% { opacity: 1; transform: scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: scale(1.08) translateY(-12px); }
+}
+
+/* Who Knows: Crumpled Paper Letter Modal */
+[data-design="who-knows"] .letter-scroll {
+  border-radius: 8px;
+  background:
+    linear-gradient(128deg, transparent 32%, rgba(92, 24, 28, 0.08) 36%, transparent 39%),
+    linear-gradient(42deg, transparent 58%, rgba(92, 24, 28, 0.07) 61%, transparent 64%),
+    linear-gradient(168deg, transparent 20%, rgba(255, 255, 255, 0.48) 23%, transparent 26%),
+    var(--parchment-bg);
+  clip-path: polygon(1% 0.5%, 99% 0%, 99.6% 98.8%, 96% 100%, 2% 99.2%, 0.4% 96%, 0% 3%);
+}
+
+[data-design="who-knows"] .wax-seal-disc {
+  border-radius: 10px;
+  transform: rotate(-6deg);
+}
+
+/* Who Knows: Red Car & Traffic Lights Transition */
+[data-design="who-knows"] .train-track-wrap,
+[data-design="who-knows"] .lily-butterfly-stage {
+  display: none;
+}
+
+[data-design="who-knows"] .car-road-stage {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 210px;
+}
+
+.traffic-light-post {
+  position: absolute;
+  left: clamp(24px, 8vw, 110px);
+  bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+}
+
+.traffic-light-head {
+  width: 28px;
+  padding: 5px;
+  border-radius: 8px;
+  background: #1b1213;
+  border: 1.5px solid #916560;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+}
+
+.tl-bulb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  opacity: 0.25;
+}
+
+.tl-red { background: #e8343c; animation: tlRed 3.4s forwards; }
+.tl-amber { background: #e8a834; animation: tlAmber 3.4s forwards; }
+.tl-green { background: #5cc98f; animation: tlGreen 3.4s forwards; }
+
+@keyframes tlRed { 0%, 22% { opacity: 1; box-shadow: 0 0 12px #e8343c; } 25%, 100% { opacity: 0.22; box-shadow: none; } }
+@keyframes tlAmber { 0%, 22% { opacity: 0.22; } 24%, 44% { opacity: 1; box-shadow: 0 0 12px #e8a834; } 46%, 100% { opacity: 0.22; box-shadow: none; } }
+@keyframes tlGreen { 0%, 44% { opacity: 0.22; } 46%, 100% { opacity: 1; box-shadow: 0 0 14px #5cc98f; } }
+
+.traffic-light-pole {
+  width: 5px;
+  height: 76px;
+  background: #3a2324;
+}
+
+.red-car-runner {
+  position: absolute;
+  bottom: 22px;
+  width: min(260px, 56vw);
+  transform: translateX(-110%);
+}
+
+.train-overlay.is-passing .red-car-runner {
+  animation: carPassSmooth 3.4s cubic-bezier(0.32, 0.05, 0.24, 1) forwards;
+}
+
+.car-headlight-beam {
+  position: absolute;
+  right: -76px;
+  bottom: 22px;
+  width: 88px;
+  height: 34px;
+  background: linear-gradient(90deg, rgba(255, 240, 194, 0.52) 0%, transparent 100%);
+  clip-path: polygon(0 38%, 100% 0, 100% 100%, 0 62%);
+  pointer-events: none;
+}
+
+.car-taillight-glow {
+  position: absolute;
+  left: -18px;
+  bottom: 24px;
+  width: 24px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 74, 74, 0.72), transparent 72%);
+  pointer-events: none;
+}
+
+.car-wheel-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: carWheelRotate 0.45s linear infinite;
+}
+
+@keyframes carWheelRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes carPassSmooth {
+  0% { transform: translateX(-105%); }
+  45% { transform: translateX(22vw); }
+  100% { transform: translateX(118vw); }
+}
+
+.red-car-svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.6));
+}
+
+.road-asphalt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  height: 18px;
+  background:
+    repeating-linear-gradient(90deg, rgba(240, 212, 198, 0.55) 0 28px, transparent 28px 64px) 0 7px / 100% 3px no-repeat,
+    linear-gradient(180deg, #2b1a1b 0%, #160c0d 100%);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
+}
+
+/* Who Knows: Hide LOOK bar & Display Floating Warm Wood Wall Shelves + Crumpled Paper Notes */
+[data-design="who-knows"] .board-style-wrap {
+  display: none;
+}
+
+[data-design="who-knows"] .bulletin-surface {
+  border-radius: 18px;
+  border: 1px solid var(--surface-border);
+  padding: 1.65rem clamp(1.1rem, 3.2vw, 2.2rem) 2.1rem;
+  background:
+    radial-gradient(ellipse at 50% 15%, rgba(196, 22, 30, 0.14), transparent 72%),
+    linear-gradient(180deg, rgba(28, 9, 11, 0.62) 0%, rgba(18, 5, 7, 0.72) 100%);
+  box-shadow: inset 0 8px 28px rgba(0, 0, 0, 0.38), var(--shadow-elevated);
+}
+
+[data-design="who-knows"][data-theme="light"] .bulletin-surface {
+  background:
+    radial-gradient(ellipse at 50% 15%, rgba(168, 28, 36, 0.08), transparent 72%),
+    linear-gradient(180deg, rgba(252, 244, 241, 0.82) 0%, rgba(238, 224, 218, 0.88) 100%);
+  box-shadow: inset 0 6px 20px rgba(82, 16, 20, 0.08), var(--shadow-elevated);
+}
+
+[data-design="who-knows"] .envelope-grid {
+  display: block;
+}
+
+.wk-shelf-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+}
+
+.wk-shelf-row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.wk-shelf-items {
+  min-height: 112px;
+  padding: 0.4rem clamp(0.6rem, 2.5vw, 1.5rem) 0.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 0.9rem 1.1rem;
+}
+
+.wk-shelf-empty-hint {
+  margin: 1.5rem auto;
+  text-align: center;
+  font-family: var(--font-letter);
+  font-style: italic;
+  font-size: clamp(1.06rem, 2.3vw, 1.28rem);
+  color: var(--text-secondary);
+}
+
+.wk-shelf-plank {
+  height: 18px;
+  width: 100%;
+  border-radius: 7px;
+  background:
+    repeating-linear-gradient(90deg, rgba(130, 68, 28, 0.14) 0 42px, transparent 42px 96px),
+    linear-gradient(180deg, #efaa77 0%, #df925c 55%, #c97c46 100%);
+  border-top: 1px solid rgba(255, 222, 190, 0.55);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.36);
+}
+
+.wk-shelf-brackets {
+  position: relative;
+  height: 28px;
+  margin: 0 clamp(1.1rem, 5vw, 3.2rem);
+}
+
+.wk-bracket {
+  position: absolute;
+  top: 0;
+  width: 34px;
+  height: 26px;
+  background: linear-gradient(180deg, #b96c3a 0%, #9c562a 100%);
+  clip-path: polygon(0 0, 100% 0, 68% 100%, 32% 100%);
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.34));
+}
+
+.wk-bracket.left { left: 0; }
+.wk-bracket.right { right: 0; }
+
+[data-design="who-knows"] .pinned-envelope.wk-paper-note {
+  width: 96px;
+  height: auto;
+  aspect-ratio: auto;
+  margin-bottom: -4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  transform: rotate(clamp(-3deg, var(--tilt, 0deg), 3deg));
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.36));
+}
+
+[data-design="who-knows"] .pinned-envelope.wk-paper-note:hover {
+  transform: translateY(-6px) scale(1.06) rotate(0deg);
+  filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.45));
+}
+
+.wk-paper-ball-svg {
+  width: 78px;
+  height: 74px;
+  display: block;
+}
+
+.wk-paper-tag {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 0.2rem 0.4rem;
+  border-radius: 6px;
+  background: rgba(250, 246, 238, 0.92);
+  border: 1px solid #d4c9b8;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+[data-design="who-knows"] .pinned-label {
+  color: #231112;
+  font-size: 0.64rem;
+  line-height: 1.2;
+}
+
+[data-design="who-knows"] .pinned-date {
+  color: #663d3f;
+  font-size: 0.56rem;
+}
+
+/* Who Knows: Crumple Paper onto Floating Shelf Cutscene */
+[data-design="who-knows"] .env-actor,
+[data-design="who-knows"] .flower-unbloom-actor {
+  display: none;
+}
+
+[data-design="who-knows"] .crumple-actor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: min(260px, 74vw);
+  height: 196px;
+}
+
+.crumple-sheet-flat {
+  width: 170px;
+  height: 132px;
+  padding: 16px;
+  border-radius: 6px;
+  background: linear-gradient(160deg, #faf6ee, #e8e0d2);
+  border: 1.5px solid #c8bcab;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.7s ease, opacity 0.45s ease;
+}
+
+.crumple-ball {
+  position: absolute;
+  width: 108px;
+  height: 108px;
+  opacity: 0;
+  transform: scale(1.35);
+}
+
+.crumple-shelf-ledge {
+  position: absolute;
+  bottom: 10px;
+  left: 8%;
+  right: 8%;
+  height: 16px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #efaa77 0%, #df925c 55%, #c97c46 100%);
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.42);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+@keyframes paperCrumple {
+  0%   { opacity: 0.4; transform: scale(1.35) rotate(-14deg); clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%); }
+  45%  { opacity: 1; transform: scale(1.06) rotate(8deg); clip-path: polygon(8% 4%, 92% 9%, 96% 88%, 5% 94%); }
+  100% { opacity: 1; transform: scale(1) rotate(-6deg); clip-path: polygon(16% 10%, 54% 2%, 88% 14%, 96% 52%, 84% 90%, 48% 98%, 14% 88%, 6% 48%); }
+}
+
+.env-cutscene-overlay.stage-insert .crumple-sheet-flat {
+  transform: scale(0.75) rotate(-5deg);
+}
+
+.env-cutscene-overlay.stage-close .crumple-sheet-flat {
+  transform: scale(0.35) rotate(14deg);
+  opacity: 0;
+}
+
+.env-cutscene-overlay.stage-close .crumple-ball {
+  animation: paperCrumple 0.7s var(--ease-magical) forwards;
+}
+
+.env-cutscene-overlay.stage-seal .crumple-ball {
+  opacity: 1;
+  transform: scale(1) rotate(-6deg);
+}
+
+.env-cutscene-overlay.stage-seal .crumple-shelf-ledge,
+.env-cutscene-overlay.stage-pin .crumple-shelf-ledge {
+  opacity: 1;
+}
+
+.env-cutscene-overlay.stage-pin .crumple-ball {
+  opacity: 1;
+  transform: translateY(38px) scale(0.72) rotate(4deg);
+  transition: transform 0.6s var(--ease-magical);
+}
+
+/* ==========================================================================
+   SPECIAL DESIGN 2: SLOW DANCE (Clairo — Major Baby Pink + Olive Accents)
+   ========================================================================== */
+[data-design="slow-dance"][data-theme="dark"] {
+  --bg-base: #3a1f29;
+  --bg-gradient-1: rgba(244, 178, 198, 0.42);
+  --bg-gradient-2: rgba(161, 153, 107, 0.22);
+  --bg-vignette: rgba(24, 10, 16, 0.72);
+  --surface: rgba(88, 42, 58, 0.84);
+  --surface-border: rgba(246, 200, 214, 0.42);
+  --text-primary: #fff3f6;
+  --text-secondary: #f8dce4;
+  --text-muted: #e3b8c6;
+  --house-solid: #c96f8b;
+  --house-bright: #e391aa;
+  --house-deep: #8f425c;
+  --accent: #aa9663;
+  --accent-bright: #f4ccd6;
+  --accent-soft: #fff4f6;
+  --crest-fill: #7e7437;
+  --die-face-bg: linear-gradient(145deg, #e59ab1 0%, #c96f8b 62%, #8f425c 100%);
+  --die-face-border: #f6d5dc;
+  --die-face-ink: #fff6f8;
+  --die-glow: rgba(244, 184, 202, 0.52);
+  --die-shadow: rgba(0, 0, 0, 0.48);
+  --modal-backdrop: rgba(34, 16, 22, 0.76);
+  --ember-color: 248, 198, 214;
+  --ring-color: rgba(246, 200, 214, 0.36);
+  --letter-heading: #7a2e47;
+  --ribbon-grad: linear-gradient(90deg, #e391aa 0%, #f7dce3 50%, #a1996b 100%);
+  --seal-grad: radial-gradient(circle at 32% 30%, #f7dce3 0%, #d9829d 62%, #a1996b 100%);
+  --reveal-bg: linear-gradient(160deg, rgba(132, 62, 86, 0.94) 0%, rgba(62, 26, 38, 0.96) 100%);
+  --parchment-bg:
+    radial-gradient(circle at 50% 44%, rgba(255, 246, 249, 0.96) 0%, rgba(246, 198, 214, 0.58) 52%, rgba(161, 153, 107, 0.2) 100%),
+    linear-gradient(165deg, #fff5f8 0%, #f9d5e0 58%, #f0c2d1 100%);
+  --parchment-ink: #4a2230;
+  --parchment-subtle: #635920;
+  --parchment-border: #aa9663;
+  --shadow-elevated: 0 28px 72px rgba(24, 8, 14, 0.58);
+}
+
+[data-design="slow-dance"][data-theme="light"] {
+  --bg-base: #fbe4eb;
+  --bg-gradient-1: rgba(244, 178, 198, 0.55);
+  --bg-gradient-2: rgba(161, 153, 107, 0.2);
+  --bg-vignette: rgba(164, 92, 114, 0.16);
+  --surface: rgba(255, 244, 247, 0.9);
+  --surface-border: rgba(201, 111, 139, 0.42);
+  --text-primary: #4a2030;
+  --text-secondary: #75344b;
+  --text-muted: #7e7437;
+  --house-solid: #c96f8b;
+  --house-bright: #e391aa;
+  --house-deep: #964560;
+  --accent: #7e7437;
+  --accent-bright: #aa9663;
+  --accent-soft: #f6d5dc;
+  --crest-fill: #c96f8b;
+  --die-face-bg: linear-gradient(145deg, #e89cb3 0%, #c96f8b 58%, #964560 100%);
+  --die-face-border: #fff5f7;
+  --die-face-ink: #fff8fa;
+  --die-glow: rgba(227, 145, 170, 0.52);
+  --die-shadow: rgba(114, 48, 70, 0.26);
+  --modal-backdrop: rgba(88, 36, 54, 0.48);
+  --ember-color: 227, 145, 170;
+  --ring-color: rgba(201, 111, 139, 0.32);
+  --letter-heading: #7a2e47;
+  --ribbon-grad: linear-gradient(90deg, #e391aa 0%, #f7dce3 50%, #a1996b 100%);
+  --seal-grad: radial-gradient(circle at 32% 30%, #f7dce3 0%, #d9829d 62%, #a1996b 100%);
+  --reveal-bg: linear-gradient(160deg, rgba(255, 246, 249, 0.97) 0%, rgba(248, 210, 222, 0.96) 100%);
+  --parchment-bg:
+    radial-gradient(circle at 50% 44%, rgba(255, 248, 250, 0.98) 0%, rgba(246, 200, 214, 0.56) 54%, rgba(161, 153, 107, 0.18) 100%),
+    linear-gradient(165deg, #fff6f9 0%, #fad8e2 58%, #f2c6d4 100%);
+  --parchment-ink: #4a2030;
+  --parchment-subtle: #635920;
+  --parchment-border: #aa9663;
+  --shadow-elevated: 0 24px 64px rgba(114, 48, 70, 0.22);
+}
+
+/* Slow Dance: Home Screen Blush Aura, Botanical Lace Rings & Soft Roll Pill */
+[data-design="slow-dance"] .hearth-glow {
+  background:
+    radial-gradient(ellipse 62% 52% at 50% 38%, var(--bg-gradient-1), transparent 72%),
+    radial-gradient(ellipse 56% 42% at 50% 90%, var(--bg-gradient-2), transparent 68%),
+    repeating-linear-gradient(135deg, rgba(255, 244, 247, 0.025) 0 2px, transparent 2px 12px);
+}
+
+[data-design="slow-dance"] .rune-ring-outer {
+  border: 2px dotted rgba(246, 200, 214, 0.55);
+  box-shadow: 0 0 0 6px rgba(170, 150, 99, 0.12);
+}
+
+[data-design="slow-dance"] .rune-ring-inner {
+  border: 1px solid rgba(170, 150, 99, 0.45);
+  box-shadow: inset 0 0 18px rgba(244, 178, 198, 0.18);
+}
+
+[data-design="slow-dance"] .roll-btn {
+  border-color: #f4ccd6;
+  background: linear-gradient(135deg, #e799b1 0%, #c96f8b 56%, #a1996b 100%);
+  color: #fff8fa;
+  box-shadow:
+    0 12px 28px rgba(114, 48, 70, 0.28),
+    0 0 22px rgba(244, 184, 202, 0.45),
+    0 0 12px rgba(170, 150, 99, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* Slow Dance: Classic White/Blush Dice with Pink Heart Pips + Center Titles */
+[data-design="slow-dance"] .dice-face {
+  background: linear-gradient(145deg, #ffffff 0%, #fff4f7 100%);
+  border: 2px solid #f4c6d5;
+  box-shadow:
+    inset 0 0 14px rgba(227, 145, 170, 0.14),
+    inset 0 0 0 4px rgba(255, 255, 255, 0.8),
+    0 10px 26px rgba(96, 36, 56, 0.34);
+  color: #5b2236;
+}
+
+[data-design="slow-dance"] .face-emblem,
+[data-design="slow-dance"] .face-corner {
+  display: none;
+}
+
+[data-design="slow-dance"] .dice-pips {
+  display: block;
+}
+
+[data-design="slow-dance"] .dice-pip {
+  width: 13px;
+  height: 13px;
+  background: transparent;
+  color: #e86f96;
+  filter: drop-shadow(0 1px 1px rgba(114, 48, 70, 0.18));
+}
+
+[data-design="slow-dance"] .pip-heart {
+  display: block;
+}
+
+[data-design="slow-dance"] .face-numeral {
+  font-size: clamp(0.88rem, 1.9vw, 1.15rem);
+  color: #6b2940;
+}
+
+[data-design="slow-dance"] .face-caption {
+  font-weight: 700;
+  color: #8a435a;
+  opacity: 0.94;
+}
+
+/* Slow Dance: Butterfly Carrying Lily Delivery */
+[data-design="slow-dance"] .owl-flight-path,
+[data-design="slow-dance"] .paper-delivery-stage {
+  display: none;
+}
+
+[data-design="slow-dance"] .butterfly-delivery-stage {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(300px, 72vw);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+}
+
+[data-design="slow-dance"] .owl-overlay.is-flying .butterfly-delivery-stage {
+  animation: owlSwoop 3s cubic-bezier(0.28, 0.08, 0.22, 1) forwards;
+}
+
+.butterfly-carrier {
+  position: relative;
+  filter: drop-shadow(0 14px 22px rgba(99, 89, 32, 0.34));
+}
+
+.butterfly-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.bf-wing-front { transform-origin: 108px 74px; animation: wingFlapFront 0.34s ease-in-out infinite alternate; }
+.bf-wing-back { transform-origin: 104px 74px; animation: wingFlapBack 0.34s ease-in-out infinite alternate; }
+
+.petal-spark {
+  position: absolute;
+  color: #f6d5dc;
+  font-size: 1.05rem;
+  animation: sparkDrift 1.2s ease-in-out infinite alternate;
+}
+.petal-spark.p1 { right: 6%; top: 32%; }
+.petal-spark.p2 { right: 0; top: 54%; animation-delay: 0.3s; color: #fff4f6; }
+.petal-spark.p3 { right: 12%; top: 68%; animation-delay: 0.55s; }
+.petal-spark.p4 { left: 4%; top: 44%; animation-delay: 0.8s; color: #fbe2e8; }
+
+/* Slow Dance: Blooming Flower Center Letter Modal */
+[data-design="slow-dance"] .letter-scroll {
+  border-radius: 28px;
+  box-shadow: var(--shadow-elevated), 0 0 0 2px rgba(244, 204, 214, 0.85), 0 0 42px rgba(244, 204, 214, 0.35);
+}
+
+[data-design="slow-dance"] .letter-inner-frame {
+  border-radius: 22px;
+  border-color: rgba(170, 150, 99, 0.45);
+}
+
+[data-design="slow-dance"] .wax-seal-disc {
+  border-color: #aa9663;
+  color: #635920;
+}
+
+/* Slow Dance: Butterfly + Trail of Lilies & Flowers Transition */
+[data-design="slow-dance"] .train-track-wrap,
+[data-design="slow-dance"] .car-road-stage {
+  display: none;
+}
+
+[data-design="slow-dance"] .lily-butterfly-stage {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 210px;
+}
+
+.lily-trail-runner {
+  position: absolute;
+  bottom: 42px;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  transform: translateX(-110%);
+}
+
+.train-overlay.is-passing .lily-trail-runner {
+  animation: carPassSmooth 3.4s cubic-bezier(0.32, 0.05, 0.25, 1) forwards;
+}
+
+.flower-trail-stream {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.trail-lily {
+  width: 34px;
+  height: 34px;
+  filter: drop-shadow(0 3px 8px rgba(99, 89, 32, 0.45));
+  animation: trailBob 0.75s ease-in-out infinite alternate;
+}
+.trail-lily.l2 { width: 28px; height: 28px; animation-delay: 0.2s; }
+.trail-lily.l3 { width: 38px; height: 38px; animation-delay: 0.4s; }
+
+.trail-flower {
+  font-size: 1.45rem;
+  color: #f6d5dc;
+  text-shadow: 0 2px 10px rgba(170, 150, 99, 0.6);
+  animation: trailBob 0.7s ease-in-out infinite alternate;
+}
+.trail-flower.f2 { color: #fff4f6; animation-delay: 0.15s; font-size: 1.25rem; }
+.trail-flower.f3 { color: #aa9663; animation-delay: 0.3s; }
+
+@keyframes trailBob {
+  from { transform: translateY(0) scale(0.95); }
+  to { transform: translateY(-9px) scale(1.1); }
+}
+
+.trail-butterfly-svg {
+  width: min(170px, 38vw);
+  height: auto;
+}
+
+.garden-meadow-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  height: 18px;
+  background:
+    repeating-linear-gradient(90deg, rgba(244, 204, 214, 0.35) 0 8px, transparent 8px 34px) 0 4px / 100% 6px no-repeat,
+    linear-gradient(180deg, rgba(161, 153, 107, 0.75) 0%, rgba(99, 89, 32, 0.94) 100%);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+/* Slow Dance: Hide LOOK bar & Top-Down Wooden-Fenced Sunlit Green Garden Lawn + Bloomed Pink Lilies */
+[data-design="slow-dance"] .board-style-wrap {
+  display: none;
+}
+
+[data-design="slow-dance"] .sd-garden-fence-top,
+[data-design="slow-dance"] .sd-garden-fence-bottom {
+  display: block;
+  width: 100%;
+  line-height: 0;
+  pointer-events: none;
+}
+
+.sd-fence-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+[data-design="slow-dance"] .bulletin-surface {
+  border-radius: 18px;
+  border: 6px solid #583c34;
+  padding: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(rgba(255, 248, 196, 0.36) 1.2px, transparent 1.8px) 0 0 / 34px 34px,
+    radial-gradient(rgba(62, 108, 30, 0.24) 1px, transparent 2px) 16px 14px / 22px 22px,
+    radial-gradient(ellipse 68% 60% at 50% 50%, #9bc743 0%, #86b639 58%, #6ea12f 100%);
+  box-shadow:
+    inset 0 14px 28px rgba(48, 76, 20, 0.28),
+    inset 0 -14px 28px rgba(48, 76, 20, 0.28),
+    var(--shadow-elevated);
+}
+
+[data-design="slow-dance"] .envelope-grid {
+  padding: 1.5rem clamp(1rem, 3vw, 2rem);
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 1.45rem 1.15rem;
+  align-items: end;
+}
+
+[data-design="slow-dance"] .bulletin-surface .board-empty-state {
+  color: #fffef4;
+  text-shadow: 0 2px 10px rgba(34, 58, 12, 0.55);
+}
+
+[data-design="slow-dance"] .pinned-envelope.sd-lily-note {
+  aspect-ratio: auto;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.22rem;
+  transform: rotate(clamp(-2.5deg, var(--tilt, 0deg), 2.5deg));
+  filter: drop-shadow(0 8px 10px rgba(38, 62, 16, 0.3));
+}
+
+[data-design="slow-dance"] .pinned-envelope.sd-lily-note:hover {
+  transform: rotate(0deg) translateY(-6px) scale(1.07);
+  filter: drop-shadow(0 12px 18px rgba(38, 62, 16, 0.42));
+}
+
+.sd-lily-flower-svg {
+  width: 96px;
+  height: 96px;
+  display: block;
+}
+
+.sd-lily-tag {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 132px;
+  padding: 0.22rem 0.48rem;
+  border-radius: 999px;
+  background: rgba(255, 248, 250, 0.92);
+  border: 1px solid rgba(228, 114, 139, 0.5);
+  box-shadow: 0 3px 8px rgba(36, 58, 14, 0.24);
+}
+
+[data-design="slow-dance"] .pinned-label {
+  color: #5b2236;
+  font-size: 0.64rem;
+  line-height: 1.2;
+}
+
+[data-design="slow-dance"] .pinned-date {
+  color: #58853a;
+  font-size: 0.56rem;
+}
+
+@media (max-width: 640px) {
+  [data-design="who-knows"] .bulletin-surface {
+    padding: 1.15rem 0.8rem 1.5rem;
+  }
+  .wk-shelf-items {
+    gap: 0.7rem 0.75rem;
+  }
+  [data-design="who-knows"] .pinned-envelope.wk-paper-note {
+    width: 82px;
+  }
+  [data-design="slow-dance"] .bulletin-surface {
+    border-width: 4px;
+    padding: 0;
+  }
+  [data-design="slow-dance"] .envelope-grid {
+    padding: 1.15rem 0.8rem;
+    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+    gap: 1.15rem 0.8rem;
+  }
+  .sd-lily-flower-svg {
+    width: 82px;
+    height: 82px;
+  }
+}
+
+/* Slow Dance: Fairy Dust -> Seed -> Planting -> Blooming Pink Lily Cutscene */
+[data-design="slow-dance"] .env-actor,
+[data-design="slow-dance"] .crumple-actor {
+  display: none;
+}
+
+[data-design="slow-dance"] .flower-unbloom-actor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 240px;
+  height: 210px;
+}
+
+.fairy-dust-swirl {
+  position: absolute;
+  inset: 14px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.fd-spark {
+  position: absolute;
+  font-size: 1.15rem;
+  color: #ff9fb2;
+  text-shadow: 0 0 12px rgba(255, 224, 146, 0.9);
+}
+.fd-spark.s1 { top: 18%; left: 20%; }
+.fd-spark.s2 { top: 12%; right: 22%; color: #ffe28a; }
+.fd-spark.s3 { top: 44%; left: 10%; color: #ffe28a; }
+.fd-spark.s4 { top: 48%; right: 12%; font-size: 1.4rem; }
+.fd-spark.s5 { bottom: 30%; left: 28%; color: #fff2f5; }
+.fd-spark.s6 { bottom: 32%; right: 26%; color: #ffe28a; }
+
+.lily-seed-pod {
+  position: absolute;
+  width: 20px;
+  height: 28px;
+  border-radius: 50% 50% 45% 45%;
+  background: radial-gradient(circle at 38% 30%, #ffe69a 0%, #c8a256 58%, #6d5520 100%);
+  box-shadow: 0 0 18px rgba(255, 224, 146, 0.85);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: transform 0.6s var(--ease-magical), opacity 0.45s ease;
+}
+
+.blooming-pink-lily-actor {
+  position: absolute;
+  bottom: 22px;
+  width: 112px;
+  height: 112px;
+  opacity: 0;
+  transform: scale(0.25) translateY(18px);
+  transform-origin: center bottom;
+  transition: transform 0.65s var(--ease-magical), opacity 0.45s ease;
+}
+
+.lily-garden-soil {
+  position: absolute;
+  bottom: 12px;
+  left: 16%;
+  right: 16%;
+  height: 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #86b639, #58853a);
+  box-shadow: 0 4px 12px rgba(40, 62, 16, 0.45);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+@keyframes fairyDustSwirl {
+  0%   { opacity: 0.95; transform: rotate(0deg) scale(1.25); }
+  100% { opacity: 0.25; transform: rotate(220deg) scale(0.22); }
+}
+
+.env-cutscene-overlay.stage-insert .fairy-dust-swirl {
+  opacity: 1;
+  animation: fairyDustSwirl 0.85s ease-in forwards;
+}
+
+.env-cutscene-overlay.stage-close .lily-seed-pod {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.env-cutscene-overlay.stage-seal .lily-garden-soil,
+.env-cutscene-overlay.stage-pin .lily-garden-soil {
+  opacity: 1;
+}
+
+.env-cutscene-overlay.stage-seal .lily-seed-pod {
+  opacity: 1;
+  transform: translateY(58px) scale(0.75);
+}
+
+.env-cutscene-overlay.stage-pin .lily-seed-pod {
+  opacity: 0;
+  transform: translateY(66px) scale(0.35);
+}
+
+.env-cutscene-overlay.stage-pin .blooming-pink-lily-actor {
+  opacity: 1;
+  transform: scale(1.06) translateY(0);
+}
+
 /* ---------- Reduced Motion Support ---------- */
 @media (prefers-reduced-motion: reduce) {
   .hearth-glow, .rune-ring-outer, .rune-ring-inner, .dice-scene, .dice-shadow,
   .dice-arena.is-rolling .dice-aura, .dice-arena.is-rolling .dice-trail,
   .dice-arena.is-rolling .dice-scene, .owl-wing-front, .owl-wing-back,
-  .feather-spark, .reveal-hint, .sorting-overlay.is-talking .hat-mouth {
+  .bf-wing-front, .bf-wing-back, .trail-flower, .petal-spark,
+  .feather-spark, .reveal-hint, .sorting-overlay.is-talking .hat-mouth,
+  .sorting-overlay.is-deliberating .sorting-hat-wrap, .sorting-overlay.is-revealing .sorting-card {
     animation: none !important;
   }
   .dice-cube, .reveal-overlay, .reveal-card, .sorting-overlay, .sorting-card,
   .sorting-speech, .holiday-overlay, .holiday-card, .env-cutscene-overlay,
   .env-actor, .env-letter-sheet, .env-top-flap, .env-wax-stamp, .env-pushpin,
+  .crumple-sheet-flat, .crumple-ball, .fairy-dust-swirl, .lily-seed-pod, .blooming-pink-lily-actor,
   .train-overlay, .site-header, .main-stage, .site-footer {
     transition-duration: 0.2s !important;
   }
+  .env-cutscene-overlay.stage-close .crumple-ball,
+  .env-cutscene-overlay.stage-insert .fairy-dust-swirl {
+    animation: none !important;
+  }
   .train-overlay.is-passing .train-carriage-group,
+  .train-overlay.is-passing .red-car-runner,
+  .train-overlay.is-passing .lily-trail-runner,
   .steam-puff {
     animation: none !important;
   }
-  .owl-overlay.is-flying .owl-flight-path {
+  .owl-overlay.is-flying .owl-flight-path,
+  [data-design="slow-dance"] .owl-overlay.is-flying .butterfly-delivery-stage {
     animation: reducedOwlFade 0.65s ease forwards !important;
   }
   .letter-scroll, .letter-modal-backdrop, .completion-backdrop, .completion-card,

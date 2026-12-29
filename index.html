@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-house="gryffindor">
+<html lang="en" data-theme="dark" data-house="gryffindor" data-design="hogwarts">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -28,6 +28,10 @@
         if (savedHouse === 'gryffindor' || savedHouse === 'hufflepuff' || savedHouse === 'ravenclaw' || savedHouse === 'slytherin') {
           document.documentElement.setAttribute('data-house', savedHouse);
         }
+        var savedDesign = localStorage.getItem('hogwarts-owl-design-theme-v1');
+        if (savedDesign === 'hogwarts' || savedDesign === 'who-knows' || savedDesign === 'slow-dance') {
+          document.documentElement.setAttribute('data-design', savedDesign);
+        }
       } catch (e) {}
     })();
   </script>
@@ -37,6 +41,20 @@
   <div class="ambient-backdrop" aria-hidden="true">
     <div class="hearth-glow"></div>
     <div class="hearth-vignette"></div>
+
+    <!-- Slow Dance (Clairo) subtle embossed lily linework -->
+    <div class="slow-dance-lilies">
+      <svg class="sd-lily-svg" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M110 105C102 68 118 42 138 24C144 50 132 78 110 105Z" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.08" />
+        <path d="M110 105C78 86 52 92 28 76C48 56 82 68 110 105Z" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.08" />
+        <path d="M110 105C144 88 172 94 196 80C178 58 140 68 110 105Z" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.08" />
+        <path d="M110 105C86 132 60 144 40 164C64 176 92 148 110 105Z" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.08" />
+        <path d="M110 105C136 132 162 142 182 162C158 174 128 146 110 105Z" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.08" />
+        <path d="M110 105C110 142 104 178 110 208" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        <circle cx="110" cy="105" r="4" fill="currentColor" />
+      </svg>
+    </div>
+
     <canvas id="emberCanvas" class="ember-canvas"></canvas>
   </div>
 
@@ -58,23 +76,22 @@
     </div>
 
     <div class="header-actions">
-      <!-- Account / Cross-Device Sync (Supabase Auth) -->
+      <!-- Special Design, Background Music & SFX Changer -->
       <button
-        id="accountBtn"
+        id="designThemeBtn"
         class="icon-pill-btn"
         type="button"
-        title="Local-only until signed in. Sign in with email to save and sync progress across devices."
+        title="Switch special theme design, music, and sound effects"
       >
-        <svg id="accountDefaultIcon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-          <circle cx="12" cy="7" r="4" />
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="2.5" />
+          <path d="M12 3v3M21 12h-3" />
         </svg>
-        <span id="accountBtnLabel" class="btn-label">Sign in</span>
-        <span id="accountModePill" class="count-pill">Local</span>
-        <span id="syncStatusDot" class="sync-dot" aria-hidden="true" hidden></span>
+        <span id="designThemeLabel" class="btn-label">Harry Potter</span>
       </button>
 
-      <!-- House Selector Button -->
+      <!-- House Selector Button (Harry Potter theme only) -->
       <button
         id="houseBtn"
         class="icon-pill-btn"
@@ -87,12 +104,12 @@
         <span id="houseBtnLabel" class="btn-label">House</span>
       </button>
 
-      <!-- Bulletin Board Toggle Button (Same-Page Smooth Train Transition) -->
+      <!-- Board / Shelf / Garden Toggle Button -->
       <button
         id="boardNavBtn"
         class="icon-pill-btn"
         type="button"
-        title="Board the Hogwarts Express to your Personal Bulletin Board"
+        title="Open your Personal Bulletin Board"
       >
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="4" width="18" height="16" rx="2" />
@@ -103,14 +120,14 @@
         <span id="boardNavBadge" class="count-pill">0/25</span>
       </button>
 
-      <!-- Normal Mode: Archive Button (hidden while in Endless Mode or Bulletin Board view) -->
+      <!-- Normal Mode: Archive Button (hidden while in Endless Mode or Board view) -->
       <button
         id="archiveToggleBtn"
         class="icon-pill-btn"
         type="button"
         aria-expanded="false"
         aria-controls="lessonArchive"
-        title="View lesson archive"
+        title="View archive"
       >
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
@@ -165,49 +182,87 @@
         <span class="btn-label">New Archive Batch</span>
       </button>
 
-      <!-- Sound & Background Music Toggle -->
-      <button
-        id="soundToggleBtn"
-        class="icon-pill-btn"
-        type="button"
-        aria-pressed="true"
-        title="Toggle background music and magical sound effects"
-      >
-        <svg id="soundOnIcon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-        </svg>
-        <svg id="soundOffIcon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-          <line x1="23" y1="9" x2="17" y2="15" />
-          <line x1="17" y1="9" x2="23" y2="15" />
-        </svg>
-        <span id="soundToggleLabel" class="btn-label">Sound</span>
-      </button>
+      <!-- Mobile Dropdown Toggle for Account, Sound & Day/Night -->
+      <div class="header-utility-wrap">
+        <button
+          id="mobileMenuBtn"
+          class="icon-pill-btn mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="headerUtilityMenu"
+          aria-label="Open account, sound, and theme menu"
+          title="Menu"
+        >
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <span class="mobile-menu-label">Menu</span>
+        </button>
 
-      <!-- Theme Toggle -->
-      <button
-        id="themeToggle"
-        class="theme-toggle"
-        type="button"
-        role="switch"
-        aria-checked="true"
-        aria-label="Toggle dark and light common room theme"
-      >
-        <span class="theme-icon sun-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-          </svg>
-        </span>
-        <span class="theme-icon moon-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-          </svg>
-        </span>
-        <span class="theme-label" id="themeLabel">Night</span>
-      </button>
+        <div id="headerUtilityMenu" class="header-utility-menu">
+          <!-- Account / Cross-Device Sync (Supabase Auth) -->
+          <button
+            id="accountBtn"
+            class="icon-pill-btn"
+            type="button"
+            title="Local-only until signed in. Sign in with email to save and sync progress across devices."
+          >
+            <svg id="accountDefaultIcon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span id="accountBtnLabel" class="btn-label">Sign in</span>
+            <span id="accountModePill" class="count-pill">Local</span>
+            <span id="syncStatusDot" class="sync-dot" aria-hidden="true" hidden></span>
+          </button>
+
+          <!-- Sound & Background Music Toggle -->
+          <button
+            id="soundToggleBtn"
+            class="icon-pill-btn"
+            type="button"
+            aria-pressed="true"
+            title="Toggle background music and sound effects"
+          >
+            <svg id="soundOnIcon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg id="soundOffIcon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+            <span id="soundToggleLabel" class="btn-label">Sound</span>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button
+            id="themeToggle"
+            class="theme-toggle"
+            type="button"
+            role="switch"
+            aria-checked="true"
+            aria-label="Toggle dark and light theme"
+          >
+            <span class="theme-icon sun-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+              </svg>
+            </span>
+            <span class="theme-icon moon-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            </span>
+            <span class="theme-label" id="themeLabel">Night</span>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -216,7 +271,7 @@
     <section class="intro-block">
       <p class="intro-flourish" aria-hidden="true">✦ &nbsp; <span id="modeBannerText">For quiet evenings &amp; heavy hearts</span> &nbsp; ✦</p>
       <p id="phtContextLine" class="pht-context-line" aria-live="polite"></p>
-      <p class="intro-copy">
+      <p id="introCopyText" class="intro-copy">
         Whenever the day feels too heavy and you have no one to talk to, roll the die.
         An owl will arrive with a lesson and a note meant just for you.
       </p>
@@ -235,6 +290,9 @@
           <div class="dice-face face-1">
             <div class="face-corner tl"></div><div class="face-corner tr"></div>
             <div class="face-corner bl"></div><div class="face-corner br"></div>
+            <div class="dice-pips pips-1" aria-hidden="true">
+              <span class="dice-pip pip-top"><svg class="pip-heart" viewBox="0 0 24 22"><path d="M12 20.5S2 14.2 2 7.4C2 4.2 4.5 1.8 7.5 1.8c1.9 0 3.6 1 4.5 2.5.9-1.5 2.6-2.5 4.5-2.5 3 0 5.5 2.4 5.5 5.6 0 6.8-10 13.1-10 13.1z" fill="currentColor"/></svg></span>
+            </div>
             <svg class="face-emblem" viewBox="0 0 64 64" fill="none">
               <path d="M32 8L48 26L32 56L16 26L32 8Z" stroke="currentColor" stroke-width="2.2" fill="currentColor" fill-opacity="0.14" />
               <path d="M16 26H48M32 8V56" stroke="currentColor" stroke-width="1.3" opacity="0.65" />
@@ -247,6 +305,10 @@
           <div class="dice-face face-2">
             <div class="face-corner tl"></div><div class="face-corner tr"></div>
             <div class="face-corner bl"></div><div class="face-corner br"></div>
+            <div class="dice-pips pips-2" aria-hidden="true">
+              <span class="dice-pip pip-tl"><svg class="pip-heart" viewBox="0 0 24 22"><path d="M12 20.5S2 14.2 2 7.4C2 4.2 4.5 1.8 7.5 1.8c1.9 0 3.6 1 4.5 2.5.9-1.5 2.6-2.5 4.5-2.5 3 0 5.5 2.4 5.5 5.6 0 6.8-10 13.1-10 13.1z" fill="currentColor"/></svg></span>
+              <span class="dice-pip pip-br"><svg class="pip-heart" viewBox="0 0 24 22"><path d="M12 20.5S2 14.2 2 7.4C2 4.2 4.5 1.8 7.5 1.8c1.9 0 3.6 1 4.5 2.5.9-1.5 2.6-2.5 4.5-2.5 3 0 5.5 2.4 5.5 5.6 0 6.8-10 13.1-10 13.1z" fill="currentColor"/></svg></span>
+            </div>
             <svg class="face-emblem" viewBox="0 0 64 64" fill="none">
               <circle cx="32" cy="32" r="19" stroke="currentColor" stroke-width="2.1" fill="currentColor" fill-opacity="0.1" />
               <path d="M22 38C25 22 39 22 42 38" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
@@ -260,6 +322,11 @@
           <div class="dice-face face-3">
             <div class="face-corner tl"></div><div class="face-corner tr"></div>
             <div class="face-corner bl"></div><div class="face-corner br"></div>
+            <div class="dice-pips pips-3" aria-hidden="true">
+              <span class="dice-pip pip-tl"><svg class="pip-heart" viewBox="0 0 24 22"><path d="M12 20.5S2 14.2 2 7.4C2 4.2 4.5 1.8 7.5 1.8c1.9 0 3.6 1 4.5 2.5.9-1.5 2.6-2.5 4.5-2.5 3 0 5.5 2.4 5.5 5.6 0 6.8-10 13.1-10 13.1z" fill="currentColor"/></svg></span>
+              <span class="dice-pip pip-top"><svg class="pip-heart" viewBox="0 0 24 22"><path d="M12 20.5S2 14.2 2 7.4C2 4.2 4.5 1.8 7.5 1.8c1.9 0 3.6 1 4.5 2.5.9-1.5 2.6-2.5 4.5-2.5 3 0 5.5 2.4 5.5 5.6 0 6.8-10 13.1-10 13.1z" fill="currentColor"/></svg></span>
+              <span class="dice-pip pip-br"><svg class="pip-heart" viewBox="0 0 24 22"><path d="M12 20.5S2 14.2 2 7.4C2 4.2 4.5 1.8 7.5 1.8c1.9 0 3.6 1 4.5 2.5.9-1.5 2.6-2.5 4.5-2.5 3 0 5.5 2.4 5.5 5.6 0 6.8-10 13.1-10 13.1z" fill="currentColor"/></svg></span>
+            </div>
             <svg class="face-emblem" viewBox="0 0 64 64" fill="none">
               <path d="M32 11C21 15 15 26 19 38C22 47 30 52 38 51C28 49 24 39 26 28C27.5 20 32 14 38 12C36 11.2 34 11 32 11Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
               <path d="M41 20L42.8 25L48 26.8L42.8 28.6L41 33.6L39.2 28.6L34 26.8L39.2 25L41 20Z" fill="currentColor" />
@@ -272,6 +339,12 @@
           <div class="dice-face face-4">
             <div class="face-corner tl"></div><div class="face-corner tr"></div>
             <div class="face-corner bl"></div><div class="face-corner br"></div>
+            <div class="dice-pips pips-4" aria-hidden="true">
+              <span class="dice-pip pip-tl"><svg class="pip-heart" viewBox="0 0 24 22"><path d="M12 20.5S2 14.2 2 7.4C2 4.2 4.5 1.8 7.5 1.8c1.9 0 3.6 1 4.5 2.5.9-1.5 2.6-2.5 4.5-2.5 3 0 5.5 2.4 5.5 5.6 0 6.8-10 13.1-10 13.1z" fill="currentColor"/></svg></span>
+              <span class="dice-pip pip-tr"><svg class="pip-heart" viewBox="0 0 24 22"><path d="M12 20.5S2 14.2 2 7.4C2 4.2 4.5 1.8 7.5 1.8c1.9 0 3.6 1 4.5 2.5.9-1.5 2.6-2.5 4.5-2.5 3 0 5.5 2.4 5.5 5.6 0 6.8-10 13.1-10 13.1z" fill="currentColor"/></svg></span>
+              <span class="dice-pip pip-bl"><svg class="pip-heart" viewBox="0 0 24 22"><path d="M12 20.5S2 14.2 2 7.4C2 4.2 4.5 1.8 7.5 1.8c1.9 0 3.6 1 4.5 2.5.9-1.5 2.6-2.5 4.5-2.5 3 0 5.5 2.4 5.5 5.6 0 6.8-10 13.1-10 13.1z" fill="currentColor"/></svg></span>
+              <span class="dice-pip pip-br"><svg class="pip-heart" viewBox="0 0 24 22"><path d="M12 20.5S2 14.2 2 7.4C2 4.2 4.5 1.8 7.5 1.8c1.9 0 3.6 1 4.5 2.5.9-1.5 2.6-2.5 4.5-2.5 3 0 5.5 2.4 5.5 5.6 0 6.8-10 13.1-10 13.1z" fill="currentColor"/></svg></span>
+            </div>
             <svg class="face-emblem" viewBox="0 0 64 64" fill="none">
               <path d="M32 9C36 17 41 21 38 28C36 32 30 33 28 28C26.5 24 29 19 32 9Z" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
               <path d="M21 33H43L39 45H25L21 33Z" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.12" />
@@ -285,6 +358,13 @@
           <div class="dice-face face-5">
             <div class="face-corner tl"></div><div class="face-corner tr"></div>
             <div class="face-corner bl"></div><div class="face-corner br"></div>
+            <div class="dice-pips pips-5" aria-hidden="true">
+              <span class="dice-pip pip-tl"><svg class="pip-heart" viewBox="0 0 24 22"><path d="M12 20.5S2 14.2 2 7.4C2 4.2 4.5 1.8 7.5 1.8c1.9 0 3.6 1 4.5 2.5.9-1.5 2.6-2.5 4.5-2.5 3 0 5.5 2.4 5.5 5.6 0 6.8-10 13.1-10 13.1z" fill="currentColor"/></svg></span>
+              <span class="dice-pip pip-tr"><svg class="pip-heart" viewBox="0 0 24 22"><path d="M12 20.5S2 14.2 2 7.4C2 4.2 4.5 1.8 7.5 1.8c1.9 0 3.6 1 4.5 2.5.9-1.5 2.6-2.5 4.5-2.5 3 0 5.5 2.4 5.5 5.6 0 6.8-10 13.1-10 13.1z" fill="currentColor"/></svg></span>
+              <span class="dice-pip pip-top"><svg class="pip-heart" viewBox="0 0 24 22"><path d="M12 20.5S2 14.2 2 7.4C2 4.2 4.5 1.8 7.5 1.8c1.9 0 3.6 1 4.5 2.5.9-1.5 2.6-2.5 4.5-2.5 3 0 5.5 2.4 5.5 5.6 0 6.8-10 13.1-10 13.1z" fill="currentColor"/></svg></span>
+              <span class="dice-pip pip-bl"><svg class="pip-heart" viewBox="0 0 24 22"><path d="M12 20.5S2 14.2 2 7.4C2 4.2 4.5 1.8 7.5 1.8c1.9 0 3.6 1 4.5 2.5.9-1.5 2.6-2.5 4.5-2.5 3 0 5.5 2.4 5.5 5.6 0 6.8-10 13.1-10 13.1z" fill="currentColor"/></svg></span>
+              <span class="dice-pip pip-br"><svg class="pip-heart" viewBox="0 0 24 22"><path d="M12 20.5S2 14.2 2 7.4C2 4.2 4.5 1.8 7.5 1.8c1.9 0 3.6 1 4.5 2.5.9-1.5 2.6-2.5 4.5-2.5 3 0 5.5 2.4 5.5 5.6 0 6.8-10 13.1-10 13.1z" fill="currentColor"/></svg></span>
+            </div>
             <svg class="face-emblem" viewBox="0 0 64 64" fill="none">
               <path d="M12 29C19 23 27 25 32 33C37 25 45 23 52 29C45 36 38 39 32 49C26 39 19 36 12 29Z" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.18" stroke-linejoin="round" />
               <circle cx="32" cy="19" r="3.5" fill="currentColor" />
@@ -297,6 +377,14 @@
           <div class="dice-face face-6">
             <div class="face-corner tl"></div><div class="face-corner tr"></div>
             <div class="face-corner bl"></div><div class="face-corner br"></div>
+            <div class="dice-pips pips-6" aria-hidden="true">
+              <span class="dice-pip pip-tl"><svg class="pip-heart" viewBox="0 0 24 22"><path d="M12 20.5S2 14.2 2 7.4C2 4.2 4.5 1.8 7.5 1.8c1.9 0 3.6 1 4.5 2.5.9-1.5 2.6-2.5 4.5-2.5 3 0 5.5 2.4 5.5 5.6 0 6.8-10 13.1-10 13.1z" fill="currentColor"/></svg></span>
+              <span class="dice-pip pip-top"><svg class="pip-heart" viewBox="0 0 24 22"><path d="M12 20.5S2 14.2 2 7.4C2 4.2 4.5 1.8 7.5 1.8c1.9 0 3.6 1 4.5 2.5.9-1.5 2.6-2.5 4.5-2.5 3 0 5.5 2.4 5.5 5.6 0 6.8-10 13.1-10 13.1z" fill="currentColor"/></svg></span>
+              <span class="dice-pip pip-tr"><svg class="pip-heart" viewBox="0 0 24 22"><path d="M12 20.5S2 14.2 2 7.4C2 4.2 4.5 1.8 7.5 1.8c1.9 0 3.6 1 4.5 2.5.9-1.5 2.6-2.5 4.5-2.5 3 0 5.5 2.4 5.5 5.6 0 6.8-10 13.1-10 13.1z" fill="currentColor"/></svg></span>
+              <span class="dice-pip pip-bl"><svg class="pip-heart" viewBox="0 0 24 22"><path d="M12 20.5S2 14.2 2 7.4C2 4.2 4.5 1.8 7.5 1.8c1.9 0 3.6 1 4.5 2.5.9-1.5 2.6-2.5 4.5-2.5 3 0 5.5 2.4 5.5 5.6 0 6.8-10 13.1-10 13.1z" fill="currentColor"/></svg></span>
+              <span class="dice-pip pip-bottom"><svg class="pip-heart" viewBox="0 0 24 22"><path d="M12 20.5S2 14.2 2 7.4C2 4.2 4.5 1.8 7.5 1.8c1.9 0 3.6 1 4.5 2.5.9-1.5 2.6-2.5 4.5-2.5 3 0 5.5 2.4 5.5 5.6 0 6.8-10 13.1-10 13.1z" fill="currentColor"/></svg></span>
+              <span class="dice-pip pip-br"><svg class="pip-heart" viewBox="0 0 24 22"><path d="M12 20.5S2 14.2 2 7.4C2 4.2 4.5 1.8 7.5 1.8c1.9 0 3.6 1 4.5 2.5.9-1.5 2.6-2.5 4.5-2.5 3 0 5.5 2.4 5.5 5.6 0 6.8-10 13.1-10 13.1z" fill="currentColor"/></svg></span>
+            </div>
             <svg class="face-emblem" viewBox="0 0 64 64" fill="none">
               <path d="M26 12H38M28 12V24L18 45C16.8 47.6 18.7 51 21.6 51H42.4C45.3 51 47.2 47.6 46 45L36 24V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
               <path d="M22.5 39H41.5L45 46C45.6 47.3 44.6 49 43 49H21C19.4 49 18.4 47.3 19 46L22.5 39Z" fill="currentColor" fill-opacity="0.28" />
@@ -332,18 +420,18 @@
       </div>
 
       <div class="session-meta">
-        <span class="meta-item">Owls received: <strong id="totalRolls">0</strong></span>
+        <span class="meta-item"><span id="totalRollsLabel">Owls received:</span> <strong id="totalRolls">0</strong></span>
         <span class="meta-dot" aria-hidden="true">•</span>
         <span class="meta-item" id="lastRollMeta">22 lessons waiting</span>
       </div>
     </section>
 
-    <!-- Collapsible Lesson Archive (Normal Mode) -->
-    <section id="lessonArchive" class="archive-panel" hidden aria-label="Hogwarts Lesson Archive">
+    <!-- Collapsible Lesson / Song Archive (Normal Mode) -->
+    <section id="lessonArchive" class="archive-panel" hidden aria-label="Archive">
       <div class="archive-header">
         <div>
           <h2 id="archiveTitle" class="archive-title">Owl Post Archive (Batch 1)</h2>
-          <p class="archive-subtitle">
+          <p id="archiveSubtitle" class="archive-subtitle">
             Discover all 22 lessons to unlock a fresh batch or Endless Mode.
           </p>
         </div>
@@ -383,16 +471,37 @@
     </section>
   </main>
 
-  <!-- Combined Same-Page Bulletin Board View (Smooth Hogwarts Express transition) -->
-  <main id="bulletinView" class="bulletin-stage" hidden aria-label="Personal Bulletin Board">
+  <!-- Combined Same-Page Board / Shelf / Garden View -->
+  <main id="bulletinView" class="bulletin-stage" hidden aria-label="Personal Board">
     <section class="bulletin-topbar">
       <div class="bulletin-heading-group">
-        <p class="intro-flourish" aria-hidden="true">✦ &nbsp; Personal Bulletin Board &nbsp; ✦</p>
+        <p class="intro-flourish" aria-hidden="true">✦ &nbsp; <span id="bulletinEyebrow">Personal Bulletin Board</span> &nbsp; ✦</p>
         <div class="board-title-row">
           <h2 id="activeBoardTitle" class="bulletin-title">My Quiet Board</h2>
-          <button id="renameBoardBtn" class="mini-ghost-btn" type="button" title="Rename this bulletin board">
-            Rename
-          </button>
+
+          <div class="board-edit-menu-wrap">
+            <button
+              id="boardEditMenuBtn"
+              class="mini-ghost-btn board-edit-icon-btn"
+              type="button"
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-controls="boardEditDropdown"
+              title="Rename, export, or import"
+            >
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+              </svg>
+            </button>
+            <div id="boardEditDropdown" class="board-edit-dropdown" role="menu" hidden>
+              <button id="renameBoardBtn" class="board-dropdown-item" type="button" role="menuitem">Rename</button>
+              <button id="exportBoardBtn" class="board-dropdown-item" type="button" role="menuitem">Export</button>
+              <button id="importBoardBtn" class="board-dropdown-item" type="button" role="menuitem">Import</button>
+            </div>
+            <input id="importBoardFileInput" type="file" accept=".json,application/json" hidden />
+          </div>
+
           <button id="clearBoardBtn" class="mini-ghost-btn mini-danger-btn" type="button" title="Remove all letters from this board">
             Clear Letters
           </button>
@@ -412,7 +521,7 @@
           <span>Type a Note</span>
         </button>
 
-        <button id="backToDiceBtn" class="icon-pill-btn" type="button" title="Board the Hogwarts Express back to the Dice & Owl Post">
+        <button id="backToDiceBtn" class="icon-pill-btn" type="button" title="Return to the Dice">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M19 12H5M12 19l-7-7 7-7" />
           </svg>
@@ -421,41 +530,31 @@
       </div>
     </section>
 
-    <!-- Board Switcher, Board Look & Share-by-File Export/Import -->
+    <!-- Switcher & Look Controls -->
     <section class="bulletin-toolbar">
       <div class="board-switcher-wrap">
-        <span class="toolbar-label">Boards:</span>
-        <div id="boardTabs" class="board-tabs" role="tablist" aria-label="Switch between bulletin boards"></div>
+        <span id="boardSwitcherLabel" class="toolbar-label">Boards:</span>
+        <div id="boardTabs" class="board-tabs" role="tablist" aria-label="Switch between saved collections"></div>
       </div>
 
       <div class="board-tools-right">
         <div class="board-style-wrap">
           <span class="toolbar-label">Look:</span>
-          <div id="boardStylePicker" class="board-style-picker" role="group" aria-label="Choose bulletin board background style">
+          <div id="boardStylePicker" class="board-style-picker" role="group" aria-label="Choose background style">
             <button type="button" class="style-dot style-cork" data-board-style="cork" title="Classic Cork"></button>
             <button type="button" class="style-dot style-parchment" data-board-style="parchment" title="Warm Parchment"></button>
             <button type="button" class="style-dot style-linen" data-board-style="linen" title="Night Linen"></button>
             <button type="button" class="style-dot style-sage" data-board-style="sage" title="Quiet Sage"></button>
           </div>
         </div>
-
-        <div class="board-file-actions">
-          <button id="exportBoardBtn" class="mini-ghost-btn" type="button" title="Export this board as a shareable .json file">
-            Export Board
-          </button>
-          <button id="importBoardBtn" class="mini-ghost-btn" type="button" title="Import a shared board .json file">
-            Import Board
-          </button>
-          <input id="importBoardFileInput" type="file" accept=".json,application/json" hidden />
-        </div>
       </div>
     </section>
 
-    <!-- Full-Board Notice Banner (Appears automatically at 25/25 messages) -->
+    <!-- Full Notice Banner (Appears automatically at 25/25 messages) -->
     <section id="boardFullBanner" class="board-full-banner" hidden>
       <div>
-        <h3 class="board-full-title">This board is full (25/25)</h3>
-        <p class="board-full-copy">
+        <h3 id="boardFullTitle" class="board-full-title">This board is full (25/25)</h3>
+        <p id="boardFullCopy" class="board-full-copy">
           Create a new bulletin board to keep pinning notes. You can still switch back and open any envelope on this board anytime.
         </p>
       </div>
@@ -464,18 +563,98 @@
       </button>
     </section>
 
-    <!-- Pinned Envelopes Surface -->
+    <!-- Pinned Envelopes / Shelf / Garden Surface -->
     <section id="bulletinSurface" class="bulletin-surface" data-board-style="cork">
+      <!-- Slow Dance Top-Down Wooden Fence & Layered Garden Foliage -->
+      <div class="sd-garden-fence-top" aria-hidden="true">
+        <svg class="sd-fence-svg" viewBox="0 0 1000 118" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="1000" height="44" fill="#6e4e44" />
+          <g stroke="#583c34" stroke-width="3">
+            <line x1="40" y1="0" x2="40" y2="44" /><line x1="80" y1="0" x2="80" y2="44" /><line x1="120" y1="0" x2="120" y2="44" />
+            <line x1="160" y1="0" x2="160" y2="44" /><line x1="200" y1="0" x2="200" y2="44" /><line x1="240" y1="0" x2="240" y2="44" />
+            <line x1="280" y1="0" x2="280" y2="44" /><line x1="320" y1="0" x2="320" y2="44" /><line x1="360" y1="0" x2="360" y2="44" />
+            <line x1="400" y1="0" x2="400" y2="44" /><line x1="440" y1="0" x2="440" y2="44" /><line x1="480" y1="0" x2="480" y2="44" />
+            <line x1="520" y1="0" x2="520" y2="44" /><line x1="560" y1="0" x2="560" y2="44" /><line x1="600" y1="0" x2="600" y2="44" />
+            <line x1="640" y1="0" x2="640" y2="44" /><line x1="680" y1="0" x2="680" y2="44" /><line x1="720" y1="0" x2="720" y2="44" />
+            <line x1="760" y1="0" x2="760" y2="44" /><line x1="800" y1="0" x2="800" y2="44" /><line x1="840" y1="0" x2="840" y2="44" />
+            <line x1="880" y1="0" x2="880" y2="44" /><line x1="920" y1="0" x2="920" y2="44" /><line x1="960" y1="0" x2="960" y2="44" />
+          </g>
+          <rect x="0" y="34" width="1000" height="8" fill="#583c34" />
+          <!-- Square Wooden Fence Posts -->
+          <g fill="#583c34" stroke="#422a23" stroke-width="2">
+            <rect x="26" y="18" width="22" height="32" rx="3" />
+            <rect x="218" y="18" width="22" height="32" rx="3" />
+            <rect x="410" y="18" width="22" height="32" rx="3" />
+            <rect x="598" y="18" width="22" height="32" rx="3" />
+            <rect x="786" y="18" width="22" height="32" rx="3" />
+            <rect x="952" y="18" width="22" height="32" rx="3" />
+          </g>
+          <!-- Layered Leafy Bushes & Fern Fronds along Top Edge -->
+          <g opacity="0.96">
+            <circle cx="72" cy="46" r="28" fill="#4a732f" />
+            <circle cx="110" cy="42" r="24" fill="#58853a" />
+            <circle cx="144" cy="50" r="20" fill="#6ea12f" />
+            <path d="M270 40C295 58 318 68 338 82C312 72 288 64 270 40Z" fill="#4a732f" />
+            <path d="M292 38C316 44 338 48 358 60C334 56 312 52 292 38Z" fill="#58853a" />
+            <circle cx="486" cy="44" r="26" fill="#4a732f" />
+            <circle cx="524" cy="48" r="22" fill="#58853a" />
+            <circle cx="556" cy="42" r="20" fill="#6ea12f" />
+            <path d="M680 42C660 64 646 76 626 88C648 70 664 58 680 42Z" fill="#4a732f" />
+            <path d="M708 40C726 60 742 74 764 84C740 70 724 58 708 40Z" fill="#58853a" />
+            <circle cx="876" cy="46" r="28" fill="#4a732f" />
+            <circle cx="912" cy="44" r="24" fill="#58853a" />
+            <circle cx="944" cy="52" r="18" fill="#6ea12f" />
+          </g>
+        </svg>
+      </div>
+
       <div id="envelopeGrid" class="envelope-grid"></div>
+
+      <!-- Slow Dance Bottom Wooden Fence & Shrubs -->
+      <div class="sd-garden-fence-bottom" aria-hidden="true">
+        <svg class="sd-fence-svg" viewBox="0 0 1000 94" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Bottom Shrubs -->
+          <g opacity="0.96">
+            <circle cx="64" cy="54" r="26" fill="#4a732f" />
+            <circle cx="102" cy="58" r="21" fill="#58853a" />
+            <circle cx="318" cy="60" r="22" fill="#4a732f" />
+            <circle cx="352" cy="56" r="18" fill="#6ea12f" />
+            <circle cx="654" cy="58" r="24" fill="#4a732f" />
+            <circle cx="692" cy="56" r="20" fill="#58853a" />
+            <circle cx="904" cy="54" r="26" fill="#4a732f" />
+            <circle cx="940" cy="58" r="20" fill="#58853a" />
+          </g>
+          <rect x="0" y="54" width="1000" height="40" fill="#6e4e44" />
+          <g stroke="#583c34" stroke-width="3">
+            <line x1="40" y1="54" x2="40" y2="94" /><line x1="80" y1="54" x2="80" y2="94" /><line x1="120" y1="54" x2="120" y2="94" />
+            <line x1="160" y1="54" x2="160" y2="94" /><line x1="200" y1="54" x2="200" y2="94" /><line x1="240" y1="54" x2="240" y2="94" />
+            <line x1="280" y1="54" x2="280" y2="94" /><line x1="320" y1="54" x2="320" y2="94" /><line x1="360" y1="54" x2="360" y2="94" />
+            <line x1="400" y1="54" x2="400" y2="94" /><line x1="440" y1="54" x2="440" y2="94" /><line x1="480" y1="54" x2="480" y2="94" />
+            <line x1="520" y1="54" x2="520" y2="94" /><line x1="560" y1="54" x2="560" y2="94" /><line x1="600" y1="54" x2="600" y2="94" />
+            <line x1="640" y1="54" x2="640" y2="94" /><line x1="680" y1="54" x2="680" y2="94" /><line x1="720" y1="54" x2="720" y2="94" />
+            <line x1="760" y1="54" x2="760" y2="94" /><line x1="800" y1="54" x2="800" y2="94" /><line x1="840" y1="54" x2="840" y2="94" />
+            <line x1="880" y1="54" x2="880" y2="94" /><line x1="920" y1="54" x2="920" y2="94" /><line x1="960" y1="54" x2="960" y2="94" />
+          </g>
+          <rect x="0" y="54" width="1000" height="7" fill="#583c34" />
+          <g fill="#583c34" stroke="#422a23" stroke-width="2">
+            <rect x="26" y="46" width="22" height="32" rx="3" />
+            <rect x="218" y="46" width="22" height="32" rx="3" />
+            <rect x="410" y="46" width="22" height="32" rx="3" />
+            <rect x="598" y="46" width="22" height="32" rx="3" />
+            <rect x="786" y="46" width="22" height="32" rx="3" />
+            <rect x="952" y="46" width="22" height="32" rx="3" />
+          </g>
+        </svg>
+      </div>
     </section>
 
-    <!-- Opt-In Automatic Gmail Notices & Transcripts Card (Completely Her Choice) -->
+    <!-- Opt-In Automatic Gmail Notices & Transcripts Card -->
     <section class="share-consent-card" aria-labelledby="shareTitle">
       <div class="share-consent-header">
         <div>
           <h3 id="shareTitle" class="share-consent-title">Optional: Automatic Check-Ins &amp; Transcripts</h3>
           <p class="share-consent-copy">
-            Everything here stays private on this device unless you turn this on. When enabled, opening the site and pinning new board notes will automatically send a notice and board transcript to the other party's Gmail so they know when you might need someone to talk to.
+            Everything here stays private on this device unless you turn this on. When enabled, opening the site and any note updates are automatically emailed to the other party's Gmail so they know when you might need someone to talk to.
           </p>
         </div>
 
@@ -486,38 +665,55 @@
         </label>
       </div>
 
-      <div id="shareActionsRow" class="share-actions-row" hidden>
-        <button id="sendNoticeBtn" class="icon-pill-btn" type="button">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2" y="4" width="20" height="16" rx="2" />
-            <path d="M22 6L12 13 2 6" />
-          </svg>
-          <span>Send Visit Notice Now</span>
-        </button>
-
-        <button id="sendTranscriptBtn" class="icon-pill-btn" type="button">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-            <path d="M14 2v6h6M8 13h8M8 17h6" />
-          </svg>
-          <span>Send Board Transcript Now</span>
-        </button>
-
-        <button id="copyTranscriptBtn" class="icon-pill-btn" type="button">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="9" y="9" width="13" height="13" rx="2" />
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-          </svg>
-          <span id="copyTranscriptLabel">Copy Transcript</span>
-        </button>
-      </div>
       <p id="shareFeedback" class="share-feedback" aria-live="polite"></p>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>Always remember: courage is not always loud. Sometimes it is just staying until tomorrow. <span aria-hidden="true">✦</span></p>
+    <p id="siteFooterText">Always remember: courage is not always loud. Sometimes it is just staying until tomorrow. <span aria-hidden="true">✦</span></p>
   </footer>
+
+  <!-- Special Design, Background Music & SFX Picker Modal -->
+  <div id="designPickerModal" class="letter-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="designPickerTitle" hidden>
+    <div class="composer-card design-picker-card">
+      <div class="letter-top-row">
+        <span class="film-lesson-badge">Themes</span>
+        <button id="designPickerCloseX" class="letter-close-x" type="button" aria-label="Close theme picker">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <h2 id="designPickerTitle" class="composer-title">Choose Your World</h2>
+
+      <div id="designChoiceGrid" class="design-choice-grid">
+        <button class="design-choice-card" type="button" data-pick-design="hogwarts">
+          <span class="design-swatch swatch-hogwarts" aria-hidden="true"></span>
+          <div class="design-choice-meta">
+            <span class="design-choice-title">Harry Potter</span>
+          </div>
+          <span class="design-active-pill">Active</span>
+        </button>
+
+        <button class="design-choice-card" type="button" data-pick-design="who-knows">
+          <span class="design-swatch swatch-who-knows" aria-hidden="true"></span>
+          <div class="design-choice-meta">
+            <span class="design-choice-title">Who Knows — Daniel Caesar</span>
+          </div>
+          <span class="design-active-pill">Active</span>
+        </button>
+
+        <button class="design-choice-card" type="button" data-pick-design="slow-dance">
+          <span class="design-swatch swatch-slow-dance" aria-hidden="true"></span>
+          <div class="design-choice-meta">
+            <span class="design-choice-title">Slow Dance — Clairo</span>
+          </div>
+          <span class="design-active-pill">Active</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Supabase Auth & Cross-Device Progress Sync Modal -->
   <div id="accountModal" class="letter-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle" hidden>
@@ -646,6 +842,7 @@
       <p id="sortingSpeech" class="sorting-speech">
         Choose the house common room you would like to sit in today. Your letters, archive, and messages will stay safe.
       </p>
+      <p id="sortingVoiceCaption" class="sorting-voice-caption" aria-live="polite" hidden></p>
 
       <div id="houseGrid" class="house-grid">
         <button class="house-choice" type="button" data-pick-house="gryffindor">
@@ -726,12 +923,13 @@
         <span></span>
       </div>
       <h2 id="revealLessonText" class="reveal-lesson">Care of Magical Creatures</h2>
-      <p class="reveal-hint">Dispatching an owl from the tower…</p>
+      <p id="revealHintText" class="reveal-hint">Dispatching an owl from the tower…</p>
     </div>
   </div>
 
-  <!-- Owl Delivery Flight Overlay -->
+  <!-- Delivery Animation Overlay (Owl / Crumpled Paper / Butterfly carrying Lily) -->
   <div id="owlOverlay" class="owl-overlay" hidden aria-hidden="true">
+    <!-- 1. Harry Potter: Owl Flight -->
     <div class="owl-flight-path" id="owlFlightPath">
       <div class="owl-carrier">
         <span class="feather-spark s1">✦</span>
@@ -764,6 +962,61 @@
           <g class="owl-wing owl-wing-front">
             <path d="M110 66C134 26 168 8 206 16C196 34 176 49 152 58C168 62 182 68 188 78C160 80 132 78 108 72Z" fill="#FFF9EC" stroke="#9C7A47" stroke-width="2.1" stroke-linejoin="round" />
             <path d="M188 28C166 33 144 43 122 60M176 48C156 54 136 60 118 66M168 67C148 69 130 70 114 70" stroke="#B79A6B" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 2. Who Knows: Crumpled Paper Opening Animation -->
+    <div class="paper-delivery-stage" aria-hidden="true">
+      <div class="paper-crumple-actor">
+        <div class="paper-ball-shadow"></div>
+        <div class="paper-ball-shell">
+          <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="26,44 54,18 96,24 120,56 106,102 68,122 28,100 16,66" fill="#ebe0da" stroke="#7d2529" stroke-width="2.4" stroke-linejoin="round" />
+            <polygon points="54,18 72,62 26,44" fill="#e2d1ca" />
+            <polygon points="96,24 72,62 120,56" fill="#d8c3ba" />
+            <polygon points="72,62 106,102 68,122" fill="#ceb5ab" />
+            <path d="M26 44L72 62L96 24M72 62L106 102M72 62L28 100M54 18L72 62L120 56M68 122L72 62L16 66" stroke="#9f5a5c" stroke-width="1.6" stroke-linejoin="round" opacity="0.82" />
+          </svg>
+        </div>
+        <div class="paper-unfold-sheet">
+          <span class="paper-unfold-title"></span>
+          <span class="paper-unfold-line w70"></span>
+          <span class="paper-unfold-line w90"></span>
+          <span class="paper-unfold-line w80"></span>
+          <span class="paper-unfold-line w60"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Slow Dance: Butterfly Carrying a Lily Flower -->
+    <div class="butterfly-delivery-stage" aria-hidden="true">
+      <div class="butterfly-carrier">
+        <span class="petal-spark p1">✿</span>
+        <span class="petal-spark p2">✦</span>
+        <span class="petal-spark p3">❀</span>
+        <span class="petal-spark p4">✧</span>
+        <svg class="butterfly-svg" viewBox="0 0 220 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g class="bf-wing bf-wing-back">
+            <path d="M108 72C76 24 28 16 18 46C10 70 42 90 80 90C52 98 32 120 50 138C70 154 98 124 108 94Z" fill="#f3cad4" fill-opacity="0.92" stroke="#7e7437" stroke-width="2" stroke-linejoin="round" />
+            <path d="M40 48C58 56 76 66 94 78M44 74C62 78 78 82 96 86" stroke="#aa9663" stroke-width="1.2" opacity="0.65" />
+            <circle cx="54" cy="54" r="7.5" fill="#fff8f6" fill-opacity="0.78" />
+          </g>
+          <path d="M108 54C106 74 106 96 110 112" stroke="#635920" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M107 54C99 38 89 32 80 34M110 54C118 38 128 32 137 34" stroke="#635920" stroke-width="1.6" stroke-linecap="round" />
+          <g class="bf-wing bf-wing-front">
+            <path d="M112 72C144 24 192 16 202 46C210 70 178 90 140 90C168 98 188 120 170 138C150 154 122 124 112 94Z" fill="#f9dde3" fill-opacity="0.95" stroke="#7e7437" stroke-width="2" stroke-linejoin="round" />
+            <path d="M180 48C162 56 144 66 126 78M176 74C158 78 142 82 124 86" stroke="#aa9663" stroke-width="1.2" opacity="0.65" />
+            <circle cx="166" cy="54" r="8" fill="#fff8f6" fill-opacity="0.82" />
+          </g>
+          <!-- Carried White & Baby-Pink Lily -->
+          <g class="bf-carried-lily" transform="translate(84, 108) rotate(-6)">
+            <path d="M26 24C12 8 2 16 8 28C12 36 22 32 26 24Z" fill="#fff8fa" stroke="#aa9663" stroke-width="1.6" />
+            <path d="M26 24C40 8 50 16 44 28C40 36 30 32 26 24Z" fill="#f6d5dc" stroke="#aa9663" stroke-width="1.6" />
+            <path d="M26 24C18 2 34 2 26 24Z" fill="#ffffff" stroke="#aa9663" stroke-width="1.6" />
+            <path d="M26 24C14 40 38 40 26 24Z" fill="#f4ccd6" stroke="#aa9663" stroke-width="1.6" />
+            <circle cx="26" cy="24" r="3.8" fill="#a49751" />
           </g>
         </svg>
       </div>
@@ -832,7 +1085,7 @@
                 <path d="M32 15L35.4 25.5H46.5L37.5 32L40.9 42.5L32 36L23.1 42.5L26.5 32L17.5 25.5H28.6L32 15Z" fill="var(--accent-soft)" />
               </svg>
             </span>
-            <span class="wax-seal-hint">Tap seal to close</span>
+            <span id="letterSealHint" class="wax-seal-hint">Tap seal to close</span>
           </button>
 
           <button id="letterCloseBtn" class="close-letter-btn" type="button">
@@ -856,7 +1109,7 @@
       </div>
 
       <h2 id="composerTitle" class="composer-title">Write a Note for Yourself</h2>
-      <p class="composer-subtitle">When you submit, your message will slide gently into an envelope, fold shut, seal, and pin to your board.</p>
+      <p id="composerSubtitle" class="composer-subtitle">When you submit, your message will slide gently into an envelope, fold shut, seal, and pin to your board.</p>
 
       <form id="noteComposerForm" class="composer-form">
         <label class="composer-label" for="noteTitleInput">Short label (optional)</label>
@@ -920,11 +1173,12 @@
     </div>
   </div>
 
-  <!-- Fixed Slow Closing-Envelope Cutscene Overlay -->
+  <!-- Fixed Slow Closing Cutscene Overlay (Envelope / Crumpled Paper / Unblooming Flower) -->
   <div id="envelopeCutsceneOverlay" class="env-cutscene-overlay" hidden aria-hidden="true">
     <div class="env-cutscene-stage">
       <p id="envCutsceneCaption" class="env-cutscene-caption">Sliding your note into an envelope...</p>
 
+      <!-- 1. Harry Potter: Envelope -->
       <div class="env-actor">
         <div class="env-back"></div>
         <div class="env-letter-slot">
@@ -949,12 +1203,64 @@
         </div>
         <div class="env-pushpin"></div>
       </div>
+
+      <!-- 2. Who Knows: Crumple Paper & Place on Floating Wood Shelf -->
+      <div class="crumple-actor" aria-hidden="true">
+        <div class="crumple-sheet-flat">
+          <span class="env-sheet-line w70"></span>
+          <span class="env-sheet-line w90"></span>
+          <span class="env-sheet-line w60"></span>
+          <span class="env-sheet-line w80"></span>
+        </div>
+        <div class="crumple-ball">
+          <svg viewBox="0 0 120 120" fill="none">
+            <polygon points="24,36 52,14 88,24 104,58 88,96 52,106 20,86 14,52" fill="#faf6ee" stroke="#c8bcab" stroke-width="2.2" stroke-linejoin="round" />
+            <polygon points="52,14 60,54 24,36" fill="#e8e0d2" />
+            <polygon points="88,24 60,54 104,58" fill="#d4c9b8" />
+            <polygon points="60,54 88,96 52,106" fill="#ded4c4" />
+            <path d="M24 36L60 54L88 24M60 54L88 96M60 54L20 86M52 14L60 54L104 58M52 106L60 54L14 52" stroke="#a89985" stroke-width="1.6" stroke-linejoin="round" opacity="0.82" />
+          </svg>
+        </div>
+        <div class="crumple-shelf-ledge"></div>
+      </div>
+
+      <!-- 3. Slow Dance: Fairy Dust -> Seed -> Plant -> Bloom into Pink Lily -->
+      <div class="flower-unbloom-actor" aria-hidden="true">
+        <div class="fairy-dust-swirl">
+          <span class="fd-spark s1">✦</span>
+          <span class="fd-spark s2">✧</span>
+          <span class="fd-spark s3">✦</span>
+          <span class="fd-spark s4">•</span>
+          <span class="fd-spark s5">✧</span>
+          <span class="fd-spark s6">✦</span>
+        </div>
+        <div class="lily-seed-pod"></div>
+        <div class="blooming-pink-lily-actor">
+          <svg viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M54 96C54 78 55 66 55 56" stroke="#4a732f" stroke-width="3.4" stroke-linecap="round" />
+            <path d="M54 78C40 72 30 62 24 52C36 52 46 62 54 74Z" fill="#58853a" stroke="#426728" stroke-width="1.2" />
+            <path d="M55 76C69 70 80 60 86 50C74 50 64 60 55 72Z" fill="#4a732f" stroke="#395922" stroke-width="1.2" />
+            <path d="M55 54C42 36 44 16 55 10C66 16 68 36 55 54Z" fill="#ff9fb2" stroke="#e4728b" stroke-width="1.2" />
+            <path d="M55 54C34 48 18 32 16 20C28 18 44 32 55 54Z" fill="#ff8ca4" stroke="#e4728b" stroke-width="1.2" />
+            <path d="M55 54C76 48 92 32 94 20C82 18 66 32 55 54Z" fill="#ff9fb2" stroke="#e4728b" stroke-width="1.2" />
+            <path d="M55 54C36 58 24 68 24 80C36 78 48 68 55 54Z" fill="#ff8ca4" stroke="#e4728b" stroke-width="1.2" />
+            <path d="M55 54C74 58 86 68 86 80C74 78 62 68 55 54Z" fill="#ff9fb2" stroke="#e4728b" stroke-width="1.2" />
+            <path d="M55 52C48 40 48 32 45 26M55 52C55 38 55 30 55 23M55 52C62 40 62 32 65 26" stroke="#ff6870" stroke-width="1.5" stroke-linecap="round" />
+            <circle cx="45" cy="25" r="2.2" fill="#ff6870" />
+            <circle cx="55" cy="22" r="2.4" fill="#ff6870" />
+            <circle cx="65" cy="25" r="2.2" fill="#ff6870" />
+          </svg>
+        </div>
+        <div class="lily-garden-soil"></div>
+      </div>
     </div>
   </div>
 
-  <!-- Same-Page Smooth Hogwarts Express Train Transition Overlay -->
+  <!-- Same-Page Smooth Transition Overlay (Hogwarts Express / Red Car / Butterfly & Lilies) -->
   <div id="trainOverlay" class="train-overlay" hidden aria-hidden="true">
     <p id="trainCaption" class="train-caption">All aboard the Hogwarts Express...</p>
+
+    <!-- 1. Harry Potter: Hogwarts Express -->
     <div class="train-track-wrap">
       <div class="train-carriage-group" id="trainGroup">
         <span class="steam-puff p1"></span>
@@ -1006,7 +1312,74 @@
       </div>
       <div class="train-rails"></div>
     </div>
+
+    <!-- 2. Who Knows: Red Car on Road with Traffic Lights -->
+    <div class="car-road-stage" aria-hidden="true">
+      <div class="traffic-light-post">
+        <div class="traffic-light-head">
+          <span class="tl-bulb tl-red"></span>
+          <span class="tl-bulb tl-amber"></span>
+          <span class="tl-bulb tl-green"></span>
+        </div>
+        <div class="traffic-light-pole"></div>
+      </div>
+      <div class="red-car-runner">
+        <span class="car-headlight-beam"></span>
+        <span class="car-taillight-glow"></span>
+        <svg class="red-car-svg" viewBox="0 0 260 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 72L38 46C44 34 56 26 74 26H152C170 26 184 36 194 48L234 54C244 56 250 64 250 74V80H22C18 76 20 72 24 72Z" fill="#9c1419" stroke="#e4c2b8" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="M68 32H148C162 32 174 39 182 48H52C58 38 62 32 68 32Z" fill="#2a1112" stroke="#d4b0a6" stroke-width="1.8" />
+          <line x1="112" y1="32" x2="112" y2="48" stroke="#9c1419" stroke-width="3" />
+          <line x1="34" y1="62" x2="228" y2="62" stroke="#d4b0a6" stroke-width="1" opacity="0.45" />
+          <circle cx="242" cy="64" r="5" fill="#fff4cf" />
+          <rect x="20" y="60" width="7" height="10" rx="2" fill="#ff5252" />
+          <g class="car-wheel-spin front-wheel">
+            <circle cx="196" cy="84" r="18" fill="#180a0b" stroke="#ccb0a8" stroke-width="3" />
+            <circle cx="196" cy="84" r="7" fill="#5b2226" />
+            <line x1="196" y1="70" x2="196" y2="98" stroke="#ccb0a8" stroke-width="1.4" opacity="0.7" />
+            <line x1="182" y1="84" x2="210" y2="84" stroke="#ccb0a8" stroke-width="1.4" opacity="0.7" />
+          </g>
+          <g class="car-wheel-spin rear-wheel">
+            <circle cx="68" cy="84" r="18" fill="#180a0b" stroke="#ccb0a8" stroke-width="3" />
+            <circle cx="68" cy="84" r="7" fill="#5b2226" />
+            <line x1="68" y1="70" x2="68" y2="98" stroke="#ccb0a8" stroke-width="1.4" opacity="0.7" />
+            <line x1="54" y1="84" x2="82" y2="84" stroke="#ccb0a8" stroke-width="1.4" opacity="0.7" />
+          </g>
+        </svg>
+      </div>
+      <div class="road-asphalt"></div>
+    </div>
+
+    <!-- 3. Slow Dance: Butterfly with Lilies & Flowers Trail -->
+    <div class="lily-butterfly-stage" aria-hidden="true">
+      <div class="lily-trail-runner">
+        <div class="flower-trail-stream">
+          <svg class="trail-lily l1" viewBox="0 0 48 48" fill="none"><path d="M24 24C12 10 4 16 10 26C14 32 20 30 24 24Z" fill="#fff8fa" stroke="#aa9663" stroke-width="1.5"/><path d="M24 24C36 10 44 16 38 26C34 32 28 30 24 24Z" fill="#f6d5dc" stroke="#aa9663" stroke-width="1.5"/><path d="M24 24C18 4 30 4 24 24Z" fill="#ffffff" stroke="#aa9663" stroke-width="1.5"/><path d="M24 24C14 38 34 38 24 24Z" fill="#f4ccd6" stroke="#aa9663" stroke-width="1.5"/><circle cx="24" cy="24" r="3" fill="#a49751"/></svg>
+          <span class="trail-flower f1">✿</span>
+          <svg class="trail-lily l2" viewBox="0 0 48 48" fill="none"><path d="M24 24C12 10 4 16 10 26C14 32 20 30 24 24Z" fill="#f6d5dc" stroke="#aa9663" stroke-width="1.5"/><path d="M24 24C36 10 44 16 38 26C34 32 28 30 24 24Z" fill="#fff8fa" stroke="#aa9663" stroke-width="1.5"/><path d="M24 24C18 4 30 4 24 24Z" fill="#ffffff" stroke="#aa9663" stroke-width="1.5"/><path d="M24 24C14 38 34 38 24 24Z" fill="#f4ccd6" stroke="#aa9663" stroke-width="1.5"/><circle cx="24" cy="24" r="3" fill="#a49751"/></svg>
+          <span class="trail-flower f2">❀</span>
+          <svg class="trail-lily l3" viewBox="0 0 48 48" fill="none"><path d="M24 24C12 10 4 16 10 26C14 32 20 30 24 24Z" fill="#fff8fa" stroke="#aa9663" stroke-width="1.5"/><path d="M24 24C36 10 44 16 38 26C34 32 28 30 24 24Z" fill="#f6d5dc" stroke="#aa9663" stroke-width="1.5"/><path d="M24 24C18 4 30 4 24 24Z" fill="#ffffff" stroke="#aa9663" stroke-width="1.5"/><path d="M24 24C14 38 34 38 24 24Z" fill="#f4ccd6" stroke="#aa9663" stroke-width="1.5"/><circle cx="24" cy="24" r="3" fill="#a49751"/></svg>
+          <span class="trail-flower f3">✿</span>
+        </div>
+        <svg class="trail-butterfly-svg" viewBox="0 0 180 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g class="bf-wing bf-wing-back">
+            <path d="M90 60C66 24 28 18 20 42C12 62 38 78 68 78C44 86 30 102 44 116C60 128 82 104 90 80Z" fill="#f3cad4" stroke="#7e7437" stroke-width="2" />
+            <circle cx="48" cy="48" r="5.5" fill="#fff8fa" opacity="0.75" />
+          </g>
+          <path d="M90 46C88 64 88 82 92 94" stroke="#635920" stroke-width="4" stroke-linecap="round" />
+          <path d="M89 46C83 34 74 28 66 30M92 46C98 34 107 28 115 30" stroke="#635920" stroke-width="1.5" stroke-linecap="round" />
+          <g class="bf-wing bf-wing-front">
+            <path d="M94 60C118 22 158 18 164 42C172 62 146 78 116 78C140 86 154 102 140 116C124 128 100 104 94 80Z" fill="#f9dde3" stroke="#7e7437" stroke-width="2" />
+            <circle cx="136" cy="48" r="6" fill="#fff8fa" opacity="0.8" />
+          </g>
+        </svg>
+      </div>
+      <div class="garden-meadow-strip"></div>
+    </div>
   </div>
+
+  <!-- Hidden iframe fallback for FormSubmit -->
+  <iframe id="formsubmitSilentFrame" name="formsubmitSilentFrame" title="Hidden email frame" hidden aria-hidden="true"></iframe>
 
   <script src="app.js"></script>
 </body>
