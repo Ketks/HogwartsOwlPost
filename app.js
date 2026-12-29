@@ -471,6 +471,7 @@ let boardState = loadScopedBoardState(accountState.userId);
 let syncDebounceTimer = null;
 let isAnimating = false;
 let isSorting = false;
+let isSortingDismissible = false;
 let pendingCompletionCheck = false;
 let lastFocusedBeforeModal = null;
 let lastUsedName = null;
@@ -623,6 +624,7 @@ const dom = {
   holidayHeadline: document.getElementById('holidayHeadline'),
   holidaySubtext: document.getElementById('holidaySubtext'),
   sortingOverlay: document.getElementById('sortingOverlay'),
+  sortingCloseX: document.getElementById('sortingCloseX'),
   sortingTitle: document.getElementById('sortingTitle'),
   sortingSpeech: document.getElementById('sortingSpeech'),
   houseGrid: document.getElementById('houseGrid'),
@@ -1003,6 +1005,8 @@ function applyHouseDesign(houseId, skipCloudPush = false) {
 }
 
 function closeSortingHatOverlayImmediately() {
+  isSortingDismissible = false;
+  if (dom.sortingCloseX) dom.sortingCloseX.hidden = true;
   if (dom.sortingOverlay.hidden) return;
   dom.sortingOverlay.hidden = true;
   dom.sortingOverlay.classList.remove('is-open', 'is-talking', 'is-fading-out');
@@ -1016,8 +1020,10 @@ function highlightCurrentHouseChoice() {
   });
 }
 
-function openSortingHatOverlay() {
+function openSortingHatOverlay({ allowClose = false } = {}) {
   if (isSorting) return;
+  isSortingDismissible = Boolean(allowClose);
+  if (dom.sortingCloseX) dom.sortingCloseX.hidden = !isSortingDismissible;
   highlightCurrentHouseChoice();
   dom.sortingOverlay.classList.remove('is-talking', 'is-fading-out', 'is-open');
   dom.sortingSpeech.classList.remove('is-swapping');
@@ -1058,15 +1064,31 @@ async function handleHouseSelection(houseId) {
   document.body.classList.remove('app-is-veiled');
   dom.statusText.textContent = `Welcome to ${HOUSES[houseId].name}. Whenever you are ready, roll the die.`;
   isSorting = false;
+  isSortingDismissible = false;
+  if (dom.sortingCloseX) dom.sortingCloseX.hidden = true;
   dom.rollBtn.focus({ preventScroll: true });
+}
+
+function dismissSortingHatOverlay() {
+  if (isSorting || !isSortingDismissible || dom.sortingOverlay.hidden) return;
+  closeSortingHatOverlayImmediately();
+  const focusTarget = (state.houseChosen && dom.houseBtn) ? dom.houseBtn : dom.rollBtn;
+  if (focusTarget) focusTarget.focus({ preventScroll: true });
 }
 
 dom.houseGrid.addEventListener('click', (e) => {
   const btn = e.target.closest('[data-pick-house]');
   if (btn) handleHouseSelection(btn.dataset.pickHouse);
 });
+dom.sortingCloseX.addEventListener('click', dismissSortingHatOverlay);
+dom.sortingOverlay.addEventListener('click', (e) => {
+  if (e.target === dom.sortingOverlay) dismissSortingHatOverlay();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !dom.sortingOverlay.hidden) dismissSortingHatOverlay();
+});
 dom.houseBtn.addEventListener('click', () => {
-  if (!isAnimating) openSortingHatOverlay();
+  if (!isAnimating) openSortingHatOverlay({ allowClose: true });
 });
 
 // Theme Toggle (with autosave)
@@ -2379,6 +2401,6 @@ const initialAuthReadyPromise = Promise.race([initSupabaseAuth(), wait(2200)]);
     await wait(CUTSCENE_TIMINGS.holidayFadeOutMs);
     dom.holidaySplashOverlay.hidden = true;
   }
-  if (!currentSupabaseSession || !state.houseChosen) openSortingHatOverlay();
+  if (!currentSupabaseSession || !state.houseChosen) openSortingHatOverlay({ allowClose: false });
   else document.body.classList.remove('app-is-veiled');
 })();

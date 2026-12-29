@@ -1194,6 +1194,7 @@ button:focus-visible {
 .sorting-overlay.is-fading-out { opacity: 0; transition: opacity 0.8s ease; }
 
 .sorting-card {
+  position: relative;
   width: min(92vw, 450px);
   max-height: min(88svh, 540px);
   overflow-y: auto;
@@ -1205,6 +1206,31 @@ button:focus-visible {
   text-align: center;
   box-shadow: 0 22px 60px rgba(0, 0, 0, 0.62), inset 0 0 28px rgba(214, 174, 102, 0.08);
   transition: transform 0.75s var(--ease-magical), opacity 0.75s ease;
+}
+
+.sorting-close-x {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(226, 186, 112, 0.34);
+  background: rgba(255, 248, 232, 0.06);
+  color: #f3cf80;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.25s ease, opacity 0.3s ease;
+}
+.sorting-close-x:hover {
+  background: rgba(255, 248, 232, 0.14);
+  border-color: rgba(242, 206, 128, 0.7);
+  transform: rotate(90deg);
+}
+.sorting-overlay.is-talking .sorting-close-x {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .sorting-overlay.is-fading-out .sorting-card {
