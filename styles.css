@@ -1146,6 +1146,11 @@ button:focus-visible {
   opacity: 1;
 }
 
+.holiday-overlay.is-interactive {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
 .holiday-overlay.is-fading-out {
   opacity: 0;
   transition: opacity 0.5s ease;
@@ -1199,6 +1204,53 @@ button:focus-visible {
   font-size: clamp(1.12rem, 2.3vw, 1.32rem);
   color: #e4cfa4;
   line-height: 1.55;
+}
+
+.holiday-continue-btn {
+  margin-top: 1.25rem;
+  min-width: 170px;
+  padding: 0.65rem 1.35rem;
+  font-size: 0.92rem;
+}
+
+[data-design="who-knows"] .holiday-card {
+  border-color: rgba(235, 198, 190, 0.42);
+  background: linear-gradient(160deg, rgba(110, 14, 20, 0.95), rgba(24, 7, 9, 0.97));
+  color: #f7ece8;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.68), 0 0 36px rgba(176, 26, 36, 0.28);
+}
+
+[data-design="who-knows"] .holiday-badge {
+  color: #f1b6af;
+}
+
+[data-design="who-knows"] .holiday-headline {
+  color: #fff3ef;
+  text-shadow: 0 0 24px rgba(212, 54, 66, 0.4);
+}
+
+[data-design="who-knows"] .holiday-subtext {
+  color: #ebd3cd;
+}
+
+[data-design="slow-dance"] .holiday-card {
+  border-color: rgba(244, 194, 208, 0.56);
+  background: linear-gradient(160deg, rgba(84, 77, 41, 0.95), rgba(48, 44, 22, 0.97));
+  color: #fbf5e6;
+  box-shadow: 0 24px 64px rgba(24, 22, 10, 0.62), 0 0 36px rgba(244, 194, 208, 0.24);
+}
+
+[data-design="slow-dance"] .holiday-badge {
+  color: #f7c5d3;
+}
+
+[data-design="slow-dance"] .holiday-headline {
+  color: #fff7ee;
+  text-shadow: 0 0 24px rgba(247, 197, 211, 0.34);
+}
+
+[data-design="slow-dance"] .holiday-subtext {
+  color: #ede2c4;
 }
 
 /* ==========================================================================

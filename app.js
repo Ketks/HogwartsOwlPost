@@ -26,10 +26,10 @@ const PERSONALIZATION = {
     (name) => `Hey there, ${name}.`,
   ],
   signOffLines: [
-    'I meant every word I wrote here.\nYour Hogwarts Owl',
-    'Take it slow today, I am not going anywhere.\nYour Hogwarts Owl',
-    'Always here when you feel like talking.\nYour Hogwarts Owl',
-    'Whenever you need a word, just roll again.\nYour Hogwarts Owl',
+    'Hope this brings a small smile back to your face.\nYour Hogwarts Owl',
+    'Take it slow today, I am cheering for you right here.\nYour Hogwarts Owl',
+    'Always glad to help lighten a long day.\nYour Hogwarts Owl',
+    'Whenever you need another little boost, just roll again.\nYour Hogwarts Owl',
   ],
   postmark: 'Owl Post • Just for you',
 };
@@ -165,43 +165,63 @@ const EXACT_DATE_HOLIDAYS = {
 };
 
 const ANNUAL_HOLIDAYS = {
-  '01-01': { name: "New Year's Day", category: 'Regular Holiday', headline: 'Happy New Year!', subtext: 'Thankful to step into a fresh year with you still here.', eventKey: 'newyear' },
-  '02-14': { name: "Valentine's Day", category: 'Special Day', headline: "Happy Valentine's Day", subtext: 'Whether today feels bright or heavy, you do not have to hide how you feel.', eventKey: 'valentines' },
-  '04-09': { name: 'Araw ng Kagitingan', category: 'Regular Holiday', headline: 'Araw ng Kagitingan', subtext: 'Quiet courage still counts, especially on days that test you.', eventKey: null },
-  '05-01': { name: 'Labor Day', category: 'Regular Holiday', headline: 'Happy Labor Day!', subtext: 'You have been working hard. Give yourself real rest today.', eventKey: null },
-  '06-12': { name: 'Independence Day', category: 'Regular Holiday', headline: 'Happy Independence Day!', subtext: 'Wishing you peace of mind and a lighter kind of freedom today.', eventKey: null },
+  '01-01': { name: "New Year's Day", category: 'Regular Holiday', headline: 'Happy New Year! 🎉✨', subtext: 'Thankful to step into a fresh year with you and plenty of bright days ahead.', eventKey: 'newyear' },
+  '02-14': { name: "Valentine's Day", category: 'Special Day', headline: "Happy Valentine's Day ❤️", subtext: 'Wishing you a cozy, sweet day filled with warmth, comfort, and easy smiles.', eventKey: 'valentines' },
+  '04-09': { name: 'Araw ng Kagitingan', category: 'Regular Holiday', headline: 'Araw ng Kagitingan', subtext: 'Quiet courage still counts, especially on days that keep you busy.', eventKey: null },
+  '05-01': { name: 'Labor Day', category: 'Regular Holiday', headline: 'Happy Labor Day!', subtext: 'You have been working hard. Give yourself real rest and something sweet today.', eventKey: null },
+  '06-12': { name: 'Independence Day', category: 'Regular Holiday', headline: 'Happy Independence Day!', subtext: 'Wishing you peace of mind and a lighter, brighter day today.', eventKey: null },
   '08-21': { name: 'Ninoy Aquino Day', category: 'Special Non-Working Day', headline: 'Ninoy Aquino Day', subtext: 'Hope you get a quiet pause to reset and catch your breath.', eventKey: null },
   '11-01': { name: "All Saints' Day", category: 'Special Non-Working Day', headline: "All Saints' Day", subtext: 'Sending quiet warmth to you and everyone you hold dear.', eventKey: null },
   '11-02': { name: "All Souls' Day", category: 'Special Non-Working Day', headline: "All Souls' Day", subtext: 'Thinking of you on this quiet day. Take things gently.', eventKey: null },
-  '11-30': { name: 'Bonifacio Day', category: 'Regular Holiday', headline: 'Happy Bonifacio Day!', subtext: 'Stay steady and give yourself time to rest today.', eventKey: null },
+  '11-27': {
+    name: 'Her Birthday',
+    category: 'November 27 • Special Birthday',
+    headline: 'Happy Birthday! 🎂🎉❤️',
+    subtext: 'Wishing the warmest, happiest birthday to someone who makes ordinary days brighter just by being around.',
+    eventKey: 'birthday',
+    isBirthday: true,
+    followUp: {
+      badge: 'A Little Birthday Note',
+      headline: 'You Are Deeply Appreciated 💌',
+      subtext: 'You deserve all the warmth and kindness in the world today. Whenever you want a little lift, every message inside the envelopes you are about to open is right here to cheer you up.',
+    },
+  },
+  '11-30': { name: 'Bonifacio Day', category: 'Regular Holiday', headline: 'Happy Bonifacio Day!', subtext: 'Stay steady and give yourself time to relax and smile today.', eventKey: null },
   '12-08': { name: 'Feast of the Immaculate Conception of Mary', category: 'Special Non-Working Day', headline: 'A Blessed Feast Day', subtext: 'Wishing you calm thoughts and gentle peace throughout the day.', eventKey: null },
-  '12-24': { name: 'Christmas Eve', category: 'Special Non-Working Day', headline: 'Merry Christmas Eve!', subtext: 'Thankful for another season together after everything we learned this year.', eventKey: 'christmas' },
-  '12-25': { name: 'Christmas Day', category: 'Regular Holiday', headline: 'Merry Christmas!', subtext: 'Grateful to celebrate Christmas with you once again.', eventKey: 'christmas' },
-  '12-30': { name: 'Rizal Day', category: 'Regular Holiday', headline: 'Rizal Day', subtext: 'A calm day near the end of the year. Pause and look back gently.', eventKey: null },
-  '12-31': { name: 'Last Day of the Year', category: 'Special Non-Working Day', headline: "Happy New Year's Eve!", subtext: 'Leaving the heavy moments behind and stepping forward clearly.', eventKey: 'newyear' },
+  '12-24': { name: 'Christmas Eve', category: 'Special Non-Working Day', headline: 'Merry Christmas Eve! 🎄✨', subtext: 'Wishing you a cozy evening full of good food, warm company, and light spirits.', eventKey: 'christmas' },
+  '12-25': { name: 'Christmas Day', category: 'Regular Holiday', headline: 'Merry Christmas! 🎄❤️', subtext: 'Grateful to share another joyful Christmas season cheering you on.', eventKey: 'christmas' },
+  '12-30': { name: 'Rizal Day', category: 'Regular Holiday', headline: 'Rizal Day', subtext: 'A calm day near the end of the year. Pause and treat yourself gently.', eventKey: null },
+  '12-31': { name: 'Last Day of the Year', category: 'Special Non-Working Day', headline: "Happy New Year's Eve! ✨🎆", subtext: 'Leaving tired days behind and stepping into a cheerful, bright year ahead.', eventKey: 'newyear' },
 };
 
 const SPECIAL_EVENT_LETTERS = {
+  birthday: {
+    paragraphs: [
+      'Happy Birthday again! Today is all about celebrating you, your kindness, your laugh, and every bright little detail you bring into the lives of people around you.',
+      'I hope today gives you good food, zero stress, and plenty of reasons to grin. If the day ever feels busy or tiring for a minute, let these little notes remind you how deeply you are appreciated.',
+    ],
+    quote: '“You make ordinary days feel brighter simply by being yourself.”',
+  },
   valentines: {
     paragraphs: [
-      'Did I do something wrong, or are you just feeling down about something? Nevertheless, I still want to say this honestly today. I overthink easily when I feel like I might be at fault, so if you are ever feeling not yourself, please let me know. A word is really enough.',
-      'I am tired on some days too, yet I still want to continue what we have right now. I did not ask for you just for fun, and I meant everything I said. Even if today feels heavy instead of celebratory, I am still glad to have you.',
+      'Happy Valentine\'s Day! Whether your day has been sunny, busy, or a little sleepy, I hope this note adds an easy smile to your afternoon.',
+      'You deserve warm surprises, patient kindness, and comfort food on days you feel worn out. Keep shining gently at your own pace, because having you around honestly makes days much sweeter.',
     ],
-    quote: '“You never have to pretend today feels bright when your heart feels heavy.”',
+    quote: '“You deserve warm smiles and gentle comfort on bright and tired days alike.”',
   },
   christmas: {
     paragraphs: [
-      'I am thankful to celebrate Christmas with you once again, and I hope we get to welcome the New Year together as well. We went through months with misunderstandings and changed a lot along the way learning how to understand each other, yet neither of us willingly gave up.',
-      'If you are feeling quiet or drained even during the holidays, take things slowly and let yourself breathe. I will always be grateful for having you as a friend and for what we have been growing into.',
+      'Merry Christmas! I hope your holidays feel cozy, restful, and full of little things that make you genuinely happy after working hard all year.',
+      'Even if the season gets loud or hectic, take time to unwind, grab something warm to eat or drink, and soak up how much people care for you.',
     ],
-    quote: '“Thankful we never gave up learning how to understand each other.”',
+    quote: '“Warm company, good rest, and small joys are what make the season bright.”',
   },
   newyear: {
     paragraphs: [
-      'As we step into a new year, I am genuinely thankful for every honest moment we made it through together. Even the difficult months taught us how to slow down, listen better, and appreciate each other more clearly.',
-      'You do not have to carry every old worry into the coming days. Cool off when you need to, take things one calm step at a time, and know I am still serious about everything I promised you.',
+      'Happy New Year! Here is to brighter mornings, softer afternoons, and lots of unhurried days filled with laughter ahead of you.',
+      'Leave last year\'s exhausting checklists behind. Take one relaxed step at a time into the coming months, and remember someone is always cheering loudly in your corner.',
     ],
-    quote: '“A new year does not ask for perfection, just steady honesty.”',
+    quote: '“A fresh year only asks you to take good care of your smile along the way.”',
   },
 };
 
@@ -286,201 +306,201 @@ const BOOKS = [
 const LESSON_TEMPLATES = [
   [
     'f1-transfiguration', 1, 'Transfiguration',
-    'In Transfiguration, you do not change something big in one noisy try. Look at how tired your head probably feels right now, and stop forcing yourself to act completely okay overnight.',
-    'An inch of honest effort on a heavy day still counts for something real. Take your time changing seasons, because I am not rushing you out of this one.',
-    'Slow change still counts as real progress.',
-    'You learned in Transfiguration that even small shifts take steady focus first. If your thoughts feel scrambled today, you do not have to turn everything upside down before midnight.',
-    'Let yourself settle into what is actually in front of you. I still meant every promise I made to stay patient while we both keep growing.',
-    'An inch forward on a tiring day still counts.'
+    'In Transfiguration, nobody turns a teacup into a songbird on their very first flick, so do not scold yourself if your mood feels stuck on gray today. You do not need to magically snap into high energy all at once.',
+    'One tiny shift, like grabbing cold water or putting on a comfort playlist, counts as real magic on a tiring day. Take your time brightening up, I am cheering for you right here.',
+    'Tiny gentle shifts still turn a long day around.',
+    'Transfiguration proves that big improvements always start with small patience. If today felt exhausting or heavy from the moment you woke up, give yourself permission to move in low gear.',
+    'Even an ordinary evening can soften up with a warm snack, cozy clothes, and zero pressure on your shoulders. Hope this little note adds a spark to your night.',
+    'An inch of gentle effort on a tired day still shines.'
   ],
   [
     'f1-potions', 1, 'Potions',
-    'The first rule of Potions is simple, when a cauldron starts boiling over, throwing more heat under it only makes a mess. If your feelings are spilling over tonight, step back from what is crowding your chest.',
-    'Give everything a minute to cool before deciding what it means. Whenever you feel close to overthinking something between us, just ask me instead of guessing alone.',
-    'Take the pot off high heat first. Clarity comes after.',
-    'Even careful Potions go sideways when someone rushes a simmer. Maybe today felt like three small things stacked on top of one tired heart, and now everything feels louder than usual.',
-    'Do not judge a hard evening while the steam is still up. Let things settle tonight, rest your eyes, and talk to me when you are ready.',
-    'Let things settle before you decide what they mean.'
+    'Rule number one in Potions is simple: when your energy feels overboiled from too much stress, turning the burner down beats forcing yourself through three more chores. Step away from whatever crowded your day.',
+    'Give your mind a cozy breather with something sweet or calming before deciding how the whole week is going. Better yet, text me something random or funny whenever you want a distraction.',
+    'Turn the rush down first; calm warmth always follows.',
+    'Even textbook Potions only come together after a patient simmer. Maybe today threw a pile of annoying errands at you all at once, leaving your battery sitting near empty.',
+    'Leave tomorrow\'s to-do list on the shelf until morning light. Wrap up in something soft, rest your eyes, and let a rough day dissolve cleanly.',
+    'Let the day settle gently while you catch a real breather.'
   ],
   [
     'f1-flying', 1, 'Flying',
-    'Nobody looks steady on their very first Flying lesson, and wobbling above the pitch does not mean you do not belong up there. Today might have caught you off balance, so go easy on yourself.',
-    'Even if you feel shaky right now, you are doing better than your quiet worries are telling you. Stay low to the grass for a bit until your breathing evens out.',
-    'Wobbling is normal when you are learning to stay steady.',
-    'Before taking off in Flying, you always read the wind honestly instead of pretending the sky is clear. If your mood feels gusty or worn out today, stop acting fine just to keep the peace.',
-    'Tell me when the weather feels rough on your end. A simple word is honestly enough, and I would rather know than have you carrying it alone.',
-    'Reading the weather honestly is part of flying well.'
+    'Nobody looks graceful on their first Flying lesson, so wobbling through a stressful week definitely does not mean you are failing anything. Even confident flyers hit bumpy gusts sometimes.',
+    'You are handling far more than your tired brain gives you credit for right now. Coast gently near the grass for a bit until your smile catches up with you again.',
+    'Wobbly afternoons happen to the steadiest flyers too.',
+    'In Flying class, good flyers check the sky first instead of pretending rainstorms feel sunny. If your battery feels low today, you never have to put on a bright face just for company.',
+    'Whenever life feels noisy or windy on your end, lean on easy distractions, good comfort snacks, and people who genuinely adore having you around.',
+    'A smooth landing matters way more than rushing the sky.'
   ],
   [
     'f1-dada', 1, 'Defense Against the Dark Arts',
-    'In Defense Against the Dark Arts, the worst shadows get heavier only when everyone keeps quiet and tries to handle them solo. You do not need to lock your door and carry every hard feeling by yourself tonight.',
-    'Even one honest sentence takes half the sting out of a lonely hour. Whenever you feel quiet or distant, remember I actually want to hear what is on your mind.',
-    'Saying one honest word beats carrying everything in silence.',
-    'Defense Against the Dark Arts taught you that hiding behind a tough face drains you twice as fast. You have been holding a lot together lately without asking much from anyone.',
-    'Put the armor down here for a little while. I meant it when I chose you for real, not just on the bright, easy days.',
-    'Honesty keeps the quiet hours from feeling so heavy.'
+    'Defense Against the Dark Arts gets much easier once you stop treating gloom like a solo homework assignment. Nobody expects you to brush off an overwhelming day with zero backup.',
+    'Even sharing one silly rant or tired sigh takes half the sting out of feeling drained. Whenever your mood dips low, I am always happy to listen or send funny nonsense until you grin.',
+    'A rough day feels lighter the moment you share the load.',
+    'Half the confidence in Defense Against the Dark Arts comes simply from remembering who stands in your corner. You give so much warmth to everyone else while asking very little in return.',
+    'Put the cape down for a bit tonight and let yourself be cared for instead. Someone right here is quietly proud of how hard you keep shining.',
+    'You never have to carry a stressful week all by yourself.'
   ],
   [
     'f1-charms', 1, 'Charms',
-    'Remember how Charms always goes sideways when someone grips the wand too tight? You have been trying so hard to handle every detail right lately that even resting probably feels like homework.',
-    'Loosen your shoulders tonight. A soft, gentle touch lifts far more weight than forcing yourself to smile through exhaustion.',
-    'A lighter touch usually lifts more than forcing it.',
-    'The best lessons in Charms are tiny everyday spells that keep a room warm without making a show of it. Small check-ins, honest replies, and simple kindness matter more than grand speeches.',
-    'Thank you for sticking with us even through awkward weeks. Those quiet little efforts are honestly what keep me grateful to have you.',
-    'Small everyday kindness quietly carries you through.'
+    'Every Charms teacher notices the exact same mistake: squeezing the wand with white knuckles makes simple spells wobble. You have been trying so hard to get everything right lately that resting probably feels strange.',
+    'Drop your shoulders tonight and let a light touch lift your spirits instead. Good music, warm snacks, and a soft laugh do way more than forcing productivity.',
+    'A gentle lift works much better than forcing perfection.',
+    'The sweetest parts of Charms are tiny everyday wonders that brighten a dim hallway without showing off. Simple check-ins, playful jokes, and small comforts quietly carry whole weeks.',
+    'Never doubt how much brighter a room feels just because you walked in or texted back. Treat yourself kindly tonight, because you earned every ounce of ease.',
+    'Little everyday warmth quietly makes heavy weeks brighter.'
   ],
   [
     'f2-herbology', 2, 'Herbology',
-    'In Herbology, nothing good grows by yanking on the stem to make it hurry up. If you feel stuck or behind right now, give yourself the same patience you would offer someone you love.',
-    'Growth mostly happens quietly under the soil where nobody can clap for it yet. You are still growing through everything we learned this year.',
-    'Growth rarely feels quiet while you are right in the middle of it.',
-    'Taking care of stubborn roots in Herbology takes warm water, sunlight, and patience without scolding the plant. Talk more kindly to yourself tonight, especially if today felt flat or draining.',
-    'I am still right here cheering for you softly, whether today felt bright or took everything you had just to get through.',
-    'Nothing grows stronger from being yelled at to hurry.'
+    'In Herbology, cheering on a stubborn sprout never works by pulling on the leaves to make it grow faster. Give your tired heart the same kind patience you would offer a favorite flower.',
+    'Good days take warm light, quiet sleep, and soft encouragement rather than strict schedules. Even if today felt plain or draining, bright petals are already forming for tomorrow.',
+    'Be just as patient with your own mood as a growing bloom.',
+    'Every Herbology greenhouse runs on steady warmth rather than panic. Talk kindly to yourself tonight, especially if today tested every ounce of patience you had.',
+    'I am always cheering softly in your corner, whether today gave you endless giggles or took every spoon of energy just to wrap up.',
+    'Gentle light grows far stronger blooms than constant pressure.'
   ],
   [
     'f2-dada', 2, 'Defense Against the Dark Arts',
-    'Half the trouble in Defense Against the Dark Arts starts when someone swings back out of panic instead of pausing first. When misunderstandings flare up between people who care, slowing down saves both hearts.',
-    'Neither of us has to win an argument or figure out the whole week in five minutes. Cool off gently, breathe, and let us meet each other calmly again.',
-    'Slowing down keeps a small storm from turning bigger.',
-    'In Defense Against the Dark Arts, noise and panic make tiny sparks look like house fires. If your mind is spinning scenarios right now, filter out the rumors your tired brain is making up.',
-    'I did not ask for you just to pass the time, and one rough day does not change how seriously I care about us.',
-    'Filter out the noise first. Clear thinking comes next.'
+    'In second year Defense Against the Dark Arts, noise and chaos make small daily setbacks look ten times scarier than they actually are. Take a slow breath and mute the noisy worries playing in the background.',
+    'One annoying afternoon cannot erase all the bright days waiting right ahead on your calendar. Grab something yummy, relax your jaw, and let tonight stay lighthearted.',
+    'Quiet the noise first; tomorrow already looks brighter.',
+    'Real calm in Defense Against the Dark Arts starts when you refuse to let five stressful minutes ruin your entire evening. Filter out the petty irritations that tired brain loves exaggerating.',
+    'Nothing bad is chasing you tonight. Take this small pause to smile, cozy up, and remember how genuinely valued you are.',
+    'Do not let a stressful hour steal the peace of your whole night.'
   ],
   [
     'f2-transfiguration', 2, 'Transfiguration',
-    'Even advanced Transfiguration ends up lopsided halfway through before it turns into something clean. Having a messy day or saying something clumsily does not erase how hard you try.',
-    'Give yourself credit for showing up honestly instead of grading every little mistake. Imperfect tries still hold real heart.',
-    'An imperfect try still holds real value.',
-    'In Transfiguration, you would never mock a friend just because their spell flickered twice before landing. So stop holding yourself to a harsher rule than anyone else around you.',
-    'Be gentle with yourself tonight. We are both still learning how to love and understand each other better, and I am glad neither of us walked away.',
-    'You deserve the same fairness you offer everyone else.'
+    'Even clever Transfiguration students end up with crooked results halfway through before things look neat. Feeling clumsy, exhausted, or unmotivated today does not dull how wonderful you are.',
+    'Celebrate small wins tonight, like simply showing up and surviving a packed schedule. Half-finished days still deserve warmth and zero self-criticism.',
+    'An imperfect day still leaves plenty of room to be proud of you.',
+    'You would never scold a friend in Transfiguration just because their practice took an extra minute to land smoothly. Offer your own heart that same easy grace tonight.',
+    'Put away the harsh inner scorecard and enjoy a gentle, lazy evening. You are doing far better than you think.',
+    'Give yourself the same sweetness you give everyone around you.'
   ],
   [
     'f2-dueling-club', 2, 'Dueling Club',
-    'Dueling Club starts with learning a shield charm before anything else, because protecting your peace is never selfish. If today felt noisy or pushy, step back and guard your quiet.',
-    'Take a real breather without feeling guilty for needing space. I will still be right here whenever you are ready to talk.',
-    'Stepping back to shield your peace helps everyone involved.',
-    'Anyone can trade sharp words during Dueling Club, but keeping genuine respect when tension runs high takes real care. Even on days we misread each other, I never want to hurt you just to feel right.',
-    'If anything bothered you today, tell me plainly so we can fix it gently instead of letting quiet tension sit between us.',
-    'Respect matters most during tense moments, not only easy ones.'
+    'Remember the first lesson in Dueling Club: learning a bright protective shield comes before everything else, because guarding your cozy peace is smart, not selfish.',
+    'Whenever errands, noise, or stressful schedules crowd your day, wrap a soft shield around your evening, silence notifications for an hour, and enjoy your favorite comfort show.',
+    'Protecting your peace makes room for your brightest smile.',
+    'The best trick in Dueling Club is stepping cleanly out of stress\'s way instead of absorbing every heavy vibe tossed around you. Keep your calm protected tonight with zero guilt.',
+    'Treat yourself to easy joy tonight, whatever helps your shoulders drop and makes you feel cared for.',
+    'Your cozy quiet is always worth protecting gently.'
   ],
   [
     'f3-divination', 3, 'Divination',
-    'In Divination, staring at tea leaves too long makes anyone see disaster in ordinary shapes. Most worst-case stories running around your head tonight are just tired guesses, not facts.',
-    'Please do not suffer through imaginary endings on your own. If something feels off between us or inside your head, just reach out and check with me.',
-    'Most worst-case predictions are just guesses, not facts.',
-    'Divination proves how unreliable guessing in the dark really is. When someone goes quiet, my head overthinks right away too, wondering if I messed up without realizing it.',
-    'Asking plainly beats sitting in the fog every single time. Tell me how your day actually felt, good or heavy, and I will listen.',
-    'Asking plainly beats guessing in the fog.'
+    'Divination proves how unreliable tea-leaf doom really is when someone stares with sleepy eyes. Half the worries swirling in your head right now are just tiredness making weird guesses.',
+    'Skip the gloomy predictions tonight and look at what is real right here: you are safe, deeply appreciated, and completely allowed to have a soft, restful night.',
+    'Tired guesses are not real forecasts; better days are close.',
+    'If Divination teaches anything funny, it is how fast grumpy moods invent dramatic skies when you simply need food and a nap. Feed yourself well and let gloomy thoughts fizzle out.',
+    'Tomorrow has way nicer surprises in store than tired midnight brainstorming. Text me anytime you want company or a silly distraction.',
+    'A warm meal and real rest beat guessing what tomorrow brings.'
   ],
   [
     'f3-care-magical-creatures', 3, 'Care of Magical Creatures',
-    'In Care of Magical Creatures, you never walk up loud and demanding, you slow your steps and earn trust gently. Treat your own tired heart with that same soft patience tonight.',
-    'You do not owe anyone instant energy when you are running on fumes. Slow down and let yourself be cared for without rushing.',
-    'Patience and respect always go further than pushing.',
-    'Even the proudest creature in Care of Magical Creatures needs quiet space and kindness on a rough afternoon. You work hard for everyone around you, so do not forget to be kind to yourself too.',
-    'Take tonight slowly. I am not going anywhere, and you never have to earn rest from me.',
-    'Even steady hearts deserve a calm, gentle pace.'
+    'In Care of Magical Creatures, gentle trust always works better than loud commands or hurried rushing. Treat your own worn-out spirit with that exact warm gentleness today.',
+    'You do not owe the world high energy twenty-four hours a day. Curl up comfortably tonight and let yourself recharge cleanly.',
+    'Gentle care always restores a tired heart faster than rushing.',
+    'Even the proudest creature in Care of Magical Creatures enjoys calm naps and kind voices after a noisy week. You work thoughtfully for everyone else, so treat yourself gently too.',
+    'You never have to prove anything or rush through fatigue here. Take all the cozy rest you need tonight.',
+    'Even the strongest hearts deserve an unhurried, cozy night.'
   ],
   [
     'f3-dada', 3, 'Defense Against the Dark Arts',
-    'Remember how chocolate right after Defense Against the Dark Arts never solved the whole winter, yet it warmed your hands enough to keep going? Do not skip the small comforts waiting right beside you tonight.',
-    'Drink some water, eat something warm, and let a bad day stay small instead of letting it swallow your whole week.',
-    'Small comforts still help carry you out of a cold day.',
-    'When Defense Against the Dark Arts leaves you chilled down to your bones, starting with the basics is smarter than forcing giant speeches. Rest first, breathe slow, and forgive yourself for having low battery.',
-    'Tomorrow gets easier when you stop punishing yourself for feeling drained tonight. Text me anytime, even just a sticker or two words.',
-    'Start with the basics when your energy runs low.'
+    'Never underestimate Lupin\'s classic Defense Against the Dark Arts cure: warm chocolate might not rewrite the calendar, yet it brings comfort straight back into cold hands right away.',
+    'Do not skip the small treats waiting near you today. Sip something warm, grab a favorite snack, and let an overwhelming afternoon soften around the edges.',
+    'Small sweet comforts still brighten up the chilliest days.',
+    'When Defense Against the Dark Arts leaves you worn out, fixing everything at once is overrated. Start with cozy basics: water, good food, warm blankets, and zero pressure.',
+    'Tomorrow will feel ten times lighter once you stop pushing through low battery tonight. Send a quick message whenever you want a laugh.',
+    'Start with warm basics whenever your energy runs low.'
   ],
   [
     'f3-boggart-defense', 3, 'Boggart Defense (Riddikulus)',
-    'A boggart looks ten feet tall only while the cupboard stays shut. Once you crack the door and name what scares you out loud to someone safe, half its weight falls apart.',
-    'Whatever has been sitting heavy on your mind today, you do not have to lock it inside yourself tonight. Share a piece of it here if you want.',
-    'What looks huge in the dark usually shrinks once you name it.',
-    'In Boggart Defense, turning something heavy into something honest in front of friends changes the whole room. Worries echo twice as loud when you bounce them only against your own walls.',
-    'Let some air into the room tonight. Even if you do not have neat words for why you feel low, I still care and want to sit beside you.',
-    'Worries echo louder when you keep them locked inside.'
+    'Boggart Defense literally beats fear by turning dramatic shadows into something goofy enough to laugh at. Half the stress weighing down your afternoon shrinks the moment you bring light into the room.',
+    'Think of something ridiculously funny or text me about the wildest tiny annoyance in your day. Laughing softly breaks gray moods faster than overthinking ever could.',
+    'One soft laugh shrinks even the tallest shadows in the room.',
+    'In Boggart Defense, cramped cupboards make tiny worries echo ten times louder. Open the window, stretch your arms, and shake off whatever gloomy mood stuck around too long.',
+    'Even if you do not feel like joking yet, I am happily smiling on standby until your mood feels lighter again.',
+    'Let light and a small smile shrink heavy worries down.'
   ],
   [
     'f3-patronus-practice', 3, 'Patronus Practice',
-    'Patronus Practice never asks for a perfect, trouble-free life, just one real memory warm enough to push back the chill. Think of one honest moment we shared when things felt easy and bright.',
-    'Hold onto that small warmth tonight. Even a quiet spark is plenty to keep the dark from settling in too deep.',
-    'One real memory of warmth is enough to steady the dark.',
-    'Even Harry struggled with Patronus Practice on nights when exhaustion caught up first. If your spark feels faint right now, that does not mean you failed, it just means you are tired.',
-    'Borrow a little warmth from knowing someone is genuinely grateful you are still here. Tomorrow will feel lighter after real sleep.',
-    'A faint flicker of calm still pushes back the fog.'
+    'Patronus Practice never demands a spotless week, just one real, warm memory glowing bright enough to push chill out of the hallway. Think of one hilarious joke or cozy moment you loved.',
+    'Keep that warm spark close in your pocket tonight. Even a quiet flicker of joy pushes gray clouds far back behind the curtains.',
+    'One bright memory is plenty to warm up a tired evening.',
+    'Even wizards need extra warmth during Patronus Practice on sleepy days. Feeling faint does not mean your joy disappeared, it just means your mind earned proper rest.',
+    'Remember someone right here is genuinely smiling just thinking of you today. Sweet mornings wait right around the corner.',
+    'A soft spark of warmth still brightens the whole room.'
   ],
   [
     'f4-moody-dada', 4, "Moody's Defense Against the Dark Arts",
-    'Moody kept telling his class to stay alert, yet staying guarded all the time leaves your heart sore. Around me, you can stop bracing for betrayal and be honest about how tired you actually feel.',
-    'Staying grounded means checking in with what is real today, and what is real is that I still care deeply about keeping this steady with you.',
-    'Being honest about how you feel is part of staying grounded.',
-    'In Moody\'s Defense Against the Dark Arts, noise makes it hard to tell friend from foe. When life gets loud, pay attention to who actually checks up gently and stays consistent when days turn gray.',
-    'Actions always outtalk big promises. I am still right here showing up for you, quietly and seriously.',
-    'Notice who actually stays consistent when days get hard.'
+    'Moody kept everyone bracing on high alert, which honestly sounds exhausting for daily life. Around me, you can let your shoulders drop completely and take a real break from staying tough.',
+    'Grounded peace means leaning into what is steady today, and what is steady is how genuinely appreciated and cared for you are.',
+    'You can set the guard down here and just breathe easy.',
+    'In Moody\'s Defense Against the Dark Arts, noise tries to convince you everything is urgent. Tune out the frantic clock and notice how sweet slow, sincere moments actually feel.',
+    'I am always cheering steadily for your happiness, loud or quiet days alike.',
+    'Slow down beside what feels steady, warm, and real.'
   ],
   [
     'f5-dada', 5, 'Defense Against the Dark Arts',
-    'When things got heavy in fifth year Defense Against the Dark Arts, having a hidden quiet room changed everything. Let this little space be a calm corner where nobody asks you to perform.',
-    'You do not have to disappear completely just to catch your breath. Step away from the noise for a bit, and know I am still waiting warmly.',
-    'A quiet space helps, and you do not have to disappear to find one.',
-    'Real Defense Against the Dark Arts happened when people stood together and reminded each other they were not crazy for feeling worn down. Heavy weeks feel a lot lighter when someone steady has your back.',
-    'Take tonight slowly. Even if you only have half a smile left today, you never have to apologize for it here.',
-    'Steady support turns heavy weeks into manageable ones.'
+    'In fifth year Defense Against the Dark Arts, finding a cozy secret room full of friends changed gloomy weeks completely. Think of this little corner as your bright breather away from daily pressure.',
+    'Whenever schedules feel noisy or demanding, duck in here, read a soft word, and remember you have someone rooting warmly for your smile.',
+    'A cozy safe corner makes busy weeks feel light again.',
+    'Standing together in Defense Against the Dark Arts reminded everybody they never had to grin through exhaustion alone. Weeks get much friendlier when somebody steady cheers you on.',
+    'Bring even a sleepy half-smile tonight and kick your feet up. You deserve gentle comfort.',
+    'Steady cheering turns tiring weeks into brighter ones.'
   ],
   [
     'f5-divination', 5, 'Divination',
-    'Even in Divination, people kept misreading quiet clues and jumping straight to panic. Being misunderstood for a moment hurts, yet it does not change who you are or how much you matter.',
-    'Whenever our wires cross, let us slow down and clear the air instead of assuming the worst behind each other\'s silence.',
-    'Being misunderstood for a moment does not change your worth.',
-    'Nobody wants their feelings tossed aside with quick assumptions like a bad Divination lesson. When you talk, I want to actually listen without getting defensive or rushing past what hurts.',
-    'Even on days we miss the mark a bit, learning how to understand each other has always been worth every ounce of patience.',
-    'Listening carefully clears up more than quick assumptions.'
+    'Even in Divination, tired eyes misread simple shapes until everything looks gloomy. Be gentle when an awkward day catches you off balance, because nothing temporary changes how lovely you are.',
+    'Shake off any weird stress from earlier today and lean into softer evening energy. Tomorrow is fresh paper with zero smudges on it yet.',
+    'A gloomy afternoon never changes how much you brighten things.',
+    'When fifth year Divination gets hazy, clearing the air starts with taking good care of your heart first. Listen to cozy music, hydrate, and ignore grumpy self-doubt.',
+    'You bring way more warmth to the world than you notice on tired nights.',
+    'Fresh air and kind thoughts clear away gloomy fog fast.'
   ],
   [
     'f5-potions', 5, 'Potions',
-    'In fifth year Potions, pulling an all-nighter on empty fumes never makes the draft clearer, it just blurs every line on the page. Put tonight down and let your mind actually sleep first.',
-    'Things look much less overwhelming in morning light after real rest. I will still be right here tomorrow too.',
-    'Rest tonight first so you can think clearly tomorrow.',
-    'Steadier Potions work comes from unhurried hands rather than running yourself empty to please everybody. You do not need to earn your rest tonight by checking off every single chore first.',
-    'Take a slow breath, forgive yourself for whatever stayed undone today, and go rest gently.',
-    'Calm consistency outlasts exhausting perfection.'
+    'Late-night Potions cramming on empty energy only smudges ink across your notes. Put tonight\'s heavy errands aside and let your mind soak up deep, easy sleep first.',
+    'Everything looks cleaner, friendlier, and far less dramatic after morning sunlight and breakfast. I will still be right here cheering tomorrow morning too.',
+    'Good rest tonight turns mountains back into small pebbles.',
+    'Better Potions always come from relaxed, unhurried hands rather than running yourself flat just to please everybody else. Take tonight off completely with a clean conscience.',
+    'Smile softly, forgive yourself for anything left unfinished today, and enjoy cozy sleep.',
+    'Unhurried rest beats exhausting perfection every single time.'
   ],
   [
     'f5-choir', 5, 'Choir',
-    'Even the smallest note in Hogwarts Choir changes the whole warmth of the hall. You might feel quiet or overlooked today, yet your voice still matters more than you realize.',
-    'Do not shrink yourself just to keep things convenient for everyone else. How you feel belongs in the song too.',
-    'A soft voice still shapes the whole song.',
-    'No harmony in Choir works if one voice tries to swallow every emotion just to blend in quietly. Tell me what actually sits heavy on your heart when you have the words for it.',
-    'Even in soft pauses between notes, I am always glad to share the same season with you.',
-    'Your own note belongs in the harmony.'
+    'Even one gentle harmony note in Hogwarts Choir transforms the mood of the entire Great Hall. On days you feel quiet or invisible, never forget how sweetly your presence colors a room.',
+    'Do not tuck your joy away just to fit into a busy schedule. Your laughter and lightness belong right up front in the melody.',
+    'Your gentle warmth adds sweetness to the whole room.',
+    'Hogwarts Choir only glows when every voice stays bright instead of hiding behind shyness. Sing along softly to something upbeat tonight just because it feels good.',
+    'Whether days feel loud or calm, sharing the same season with you always feels bright.',
+    'Even your softest smile lifts the entire room.'
   ],
   [
     'f5-occlumency', 5, 'Occlumency',
-    'Occlumency was never supposed to feel like fighting your own head in a cold dungeon. When midnight thoughts start knocking loud, you do not have to open the door to every single fear tonight.',
-    'Let the loud worries wait outside until morning. Most of them look smaller once you have eaten and slept.',
-    'Give your mind a quiet pause before letting thoughts take over.',
-    'Learning Occlumency fails every time someone bullies themselves into trying harder while exhausted. Shut your eyes softly, put the phone down after one last gentle breath, and stop answering anxious rumors.',
-    'Nothing bad is waiting for you on my end. Everything I told you still stands, calmly and honestly.',
-    'Not every loud thought deserves to be answered tonight.'
+    'Occlumency should never mean wrestling noisy thoughts in the dark at midnight. When sleepy overthinking knocks on the door, leave it waiting outside on the porch until sunrise.',
+    'Nothing urgent needs fixing past bedtime. Let good dreams and soft quiet take over your mind tonight.',
+    'Leave heavy thoughts on the porch until sunny daylight.',
+    'Trying to over-manage tired feelings like an Occlumency quiz only leaves your head buzzing. Shut your eyes gently, put down tomorrow\'s checklist, and sink into comfortable blankets.',
+    'Everything good is still waiting warmly for you tomorrow. Rest sweet and easy tonight.',
+    'Quiet nights belong to comfort, not to tomorrow\'s chores.'
   ],
   [
     'f6-potions', 6, "Potions (Slughorn's Felix Felicis & Draught of Living Death)",
-    'Remember how following the messy old margin notes in Slughorn\'s Potions worked better than forcing the textbook? Pushing harder on an exhausted heart only burns you out.',
-    'Try the gentler way tonight. Leave yourself room for small lucky breaks instead of expecting every hour to be uphill.',
-    'A gentle method often brings better luck than forcing the outcome.',
-    'Between Felix Felicis and Draught of Living Death in Slughorn\'s class, patience makes all the difference in how things turn out. Good turns take a little breathing room before they land.',
-    'Wait gently with yourself through this stretch. Better days are still coming for both of us.',
-    'Steady patience leaves room for good turns to land.'
+    'Even Slughorn noticed that cheerful margin notes beat grinding blindly through rigid rules. Pushing harder when you already feel drained never brings luck as fast as easing up gently.',
+    'Treat tonight like a tiny sip of Felix Felicis: pick whatever feels cozy, warm, and unforced, and let good luck find you naturally.',
+    'A lighter spirit leaves room for good surprises to land.',
+    'From liquid luck to peaceful draughts in Slughorn\'s class, a calm, open mood always tips the odds toward happy turns. Give yourself breathing space tonight without rushing.',
+    'Bright days are already lining up nicely for you. Keep smiling softly through this stretch.',
+    'Gentle calm leaves plenty of room for lucky turns.'
   ],
   [
     'f6-apparition', 6, 'Apparition (Nonverbal Precision)',
-    'The whole point of Apparition is simple, rushing half-hearted only leaves pieces of yourself behind. Move steadily enough to bring your whole heart along with you instead of sprinting through days half numb.',
-    'Slow down right here if your week felt blurry. Taking care of where your heart actually is beats hurrying just to cross another finish line.',
-    'Move steadily enough to bring your whole heart with you.',
-    'In Apparition, knowing clearly where you want to land matters way more than jumping fast. Even when our days get busy or tired, I know clearly where I stand with you.',
-    'Take one calm step at a time tonight. There is zero rush between us, only steady care.',
-    'Clear direction always matters more than rushing.'
+    'Apparition teaches you to bring your whole relaxed focus cleanly instead of scattering energy into ten stressed directions at once. Slow your steps down if today felt like a blur.',
+    'Look kindly at where you are standing right this second: safe, cherished, and deserving of an easy, smiling night.',
+    'Slow down enough to bring your whole cozy spirit with you.',
+    'Knowing what actually makes you happy beats rushing through Apparition practice at top speed. Pause, laugh at one silly detail from today, and savor calm company.',
+    'Take life one cheerful step at a time tonight. There is zero hurry, only steady warmth.',
+    'Comfort and direction always matter more than hurrying.'
   ],
 ];
 
@@ -695,378 +715,378 @@ const WHO_KNOWS_TEMPLATES = [
   // Freudian (face 1)
   [
     'wk-get-you', 1, 'wk-freudian', 'Get You (feat. Kali Uchis)',
-    'Get You sounds like midnight with zero pretending, when somebody actually slows down enough to look right at you and still want everything real underneath.',
-    'Whenever you start thinking you have to clean up your mood before texting me, stop. Just show up tired or quiet, because I still want to be right here.',
-    'Being truly seen without armor is worth protecting.',
-    'Sometimes Get You feels unreal until you remember how rare steady care actually is. Through all the quiet weeks and long talks, I am still genuinely grateful I got to know you this close.',
-    'You never have to dim yourself or act unbothered around me. Come as you are tonight, honestly.',
-    'Real closeness does not ask you to shrink who you are.'
+    'Get You sounds like midnight without any pretending, when someone slows down enough to enjoy your exact mood and still think you are glowing even in oversized pajamas.',
+    'Whenever you feel like you need extra energy before texting me, stop. Show up sleepy or worn out, because talking to you is still my favorite part of the night.',
+    'You do not have to dress up a tired mood to feel appreciated here.',
+    'What feels best about Get You is how soft and effortless real warmth sounds. Even through busy days when everything feels noisy outside, having you in my corner brightens everything effortlessly.',
+    'Kick your shoes off, grab cold water, and smile a little tonight just because you are genuinely adored.',
+    'Real warmth never asks you to put on endless energy.'
   ],
   [
     'wk-best-part', 1, 'wk-freudian', 'Best Part (feat. H.E.R.)',
-    'Best Part is about how simple evenings turn out to be the ones you hold onto longest, no big speeches needed, just warmth sitting beside you while the room stays quiet.',
-    'Even on days where nothing big happened and you just feel worn out, hearing from you still feels like the softest part of my night.',
-    'Ordinary quiet moments with the right person are enough.',
-    'What I like about Best Part is that nothing has to be dramatic to count as real. You do not need endless energy or a bright mood for me to appreciate your company.',
-    'Rest your eyes tonight and stop worrying about whether you were exciting enough today. You already matter a lot to me.',
-    'You do not have to earn tenderness by burning yourself out.'
+    'Best Part proves ordinary evenings always beat flashy plans, just quiet light, cozy music, and easy comfort knowing someone is smiling on the other end of your screen.',
+    'Even after a completely dull or tiring day where nothing exciting happened, hearing your laugh or seeing your message still makes my whole evening better.',
+    'Quiet ordinary evenings with you are already the highlight.',
+    'What makes Best Part feel sweet is zero pressure to entertain anybody. On low-battery nights when your brain feels foggy, your simple company is already more than enough.',
+    'Stop keeping score on whether today felt productive. Rest cozy tonight and soak up a gentle compliment or two.',
+    'You never have to exhaust yourself just to brighten someone\'s day.'
   ],
   [
     'wk-hold-me-down', 1, 'wk-freudian', 'Hold Me Down',
-    'Hold Me Down hits differently on nights when everything outside feels shaky and you wonder who actually means their words once the hype fades out.',
-    'Consider this my steady reminder tonight, I am not walking away when things get quiet or tiring. I still care about holding this down with you for real.',
-    'Loyalty shows up on tiring evenings, not just easy mornings.',
-    'It takes courage to lean back and let someone hold you down when past disappointments taught you to stay guarded. Whenever your chest feels tight, let yourself lean a little here.',
-    'You do not have to hold up the whole world without a pause. I am staying right in your corner.',
-    'Letting someone steady hold space for you is allowed.'
+    'Hold Me Down plays like warm steady bass under a long week, reminding you that when schedules get stressful, you do not have to carry every worry solo.',
+    'Consider this your cozy checkpoint tonight: take a deep breath, roll your shoulders back, and let yourself lean on people cheering quietly for your happiness.',
+    'Steady support stays loud even when the day feels draining.',
+    'Letting someone cheer for you when you feel tired feels weirdly hard when you are used to handling everything yourself like Hold Me Down talks about. Give yourself a break tonight.',
+    'Whatever weighed on your mood earlier can wait outside while you recharge cleanly.',
+    'Letting good company hold space for you is completely okay.'
   ],
   [
     'wk-loose', 1, 'wk-freudian', 'Loose',
-    'Listening to Loose makes it obvious how heavy it gets when someone clings onto bruised pride instead of speaking plainly. Letting tense thoughts sit tight in your chest only wears you down.',
-    'Loosen your grip on whatever annoyed you today before sleeping. Tomorrow deserves cleaner air than tonight\'s stress.',
-    'Letting go of what hurts takes honesty before it feels clean.',
-    'Loose always feels like the moment right after you admit something was bothering you instead of pretending you did not feel it. Talk to me whenever something small starts rubbing wrong.',
-    'I would much rather hear one honest worry early than watch you pull back silently all week.',
-    'You can release heavy expectations without losing your heart.'
+    'Loose is the exact sigh your shoulders make once you finally drop ten small errands you were squeezing way too tightly all afternoon.',
+    'Shaking off petty daily annoyances before dinner makes your whole evening taste better. Let grumpy thoughts slide off smoothly tonight while you enjoy quiet time.',
+    'Dropping extra tension leaves way more room to breathe.',
+    'Whenever Loose starts drifting across the room, it feels like loosening stiff knots along your neck after hours staring at screens. Stretch out, sip something good, and smile softly.',
+    'Tomorrow deserves a rested, cheerful you rather than leftover exhaustion from tonight.',
+    'Loosen your grip on stress and let tonight stay light.'
   ],
   [
     'wk-we-find-love', 1, 'wk-freudian', 'We Find Love',
-    'We Find Love carries that bittersweet truth, caring about somebody real still comes with clumsy days and misunderstandings you have to walk through together.',
-    'We had our own rough stretches figuring each other out too, yet look how neither of us willingly let go. That quiet staying still means everything.',
-    'Learning how to stay gentle takes patience after misunderstandings.',
-    'Half the weight in We Find Love comes from learning not to run away the second something takes work. You stuck around and tried even when communicating felt hard for both of us.',
-    'Even after weird or tiring days, my care for you stays steady and honest.',
-    'Even after storms, sincere care finds its footing again.'
+    'We Find Love carries that comforting glow after a busy stretch, reminding you that good moments and small joys always find their way back right when you need them most.',
+    'Even after weeks full of hectic routines and zero free mornings, lighthearted laughter still sneaks right back in whenever we catch up properly.',
+    'Little pockets of joy always find you even on messy weeks.',
+    'Putting on We Find Love feels like noticing warm sunlight spill across your floor after three overcast days in a row. Good things are honestly cheering to meet you halfway.',
+    'Keep holding space for soft smiles tonight, because brighter afternoons are right around the corner.',
+    'Warmth always finds its way back cleanly when you slow down.'
   ],
   [
     'wk-blessed', 1, 'wk-freudian', 'Blessed',
-    'Blessed strips everything down to warm keys and a tired heart looking back on how far it made it without falling apart completely. Give yourself credit for making it through another week.',
-    'Even if today felt messy or quiet, I am genuinely thankful we crossed paths and kept choosing patience with each other.',
-    'Quiet gratitude keeps you grounded when everything feels loud.',
-    'Putting on Blessed at night makes small good things stand out louder than the noise. Your patience, your honest voice, and even your stubborn little moments still mean the world to me.',
-    'Pause for a minute before sleeping and let yourself feel proud for simply staying steady.',
-    'Surviving hard stretches still leaves room to feel thankful.'
+    'Blessed strips everything down to warm organ chords and quiet gratitude for surviving a packed week with your kind heart still intact.',
+    'Even if today felt messy, chaotic, or sleepy, stop for two seconds and feel proud of how gracefully you kept going without losing your sweetness.',
+    'Quiet gratitude softens even the longest weekday.',
+    'Listening to Blessed at night makes all the small good things glow louder than petty stress. Your laugh, your patience, and your thoughtful little habits mean plenty to people around you.',
+    'Treat yourself to something cozy tonight just to say thank you to yourself for making it through today.',
+    'Small wins on tiring days still deserve quiet celebration.'
   ],
   [
     'wk-transform', 1, 'wk-freudian', 'Transform (feat. Charlotte Day Wilson)',
-    'Transform takes its slow time shifting from bare honesty into something wider, and changing how you carry pain works the exact same way. Nothing healthy heals all at once.',
-    'Notice how much softer and clearer we have both grown since the start. Even slow changes are worth trusting.',
-    'Growing into who you are meant to be happens slowly.',
-    'Whenever Transform plays, it sounds like turning heavy lessons into steadier mornings. Outgrowing old habits that kept you anxious does not mean losing your soft heart.',
-    'Take tonight slowly while you figure out your next step. I am still right here beside you.',
-    'Changing for the healthier does not erase what matters.'
+    'Transform takes its smooth, unhurried time shifting from solo worry into wide bright harmony, just like watching a low mood turn warm after decent snacks and a real laugh.',
+    'Give yourself tonight to transition gently from stressed mode into sleepy cozy mode without rushing every thought.',
+    'Even heavy afternoons transform softly once you catch a breather.',
+    'Every slow layer in Transform reminds you that nothing good has to rush overnight. Outgrowing stressful habits lets far happier days settle comfortably in.',
+    'Enjoy quiet music and zero obligations for the rest of tonight. Tomorrow looks lighter already.',
+    'Good shifts happen softly when you give yourself time.'
   ],
   // Case Study 01 (face 2)
   [
     'wk-entropy', 2, 'wk-case-study', 'Entropy',
-    'Entropy opens with the idea that everything naturally scatters into noise unless something steady keeps pulling it back together. On scattered days, do not blame yourself for feeling all over the place.',
-    'Come sit in the quiet here for five minutes until your head slows down. One honest anchor makes the noise bearable.',
-    'Even when life feels scattered, one honest anchor steadies it.',
-    'When your chest feels like Entropy, twenty half-finished thoughts bouncing at once, stop fighting every worry simultaneously. Pick sleep and a warm drink first, and leave the rest for daylight.',
-    'Nothing between us is drifting away. Take a slow breath tonight.',
-    'Chaos slows down once you stop fighting every feeling at once.'
+    'Entropy jokes about how easily everyday plans scatter into clutter unless something warm keeps anchoring the room. On chaotic days, stop blaming yourself if your desk and brain feel messy.',
+    'Come take five quiet minutes right here while the static fades down. One calming pause slows everything cleanly back into focus.',
+    'Even on scattered days, one warm pause steadies the room.',
+    'When your afternoon feels like Entropy, twenty reminders flashing at once, tackle zero big life mysteries past nine PM. Grab water, put on comfy clothes, and smile lightly.',
+    'You handled plenty for one single day already. Let the rest wait cheerfully until morning.',
+    'Static fades quickly once you stop rushing every detail at once.'
   ],
   [
     'wk-love-again', 2, 'wk-case-study', 'Love Again (with Brandy)',
-    'Love Again sounds like two cautious hearts testing if softness is actually safe this time. Maybe you kept quiet lately because trusting fully still feels like a risk.',
-    'I will keep matching my words with real consistency so you never have to stay guessing whether I meant what I told you.',
-    'Trust returns gently when actions keep matching words.',
-    'There is nothing weak about wanting certainty before letting your walls drop, just like the hush inside Love Again. Take your time opening up whenever you feel guarded.',
-    'Even if you only share a small piece tonight, I will treat it gently.',
-    'Opening your heart carefully is wisdom, not weakness.'
+    'Love Again sounds light, breezy, and effortlessly cheerful, like trading easy smiles over afternoon coffee when neither of you wants to look at a clock.',
+    'Whenever schedules pull you dry, let tiny affectionate check-ins remind you how nice simple warmth feels in the middle of an ordinary week.',
+    'Easy warmth feels brighter than noisy routines every time.',
+    'Listening to Love Again makes even dull errands feel smoother around the edges. Keep leaning into lighthearted conversations and little jokes that brighten your day quickly.',
+    'Here is your gentle reminder tonight: you deserve easy joy, zero stress, and warm company.',
+    'Lighthearted moments turn plain weekdays into sweet memories.'
   ],
   [
     'wk-complexities', 2, 'wk-case-study', 'Complexities',
-    'Complexities admits out loud what most songs try to smooth over, feelings are rarely black and white, and loving people well takes room for tangled moods.',
-    'If you cannot neatly explain why today feels off, that is completely fine. You never have to simplify yourself just to make me comfortable.',
-    'You are allowed to have layered feelings that need time.',
-    'Some nights fit right inside Complexities, quiet, tired, mixed up, and honestly human. Do not rush to slap a neat label on your chest before sitting with it gently.',
-    'Just tell me if you need distraction, company, or quiet tonight.',
-    'Not everything in the heart fits inside a quick answer.'
+    'Complexities accepts out loud that feelings come in mixed weather sometimes, sleepy and cheerful and stressed all in the exact same afternoon, and that is completely normal.',
+    'You never have to summarize your whole mood into one neat emoji just to chat with me. Come rambling, quiet, or giggly whenever you feel like talking.',
+    'Mixed moods are human; take your time finding your smile.',
+    'Some evenings match Complexities down to the last synth note, thoughtful, low-energy, and just needing soft understanding without twenty follow-up questions.',
+    'Tell me anytime whether you want silly memes, chill company, or cozy quiet tonight.',
+    'You never have to oversimplify how you feel to be welcome here.'
   ],
   // Never Enough (face 3)
   [
     'wk-ocho-rios', 3, 'wk-never-enough', 'Ocho Rios',
-    'Ocho Rios feels like warm air hitting your face after weeks locked indoors with your own worries. Even when responsibilities keep piling up, you are allowed to set your load down tonight.',
-    'Rest is not something you only deserve once every task hits zero. Breathe out slowly and let yourself off the hook for a few hours.',
-    'Rest is allowed even before every problem is solved.',
-    'Every note in Ocho Rios asks why people keep punishing themselves instead of tasting a calm evening right in front of them. Step away from noisy screens and draining expectations for a bit.',
-    'I hope tonight gives you even a small pocket of real quiet. You earned every minute of it.',
-    'Step out of the noise for a breath, you earned the calm.'
+    'Ocho Rios feels like open coastal air hitting your face after spending too many hours indoors staring at busy tasks. Even during stacked weeks, you are allowed to enjoy tonight.',
+    'Rest is not a prize reserved only for finished checklists. Breathe out slowly and treat yourself nicely right now.',
+    'You earned a warm breather long before every chore reaches zero.',
+    'Every note of Ocho Rios nudges you to step outside stale routines and savor small pleasant things sitting right in front of you tonight.',
+    'Eat something tasty, stretch your arms, and give yourself one relaxed evening completely stress-free.',
+    'Step out into fresh air for five minutes; you earned the calm.'
   ],
   [
     'wk-valentina', 3, 'wk-never-enough', 'Valentina',
-    'Valentina is straight to the point, no cryptic riddles, just wanting to be close to someone you genuinely adore. That kind of plain honesty saves so much late-night overthinking.',
-    'If you ever wonder whether I still feel the same on quiet days, hear it straight, I still want you and I still mean it.',
-    'Simple, direct honesty always beats wondering in silence.',
-    'Listening to Valentina reminds me how clean affection feels when nobody plays hide and seek with their feelings. Tell me plainly when you miss talking or when something crossed your mind.',
-    'A single honest text from you always beats twenty quiet guesses in my head.',
-    'Saying what you actually feel keeps distance from growing.'
+    'Valentina is straight-up affectionate with zero overthinking, just pure warmth reminding somebody special how much they stand out effortlessly.',
+    'In case today kept you busy enough to forget: having you around, hearing your voice, and sharing random updates honestly lifts my mood right away.',
+    'Simple warmth and clear affection beat guessing every time.',
+    'Listening to Valentina brings an automatic little grin because sweetness never needs complicated riddles behind it. Expect cheerful check-ins and lots of rooting for you.',
+    'Hope reading this puts at least a tiny smile right across your face tonight.',
+    'Sweet, clear appreciation always brightens up tired nights.'
   ],
   [
     'wk-toronto-2014', 3, 'wk-never-enough', 'Toronto 2014 (feat. Mustafa)',
-    'Toronto 2014 looks backward without pretending the cold days never happened, honoring every version of you that pushed through to reach tonight.',
-    'Do not look down on how far you have come just because today felt tiring. You already survived plenty of seasons that scared you back then.',
-    'Remembering where you came from helps you honor how far you have come.',
-    'Even heavy memories soften when you hold them the way Toronto 2014 does, with mercy instead of regret. Be just as forgiving to the older version of yourself tonight.',
-    'I am proud of who you are becoming, and glad I get to walk alongside this season.',
-    'Old memories hurt less when you let them remind you of your strength.'
+    'Toronto 2014 looks gently back on older seasons with zero bitterness, honoring every version of you that kept growing patiently to arrive smoothly at tonight.',
+    'Never sell yourself short just because today felt slow or draining. Think of how many tough mornings past you already conquered calmly.',
+    'Look back kindly and notice how strong and graceful you grew.',
+    'Even nostalgic memories feel warm inside Toronto 2014 when wrapped in gratitude rather than worry. Be extra kind toward yourself tonight for coming this far.',
+    'I am genuinely proud of every bright step you take forward.',
+    'Honoring how far you came brings instant quiet confidence.'
   ],
   [
     'wk-let-me-go', 3, 'wk-never-enough', 'Let Me Go',
-    'Let Me Go hits hard when you have been clutching onto stress so tight that your neck and shoulders ache by dark. Tonight is allowed to belong to peace instead of people-pleasing.',
-    'Drop whatever drained your patience today at the bedroom door. Protect your quiet before trying to fix everyone else\'s mood.',
-    'Protecting your peace means knowing what you should not carry tonight.',
-    'The guitars in Let Me Go sound like finally admitting you cannot keep carrying what keeps hurting you. Release the knot in your chest before closing your eyes.',
-    'Let tomorrow sort out tomorrow. Right now, just exhale and rest easy.',
-    'Release the tension in your shoulders before trying to fix tomorrow.'
+    'Let Me Go feels great right after kicking off heavy expectations you carried all afternoon just to stay helpful for everybody else. Tonight belongs strictly to your comfort.',
+    'Drop whatever stressed your shoulders today right by the hallway mat. Your peace comes first before sorting out tomorrow.',
+    'Set down today\'s busy noise before climbing into cozy rest.',
+    'Those smooth guitars in Let Me Go sound like finally admitting you deserve real downtime instead of non-stop hustle. Release tired tension cleanly before sleeping.',
+    'Let tomorrow take care of tomorrow; right now simply breathe easy and smile lightly.',
+    'Let tonight belong completely to comfort and zero rushing.'
   ],
   [
     'wk-buyers-remorse', 3, 'wk-never-enough', "Buyer's Remorse (feat. Omar Apollo)",
-    "Buyer's Remorse lingers on that late-night habit of replaying old choices and wishing you had done ten things differently. Stop putting yourself on trial after midnight.",
-    'Look back at your past steps with the same kindness you give your friends. Every mistake taught you something that brought you safely here.',
-    'Looking back with kindness beats punishing yourself for past choices.',
-    "When Buyer's Remorse catches your mood, it is easy to turn every old flaw into proof you are failing. You are not failing, you are just human and learning in real time.",
-    'Put the replay button down tonight. I accept you fully, tired days and all.',
-    'Mistakes only teach when you stop beating yourself up over them.'
+    "Buyer's Remorse gently calls out our late-night habit of replaying tiny awkward moments from two days ago that nobody else even remembered past lunch.",
+    'Put the mental replay button cleanly away tonight. Everyone has goofy slips or sluggish afternoons, and you are still wonderful anyway.',
+    'Stop replaying small slips; give yourself easy warmth instead.',
+    "When Buyer's Remorse catches your mind over-analyzing silly details, zoom back out with kindness. One imperfect afternoon never changes how bright your spirit really is.",
+    'Forgive small bloopers fast, grab something cold or sweet, and laugh it off.',
+    'Kindness toward yourself clears out midnight doubts immediately.'
   ],
   [
     'wk-superpowers', 3, 'wk-never-enough', 'Superpowers',
-    'Superpowers is quiet assurance wrapped in warm brass, reminding someone steady that they already hold everything they need inside their own chest.',
-    'Maybe you felt ordinary or behind today, yet watching how gently you care for people around you already shows your real strength.',
-    'You already hold quieter strength than you give yourself credit for.',
-    'Even on weeks you doubt yourself, Superpowers rings true, bad moods cannot cancel out your real heart. Stop measuring your worth by how productive one tired Tuesday looked.',
-    'Hold your head up gently tomorrow. Someone right here already sees how rare you are.',
-    'Even tired days cannot take away who you truly are.'
+    'Superpowers walks like brass warmth wrapped around steady encouragement, reminding someone brilliant that they already shine brightly without needing constant applause.',
+    'Even when today feels plain or frustrating, watching how naturally you brighten spaces around you proves how special your heart is.',
+    'You carry way more quiet light than you realize on tired days.',
+    'On afternoons when self-doubt whispers loudly, let Superpowers turn the volume right back up on your real strengths. One sleepy day never dims who you are.',
+    'Walk into tomorrow smiling lightly, knowing someone right here thinks very highly of you.',
+    'One tired evening can never dim the warmth you bring.'
   ],
   [
     'wk-please-do-not-lean', 3, 'wk-never-enough', 'Please Do Not Lean (feat. BADBADNOTGOOD) (Bonus)',
-    'Please Do Not Lean knows what it feels like when everyone hangs their problems on you while nobody asks if your own legs are tired. You cannot carry everyone on empty.',
-    'Put your own footing first tonight without apologizing. Resting now keeps you steady for what actually matters.',
-    'Take care of your own footing before carrying everyone else.',
-    'Inside Please Do Not Lean, saying I need a minute is honesty, not selfishness. Protect what keeps your mind calm instead of stretching yourself thin until you snap.',
-    'Whenever everyone else pulls at your time, remember you never have to perform energy around me.',
-    'Healthy boundaries protect what you care about most.'
+    'Please Do Not Lean gets how draining it feels when ten people ask favors in a row while nobody stops to ask if you had lunch or time to breathe yet.',
+    'Saying let me rest tonight is healthy wisdom, never rude. Guard your cozy evenings without feeling one ounce of guilt.',
+    'Save plenty of good energy for your own joy first.',
+    'Inside Please Do Not Lean, protecting your quiet keeps your smile real rather than running yourself flat. Keep boundaries gentle and firm so you stay rested.',
+    'Around me, zero energy performance is ever asked from you, just comfy honesty.',
+    'Healthy boundaries keep your warmth bright and joyful.'
   ],
   [
     'wk-valentina-rick-ross', 3, 'wk-never-enough', 'Valentina (feat. Rick Ross) (Bonus)',
-    'This fuller version of Valentina walks in unbothered and sure of itself, no scrambling for approval, just standing calmly beside what is true.',
-    'Trust what is quiet and real between us instead of chasing noisy reassurance from people who barely know you.',
-    'Confidence can be calm and unbothered rather than loud.',
-    'Sometimes Valentina (Bonus) feels like taking a deep breath and saying I know who stayed and what I meant. Let that steady confidence warm your night.',
-    'I am still right here backing my words up with time and patience.',
-    'Stand firmly in what you mean and let time prove it.'
+    'This lush edition of Valentina glides smoothly into the room relaxed and beaming, zero frantic stress, purely appreciating bright company right beside you.',
+    'Trust in cheerful, solid energy around you tonight instead of sweating small background chatter.',
+    'Warm confidence feels easy, unhurried, and genuinely sweet.',
+    'Sometimes Valentina (Bonus) sounds like stepping into your favorite cafe table knowing nobody is rushing your order. Savor good moments slowly tonight.',
+    'Sending easy smiles and steady encouragement straight across your screen right now.',
+    'Savor good warmth slowly with zero rush on the clock.'
   ],
   // Son of Spergy (face 4)
   [
     'wk-rain-down', 4, 'wk-spergy', 'Rain Down (feat. Sampha)',
-    'Rain Down does not beg the storm to stop mid-pour, it stands right inside it until the air finally washes clean. If tears or exhaustion want out tonight, stop choking them back.',
-    'Crying or sitting completely drained after a heavy week does not make you weak. Let the rain pass gently without fighting yourself.',
-    'Letting heavy rain fall without resisting helps clear the air.',
-    'Sampha and Daniel on Rain Down sound like rain hitting glass while you finally exhale after holding things together all afternoon. You are safe to feel tired here.',
-    'Once the heavy air clears, I will still be waiting warmly on the other side of it.',
-    'Crying or resting tonight does not mean you are failing.'
+    'Rain Down turns heavy pouring weather into soothing background hush, letting tired eyes cool down naturally until fresh bright air replaces afternoon stress.',
+    'If tears, yawns, or a big sigh want out after holding everything together today, let them go easily while wrapped under warm blankets.',
+    'Even soft evening rain washes the air cleanly bright for tomorrow.',
+    'Sampha and Daniel on Rain Down sound like listening to raindrops hit glass with hot soup nearby. Feeling drained does not mean failure, it means you worked hard.',
+    'Rest softly right here until the gloomy sky rolls clearly past.',
+    'Warm rest turns even heavy rain into peaceful sleep.'
   ],
   [
     'wk-have-a-baby', 4, 'wk-spergy', 'Have A Baby (With Me)',
-    'Have A Baby (With Me) talks about real, long-view devotion, not passing boredom, wanting a life sturdy enough to build real tomorrows inside.',
-    'Even on simple days right now, remember I never treated what we have like temporary fun. I care about building something lasting and honest with you.',
-    'Building something real takes long-term patience and steady care.',
-    'What stands out in Have A Baby (With Me) is the quiet seriousness behind everyday promises. Showing up gently week after week says way more than flashy moments.',
-    'Take one calm evening at a time knowing my intentions toward you stay genuine.',
-    'Staying serious about someone shows in small everyday consistency.'
+    'Have A Baby (With Me) dreams cheerfully about cozy future afternoons and steady affection worth building slowly rather than rushing past everyday joys.',
+    'Even during plain weekdays now, remember how sweet unhurried company feels when somebody genuinely cares about seeing you happy long term.',
+    'Little dreams feel warm when paired with patient everyday kindness.',
+    'What stands out inside Have A Baby (With Me) is pure, sunny tenderness underneath ordinary routines. Smiling together over simple snacks counts for plenty.',
+    'Take tonight slowly and keep good wishes cozy around your heart.',
+    'Steady kindness turns small dreams into comfortable days.'
   ],
   [
     'wk-call-on-me', 4, 'wk-spergy', 'Call On Me',
-    'Call On Me cuts straight through hesitation, you do not have to wait until things feel unbearable before letting someone show up for you.',
-    'Next time your mood drops unexpectedly, please do not vanish just to spare me trouble. One text is really enough, call on me anytime.',
-    'You never have to wait until things break before reaching out.',
-    'Every line of Call On Me sounds like a reminder meant for late nights, do not lock yourself outside when somebody genuinely wants to answer the door.',
-    'Even if you only say hi or send one tired sigh, I am glad when you reach out.',
-    'A single word is enough whenever you need company.'
+    'Call On Me offers instant open arms whenever your battery drops mid-afternoon, cheering you out of quiet gloom the moment you feel like talking.',
+    'Never hesitate to reach out when days turn dull or stressful. Even dropping a funny reel or one tired word brings company straight to your phone.',
+    'Whenever your mood dips low, you never have to stay gloomy solo.',
+    'Listening to Call On Me feels like opening curtains to warm afternoon sunlight for a sleepy friend. Nobody expects polished updates when you simply need a lift.',
+    'Text anytime you want easy banter, silly jokes, or gentle cheering up.',
+    'Reach out whenever you want a laugh or cozy company.'
   ],
   [
     'wk-baby-blue', 4, 'wk-spergy', 'Baby Blue (feat. Norwill Simmonds)',
-    'Baby Blue sits close to home, letting tenderness and memory live right alongside strength without hiding either one. Softness belongs inside your days too.',
-    'Let the warmth of everyone who genuinely loves you wrap around you tonight instead of listening only to harsh self-criticism.',
-    'Softness and heritage can sit side by side without apology.',
-    'Listening to Baby Blue feels like hearing someone who knows you deeply tell you to slow down and eat well. Carry that gentle comfort into tomorrow morning.',
-    'You deserve softness from your own thoughts just as much as from me.',
-    'Carry the warmth of those who care for you into hard days.'
+    'Baby Blue sits gentle and homey, blending warm family affection with soft strength so you remember every good hand cheering behind you.',
+    'Wrap yourself inside fond thoughts from people who adore you tonight instead of letting one stressful day talk too loud.',
+    'Warm memories from people who love you brighten even sleepy nights.',
+    'Baby Blue plays like comfortable voice messages checking if you ate well and got home safe. Carry that tender comfort straight into your pillow tonight.',
+    'Speak kindly to yourself tonight, because you deserve every gentle ounce of warmth.',
+    'Keep the care of those who cheer for you close tonight.'
   ],
   [
     'wk-root-of-all-evil', 4, 'wk-spergy', 'Root of all Evil',
-    'Root of all Evil digs underneath surface distractions to ask what is actually eating at your peace. Usually one honest worry sits behind ten little irritations.',
-    'Stop blaming yourself for feeling snappy or overwhelmed before naming what truly hurt or drained you today. Naming it cuts its power cleanly in half.',
-    'Naming what actually troubles you takes away half its weight.',
-    'Instead of spiraling through twenty tiny chores like Root of all Evil warns against, look kindly at what really tired your heart out this week.',
-    'Once you spot what is actually bothering you, tell me plainly if you want a listening ear.',
-    'Honest reflection cuts through distractions fast.'
+    'Root of all Evil looks curiously past loud clutter to spot whatever small pebble actually spoiled your shoe today so you can shake it right out and smile again.',
+    'Stop blaming the whole month just because one annoying hour caught you hungry or sleepy. Fix the cozy basics first and watch your mood bounce right back.',
+    'Spotting the tiny real stressor makes shaking it off easy.',
+    'Instead of carrying vague afternoon grumpiness past bedtime, name what tired you out, grab comfort food, and drop the rest cleanly.',
+    'Whenever you want someone to vent silly daily frustrations to, I am all ears.',
+    'Shake the small stress out of your evening and smile easily.'
   ],
   [
     'wk-who-knows', 4, 'wk-spergy', 'Who Knows',
-    'Who Knows sits right inside that red-lit stillness, nobody gets a map of next year, and trying to predict every twist tonight only steals peace from right now.',
-    'You do not have to hold all of next month inside your head before sleeping. I am still staying right here with you one honest day at a time.',
-    'You do not have to predict the whole future tonight.',
-    'The best part of Who Knows is making peace with not having every answer yet while still meaning every word you give today. Walk forward calmly even through open questions.',
-    'Whenever uncertainty gets loud, remember one steady truth, I still care deeply about us.',
-    'Walking forward honestly is enough even when nobody knows every turn.'
+    'Who Knows floats inside crimson light with an easy shrug toward next year\'s unknowns, reminding you that happy surprises turn up far more often than worries predict.',
+    'You do not need every calendar box mapped out tonight before enjoying calm dinner and laughter. Keep enjoying steady bright moments right in front of you.',
+    'Nobody knows every tomorrow yet, so enjoy warm brightness right now.',
+    'The real charm in Who Knows sits in smiling honestly through open chapters while trusting good energy ahead. Walk softly and cheerfully into tomorrow.',
+    'Whenever future worries poke up, remember lots of warm good days are already waiting for you.',
+    'Let tomorrow stay curious while tonight stays warm and cozy.'
   ],
   [
     'wk-moon', 4, 'wk-spergy', 'Moon (feat. Bon Iver)',
-    'Moon feels like stepping onto a quiet balcony at midnight while everyone else is asleep and the noise of the day finally drops below a whisper.',
-    'Do not use late-night stillness to interrogate every mistake you ever made. Let your chest rise slowly and let the night just be quiet.',
-    'Late-night stillness is for breathing, not overthinking.',
-    'Bon Iver and Daniel on Moon make cold light feel oddly comforting, like realizing you are small enough that you do not have to fix the whole universe tonight.',
-    'Look outside for a second, take one slow breath, and go sleep warmly.',
-    'Look at the quiet sky and let your mind slow down.'
+    'Moon feels like stepping onto a quiet breezy porch under clean silver light while daytime rush shrinks into distant background hum.',
+    'Use midnight stillness only to exhale smoothly and admire quiet skies rather than worrying about morning checklists.',
+    'Moonlit quiet is made for easy breathing and soft smiles.',
+    'Bon Iver and Daniel make Moon sound like soft pillows after twelve busy hours. Remembering how big and calm the night sky is makes small weekday stress feel lighter fast.',
+    'Step back from bright screens soon, stretch cleanly, and sleep deeply tonight.',
+    'Look up at quiet evening light and let your shoulders rest.'
   ],
   [
     'wk-touching-god', 4, 'wk-spergy', 'Touching God (feat. Yebba & Blood Orange)',
-    'Touching God glows in the small, unexpected warmth that reaches you right after a week felt cold and endless. Good moments often arrive unannounced.',
-    'Stay gently open to small pockets of warmth tomorrow, a funny message, good food, a calm hour where your shoulders finally drop.',
-    'Small moments of grace arrive when you least force them.',
-    'Yebba\'s voice on Touching God rises out of quiet hurt without losing a trace of tenderness. Even bruised hearts still stumble right into warm mornings.',
-    'Thank you for keeping your heart open to what we have been growing.',
-    'Stay open to warmth even after a draining week.'
+    'Touching God glows like golden hour breaking unexpectedly through gray afternoon clouds, reminding tired hearts how fast sweet surprises flip a long day around.',
+    'Stay gently open to tiny delights waiting tomorrow, tasty coffee, a funny joke, or an effortless calm hour where everything clicks.',
+    'Bright little surprises show up right when you give yourself room to smile.',
+    'Yebba\'s voice on Touching God sparkles with pure uplift and open warmth. Even dull weeks suddenly hand you unexpected bright mornings.',
+    'Thank you for bringing your sweet warmth into everyday spaces.',
+    'Keep expecting small bright sparks even after busy afternoons.'
   ],
   [
     'wk-sins-of-the-father', 4, 'wk-spergy', 'Sins Of The Father (feat. Bon Iver)',
-    'Sins Of The Father faces old, inherited heaviness honestly and decides the cycle does not have to own tomorrow. You are not doomed to repeat painful things you survived.',
-    'Put down old habits of bracing for rejection or hiding how you feel just because past people made it unsafe.',
-    'You are not required to repeat heavy patterns you outgrew.',
-    'There is quiet freedom inside Sins Of The Father, forgiving yourself for protecting your heart the only way you knew how back then, while letting gentler care in now.',
-    'Tomorrow starts cleaner than yesterday. Be gentle with yourself tonight.',
-    'Forgiving yourself clears space for steadier tomorrows.'
+    'Sins Of The Father breathes wide and freeing, letting old past worries fall behind you so tomorrow opens lighter, warmer, and completely fresh.',
+    'Leave outdated pressure right where it sits in yesterday\'s calendar. You are allowed fresh bright habits built purely around peace and joy.',
+    'Lighter habits make room for far happier mornings ahead.',
+    'The quiet lift inside Sins Of The Father feels like throwing open dusty curtains to let fresh morning breeze straight into the room.',
+    'Greet tomorrow gently knowing old heavy expectations do not own your smile.',
+    'Step into fresh calm mornings with zero heavy baggage.'
   ],
   // Birds of Paradise (face 5)
   [
     'wk-medulla-oblongata', 5, 'wk-birds', 'Medulla Oblongata',
-    'Medulla Oblongata keeps things raw and stripped down, straight to how fast your pulse runs when stress stays turned on all week.',
-    'Give your whole body quiet rest tonight before making any heavy choices. Drop your jaw, lower your shoulders, and breathe slow.',
-    'Your whole chest deserves quiet rest after long stress.',
-    'When Medulla Oblongata plays, it reminds you that exhaustion whispers lies much louder than clear daylight ever does. Sleep before arguing with your own tired worries.',
-    'Take slow breaths tonight. Nothing urgent needs an answer right this second.',
-    'Slow breathing comes before big decisions.'
+    'Medulla Oblongata strips away extra noise down to steady pulse and slow breaths, exactly what your body appreciates after racing around all day.',
+    'Set your alarm comfortably, dim harsh room lights, and let gentle warmth replace daytime hustle cleanly.',
+    'Slow calming breaths bring sunshine straight back to tired nerves.',
+    'When Medulla Oblongata softens the room, you notice how much better everything sounds once your pulse slows down to cozy evening speed.',
+    'Nothing urgent needs answering tonight. Rest easy and smile softly.',
+    'Breathe smoothly first; everything looks brighter rested.'
   ],
   [
     'wk-birds-of-paradise', 5, 'wk-birds', 'Birds of Paradise',
-    'Birds of Paradise blooms bright color right out of early gray haze, proving cold stretches never stay permanent forever.',
-    'Hold onto whatever small things still make your eyes light up even on dull days. Brighter mornings always wait past this stretch.',
-    'Brighter seasons still bloom after long stretches of gray.',
-    'Even on early tracks like Birds of Paradise, hope sounds simple and stubborn, keeping something warm alive until the weather turns.',
-    'Keep protecting what makes your heart feel genuinely safe and alive.',
-    'Hold onto what makes your heart feel alive and safe.'
+    'Birds of Paradise bursts with bright tropical color right out of early gray haze, proof that cheerful energy always survives dull mornings.',
+    'Keep protecting tiny playful hobbies and sweet snacks that light your eyes right up whenever schedules get gray.',
+    'Bright vivid joy always blooms right past dreary weather.',
+    'Listening to Birds of Paradise feels like catching vibrant orange petals along an ordinary street corner, an effortless mood booster out of nowhere.',
+    'Hope this little note hands you vibrant cheerful color tonight too.',
+    'Hold onto the small sparks that light your eyes right up.'
   ],
   [
     'wk-scream', 5, 'wk-birds', 'Scream',
-    'Scream knows what happens when somebody keeps biting their tongue all month to stay convenient, pressure builds silently behind the ribs until every little thing hurts.',
-    'Stop pretending you feel completely fine when you are clearly drained. Letting honest frustration or sadness out safely here beats bottling it up alone.',
-    'Bottling everything up only makes the silence heavier.',
-    'Inside Scream, holding everything tidy on the outside costs too much peace on the inside. You do not have to look polished or cheerful when talking to me.',
-    'Say whatever feels heavy tonight in messy words if you need to. I am listening.',
-    'Letting feelings out safely is better than pretending you are fine.'
+    'Scream understands how silly and draining it gets keeping every daily annoyance tucked neatly behind polite smiles until your shoulders feel tight as wire.',
+    'Go ahead and laugh out loud, rant dramatically for five minutes, or shake off stress with good upbeat songs instead of bottling up boredom and fatigue.',
+    'Shaking off stress playfully makes your chest feel light right away.',
+    'Inside Scream, letting stale stress escape beats carrying gloomy tightness into bed. Tell me whenever a day feels mildly ridiculous and we can laugh over it together.',
+    'Zero fake politeness needed here; send messy vents anytime you want cheering up.',
+    'Laughing off a hectic afternoon lifts weight off your ribs immediately.'
   ],
   // Praise Break (face 5)
   [
     'wk-end-of-the-road', 5, 'wk-praise', 'End of the Road',
-    'End of the Road sounds like stopping by the side of a long drive and realizing how much distance you already cleared on pure grit.',
-    'Do not rush straight into the next mountain tonight without pausing to recognize what you already handled this week.',
-    'Reaching the end of a long stretch just means you made it through.',
-    'Every note in End of the Road earns its exhale honestly. Give yourself a real evening off from worrying about what comes five steps down the line.',
-    'You made it to tonight intact, and I am genuinely proud of you.',
-    'Pause and acknowledge how much you endured to get here.'
+    'End of the Road plays like pulling nicely into your cozy driveway after hours in traffic, celebrating every single kilometer you already cleared calmly.',
+    'Take two seconds tonight to celebrate finishing another busy stretch without rushing straight into next week\'s checklist.',
+    'Give yourself proper cheers for reaching tonight intact.',
+    'Every warm bar in End of the Road earns an easy exhale. Put your feet up comfortably knowing you gave today plenty of effort already.',
+    'Proud of how steadily you keep showing up even on long days.',
+    'Celebrate crossing today\'s finish line and relax gently.'
   ],
   [
     'wk-violet', 5, 'wk-praise', 'Violet',
-    'Violet keeps things small, unhurried, and softly lit, proof that care does not need fireworks to mean something real.',
-    'Even on plain days when nobody gets dressed up and nothing flashy happens, my fondness for you stays bright and steady.',
-    'Subtle beauty stays intact even on quiet, understated days.',
-    'Listening to Violet feels like noticing warm color in an ordinary room you walked past all day. Do not overlook the quiet warmth already around you tonight.',
-    'Thank you for every small, gentle moment you share with me.',
-    'You do not need fireworks to deserve gentle affection.'
+    'Violet feels soft, intimate, and sunlit with warm floral calm, reminding you that quiet beauty needs zero flashy speeches to lift your evening.',
+    'Even on sleepy sweatpants nights when nothing dramatic happens, you are appreciated warmly simply for being you.',
+    'Warm gentle affection shines clearly even on quiet plain evenings.',
+    'Putting on Violet feels like catching soft lavender light across cozy sheets, instant instant calm without trying hard.',
+    'Thank you for bringing so much easy sweetness into ordinary conversations.',
+    'Quiet affection wraps plain weekdays in warm color.'
   ],
   [
     'wk-chevalier', 5, 'wk-praise', 'Chevalier',
-    'Chevalier carries old-school devotion in slow chords, staying honorable and kind when nobody else is watching or keeping score.',
-    'Respecting your mood, your space, and your heart matters far more to me than sounding smooth for a night.',
-    'Showing up honestly matters more than grand gestures.',
-    'Real care like Chevalier never begs for applause, it just keeps showing up quietly when days feel long or awkward.',
-    'Whenever you need steady company without drama, I am right here.',
-    'Steady respect is its own kind of devotion.'
+    'Chevalier moves with gentle old-school courtesy and easy warmth, honoring quiet kindness shown thoughtfully when nobody else is clamouring for credit.',
+    'Your thoughtfulness and subtle caring touches never go unnoticed. Somebody right here appreciates every warm little detail about you.',
+    'Gentle loyalty and small warm details always shine brightest.',
+    'Listening to Chevalier puts an easy smile on busy evenings because genuine sweetness stays timeless.',
+    'Whenever you need cheerful calm company without drama, knock right here anytime.',
+    'Genuine kindness shines quietly on every single day.'
   ],
   [
     'wk-casablanca', 5, 'wk-praise', 'Casablanca',
-    'Casablanca drifts across memory like an old film playing late at night, reminding you which faces actually stayed important once the crowd thinned out.',
-    'Life stays noisy plenty of days, yet how gently we learned to show up for each other stays real underneath it all.',
-    'Some connections stay meaningful no matter how noisy life gets.',
-    'Keep what feels sincere close to your heart instead of trading real connection for cheap distractions. I never asked for you lightly.',
-    'No matter how busy days get, you still sit first on my mind.',
-    'Keep what is sincere close to your chest.'
+    'Casablanca glows like a classic late-night film reel flickering warmly over tea, calling back the fondest moments that make you grin effortlessly.',
+    'Between busy commutes and stacked schedules, joyful little inside jokes and warm memories stay bright underneath everything.',
+    'Fond moments stay warm no matter how noisy the calendar gets.',
+    'Let Casablanca remind you tonight how rich your story already feels with good laughs, real warmth, and bright tomorrows lined up nicely.',
+    'No matter how hectic your week gets, you still brighten up my day cleanly.',
+    'Keep cheerful memories close whenever today feels repetitive.'
   ],
   [
     'wk-paris', 5, 'wk-praise', "We'll Always Have Paris (feat. Sean Leon)",
-    "We'll Always Have Paris holds onto shared memories with zero bitterness, thankful for every honest laugh and late-night conversation already lived.",
-    'Remembering the good moments we built together helps keep tough weeks in proportion. One flat afternoon never erases real closeness.',
-    'Shared memories keep glowing even through tough weeks.',
-    "Even when days feel rough around the edges, We'll Always Have Paris reminds you that good memories keep cheering you on underneath the gray.",
-    'Here is to making plenty more calm, happy evenings ahead of us.',
-    'Remember the good you already built together.'
+    "We'll Always Have Paris holds bright shared moments like golden snapshots on the fridge, cheering you up immediately whenever today looks bland.",
+    'Thinking back on our easiest laughs puts flat afternoons neatly back in scale. Plenty more joyful hangouts and sweet days wait ahead too.',
+    'Warm shared laughter cheers up even the sleepiest weekday.',
+    "Whenever We'll Always Have Paris floats through headphones, happy highlights pop effortlessly into mind, warming cold evenings fast.",
+    'Here is to stacks of fresh cozy laughs and happy evenings ahead of us.',
+    'Good laughs stay glowing underneath gray schedules.'
   ],
   [
     'wk-pseudo', 5, 'wk-praise', 'Pseudo',
-    'Pseudo calls out every fake act people put on just to seem unbreakable. Wearing an exhausting mask only leaves you lonelier once everyone goes home.',
-    'Take off the tough performance here. Honest, quiet truth feels ten times lighter on your chest than pretending.',
-    'Choosing what is real over appearances brings lasting peace.',
-    'Inside Pseudo, stripping back appearances reveals what actually deserves your energy. Stop spending your best battery trying to impress people who do not know your heart.',
-    'Around me, zero acting is required, ever.',
-    'Truth feels calmer than any performance.'
+    'Pseudo tosses away stuffy fake polish in favor of relaxed realness, reminding you how refreshing simple laughter feels once nobody tries to seem cool.',
+    'Drop stiff perfection tonight and enjoy being delightfully goofy, tired, or casual while unwinding properly.',
+    'Being effortlessly genuine feels ten times lighter than trying too hard.',
+    'Listening to Pseudo reminds you to pour zero battery into impressing stressful crowds. Spend your sparkle strictly on cozy joys and people who value real you.',
+    'Zero performance ever required around me, just cozy good vibes.',
+    'Real warmth beats fancy polish on any evening.'
   ],
   // Pilgrim's Paradise (face 6)
   [
     'wk-trinity-bellwoods', 6, 'wk-pilgrim', 'Trinity Bellwoods',
-    'Trinity Bellwoods feels like stepping into open park grass after spending hours stuck inside fluorescent noise. You need a calm pocket of air before tonight ends.',
-    'Step away from whatever keeps nagging at your attention and let five quiet minutes reset your head.',
-    'A quiet afternoon pause can reset an entire week.',
-    'Just like Trinity Bellwoods slows the city down for a few bars, let yourself sit still without chasing productivity for a little while.',
-    'Breathe easy tonight, nobody here is rushing you.',
-    'Find a calm corner today and just breathe.'
+    'Trinity Bellwoods tastes like sunny afternoon breeze across open park grass right after finishing stubborn errands indoors.',
+    'Step away from bright monitors for ten cozy minutes tonight and let your thoughts wander happily like warm park sunshine.',
+    'One sunny pause resets a cluttered afternoon cleanly.',
+    'Let Trinity Bellwoods slow your clock gently down right now. Stretch out, play an easy jam, and watch afternoon stiffness melt smoothly away.',
+    'Breathe easy tonight; nobody is rushing your relaxation.',
+    'Find a cozy corner right now and soak up fresh quiet.'
   ],
   [
     'wk-death-and-taxes', 6, 'wk-pilgrim', 'Death & Taxes',
-    'Death & Taxes accepts that tough days show up on every calendar sooner or later, so the real question is who and what deserves your heart while you are here.',
-    'Spend less energy agonizing over small annoyances tonight and lean toward what actually feels steady and true.',
-    'Some days feel unavoidable, so spend your energy on what stays true.',
-    'When everything feels heavy like Death & Taxes, simplifying down to basic kindness saves your energy cleanly. Drink water, rest well, and keep sincere people close.',
-    'You never have to prove anything to keep me right here beside you.',
-    'Focus on steady care rather than every passing worry.'
+    'Death & Taxes shrugs lightly at annoying chores everyone runs into on Tuesdays, nudging you to spend good moods strictly on things that make you grin.',
+    'Do not let boring errands or awkward schedules hog tonight\'s spotlight. Lean straight toward comfort treats, cozy shows, and warm company.',
+    'Spend your bright energy strictly on things that warm your heart.',
+    'When busy days pile up like Death & Taxes, keeping life delightfully simple helps fast: good rest, cold water, fun laughs, and zero nagging stress.',
+    'You never have to earn relaxation tonight, kick your feet up cleanly.',
+    'Keep good energy tucked around sweet comforts and warm people.'
   ],
   [
     'wk-a-cappella', 6, 'wk-pilgrim', 'A Cappella',
-    'A Cappella strips away every instrument until only one honest voice stays standing in the room. Sometimes simple truth needs zero decoration behind it.',
-    'Speak plainly whenever something crosses your mind tonight. Even one short voice note or text reaches me cleanly.',
-    'Stripped-back honesty needs no extra noise behind it.',
-    'There is nothing hiding behind big production in A Cappella, just sincerity standing bare. Take me at my simple word tonight, I really am glad you are in my life.',
-    'Say whatever sits on your chest in plain words anytime.',
-    'Speak plainly, the people who care will listen.'
+    'A Cappella leaves zero flashy distractions around one crystal-clear human voice, sweet proof that heartfelt warmth needs no fancy wrapping paper.',
+    'Just hearing a crisp, simple hope you feel bright tonight already lifts a heavy mood right away.',
+    'Simple heartfelt warmth speaks louder than grand productions.',
+    'Putting A Cappella on feels like hearing genuine encouragement whispered warmly straight across a quiet table. You matter deeply and effortlessly.',
+    'Send a casual hi or silly sticker whenever you feel like hanging out.',
+    'Sweet, plain warmth reaches tired hearts fastest.'
   ],
   [
     'wk-streetcar', 6, 'wk-pilgrim', 'Streetcar',
-    'Streetcar sounds like sitting near a foggy window watching city lights drift past after a long shift, too tired to sprint, just riding steadily home.',
-    'You do not have to fix the whole month tonight. Getting through today one stop at a time is more than enough.',
-    'Moving through a tired evening one stop at a time is enough.',
-    'Even the quiet build in Streetcar honors taking things gently when legs feel heavy. Rest against the glass and let the evening carry you safely to bed.',
-    'Keep moving at your own gentle pace, I am walking right beside you.',
-    'Keep going gently, you will get where you need to be.'
+    'Streetcar hums along warm evening lights drifting cleanly past foggy windows after a productive day, gently gliding straight back toward cozy blankets.',
+    'One calm stop at a time gets you cleanly home to comfort without stressing over the entire month tonight.',
+    'Gliding peacefully home one easy stop at a time is plenty.',
+    'Listen to Streetcar unwind into soft organ glow and treat your evening to that same comforting glide. Lean back comfortably and smile lightly.',
+    'Take your easy pace straight toward cozy rest tonight.',
+    'Keep rolling smoothly; cozy evenings are waiting right ahead.'
   ],
   [
     'wk-show-no-regret', 6, 'wk-pilgrim', 'Show No Regret',
-    'Show No Regret closes the whole record wide open, deciding that loving sincerely and showing up honestly is never embarrassing, even when feelings run deep.',
-    'I have zero regrets about choosing you seriously and learning patiently alongside you. Thank you for meeting me honestly right here.',
-    'Loving sincerely and trying honestly is never wasted.',
-    'Putting your whole heart behind what you mean like Show No Regret feels exposed sometimes, yet it is the only way anything real ever grows.',
-    'Never doubt whether caring deeply with me is safe, I am not going anywhere.',
-    'Give your heart room to mean what it says.'
+    'Show No Regret throws open bright brass light cheering you on without holding back, celebrating warm hearts that stay playful, kind, and genuinely upbeat.',
+    'Here is zero holding back on reminding you tonight: you bring real sunshine to ordinary schedules and brighten rooms completely naturally.',
+    'Cheerfully loving life and brightening small days is never wasted.',
+    'Listening to Show No Regret reminds you to enjoy good snacks, big grins, and honest warmth unapologetically whenever the chance hits.',
+    'Stay cheerful and cozy tonight; you have a loud fan cheering right here.',
+    'Pour gentle joy boldly into your own evening tonight.'
   ],
 ];
 
@@ -1092,366 +1112,366 @@ const SLOW_DANCE_TEMPLATES = [
   // Immunity (faces 1 & 2)
   [
     'sd-alewife', 1, 'sd-immunity', 'Alewife',
-    'Alewife always feels like sitting beside someone quiet until the worst part of the night passes and morning light finally reaches the bedroom floor.',
-    'Thank you for staying through hard months and learning alongside me instead of giving up. Simply making it to tomorrow together counts.',
-    'Thankful for the people and quiet moments that kept you safe.',
-    'There is gentle gratitude inside Alewife for anyone who sat beside you before life felt steady again. When a day gets dark around the edges, remember you never have to get through it by yourself.',
-    'Stay until morning gently, because I am still glad to share it with you.',
-    'Staying until morning is always a victory worth honoring.'
+    'Alewife always sounds like sitting comfortably beside warm light until sleepy dusk fades cleanly into gentle morning.',
+    'Whenever today feels heavy on your eyelids, remind yourself you never have to get through dull stretches solo. Simply waking up tomorrow brighter already counts.',
+    'Gentle warmth turns even long nights toward brighter mornings.',
+    'Inside Alewife sits soft gratitude for comforting friends and calm rooms that carry you cleanly into tomorrow. Let tonight wrap your tired mind up gently.',
+    'Stay cozy tonight, because somebody right here is cheering happily for your next good morning.',
+    'Rest easy until bright sunlight hits your room tomorrow.'
   ],
   [
     'sd-impossible', 1, 'sd-immunity', 'Impossible',
-    'Impossible has that sleepy evening sway where feelings seem tangled only because you are staring at them with tired eyes. You do not have to untangle everything tonight.',
-    'Give mixed moods a little warm air and sleep first. Nothing between us needs rushing when both hearts mean well.',
-    'Even feelings that seem tangled right now soften with honest patience.',
-    'Clairo wrote Impossible like talking softly across a quiet room before anybody gets defensive. If something felt confusing today, sit with it gently rather than spiraling.',
-    'We can always talk through weird or heavy days calmly tomorrow.',
-    'You do not have to solve everything before sleeping.'
+    'Impossible sways softly like an easy daydream, showing how puzzles only look messy when you try solving them with hungry, exhausted eyes.',
+    'Give mixed tired thoughts warm air, a snack, and proper sleep first. Tomorrow greets you far friendlier once you rest.',
+    'Tired puzzles always look softer after cozy snacks and sleep.',
+    'Clairo wrote Impossible with gentle bedroom warmth, never hurried or sharp. If today dragged on too long, cozy up softly without judging your own pace.',
+    'Everything waits politely until tomorrow morning when you have fresh energy.',
+    'Nothing between dusk and dawn needs fixing tonight.'
   ],
   [
     'sd-closer-to-you', 1, 'sd-immunity', 'Closer to You',
-    'Closer to You leans forward with zero hesitation, admitting it feels good to actually want someone near without pretending to be detached or cool.',
-    'You never have to play aloof around me. Knowing you are glad to talk or sit quietly together honestly makes my whole week warmer.',
-    'Wanting genuine closeness is human, not something to hide.',
-    'Behind the soft bounce in Closer to You sits a simple truth, consistency always beats cool indifference. Thank you for showing up warmly in your own way.',
-    'Whenever you want quiet company or conversation, I am happy to stay close.',
-    'Steady presence says more than rushing ever could.'
+    'Closer to You leans warmly forward with bright playful drums, admitting how sweet simple affection feels without putting on a cool detached act.',
+    'Never bother acting unbothered around me just to look chill. Hearing your random thoughts or sleepy updates genuinely brightens my whole evening.',
+    'Genuine closeness and silly warmth feel far brighter than acting aloof.',
+    'Behind Closer to You dances lighthearted joy at staying close to someone special in plain everyday hours.',
+    'Whenever you feel like chatting, laughing, or sitting quietly together, I am happily right here.',
+    'Easy company turns plain nights into sweet memories.'
   ],
   [
     'sd-north', 1, 'sd-immunity', 'North',
-    'North captures how weird it feels when you lose your rhythm halfway through a busy week and start doubting where you are heading. One slow day never ruins your direction.',
-    'Wait in the shade for a minute until your shoulders drop. You do not lose progress just by catching your breath.',
-    'Losing your bearings for a day does not erase your direction.',
-    'Listening to North sounds like walking through chilly morning air waiting for your head to clear. Give yourself that same patience right now instead of forcing answers.',
-    'Pause until things feel steady again, and remember I am not going anywhere.',
-    'Pause long enough to feel steady again before moving on.'
+    'North captures those weird dizzy afternoons when you lose rhythm mid-week and start thinking everyone else got a neat map except you.',
+    'Pause comfortably in the shade for five minutes until your shoulders loosen up. Catching your breath never erases real progress.',
+    'One slow pause mid-week never erases how steady you are.',
+    'Listening to North feels like breathing cool open air until brain fog melts cleanly away. Take your own rhythm kindly today.',
+    'Wait gently until everything settles back into focus; I am cheering calmly right behind you.',
+    'Catch your breath cleanly before worrying about next steps.'
   ],
   [
     'sd-bags', 1, 'sd-immunity', 'Bags',
-    'Bags is literally that exact stomach knot when you overread every pause, wondering whether you said something wrong or misread the room completely.',
-    'Whenever your brain starts doing Bags math at night, just ask me plainly instead of agonizing in silence. I would always rather reassure you cleanly.',
-    'Overthinking little signs gets easier when you ask plainly.',
-    'That nervous honesty in Bags makes it easy to smile softly because we have both been there before. One clear word beats hours of wondering if somebody pulled away.',
-    'Nothing bad is hiding behind my silence when life gets busy. You never have to guess where you stand with me.',
-    'You never have to guess where you stand with me.'
+    'Bags catches that funny late-night habit of reading way too deeply into tiny pauses while staring at your ceiling at one AM.',
+    'Next time your brain tries turning small quiet hours into big dramatic stories, grab water and smile at how dramatic tired thoughts get.',
+    'Calm sleep beats tired guessing every single night.',
+    'That warm shy honesty in Bags makes anyone grin softly because everyone overreads quiet moments when sleepy. Relax into easy comfort tonight.',
+    'Sending a cheerful reminder right now that you are deeply appreciated, busy hours and all.',
+    'You never have to guess whether someone is rooting for your smile.'
   ],
   [
     'sd-softly', 1, 'sd-immunity', 'Softly',
-    'Softly moves warm and unhurried, proof that you do not have to harden yourself just because everyday life asks too much from you.',
-    'Let yourself stay gentle tonight even if today tested your patience. Being tender is still allowed around me.',
-    'Tenderness is allowed even on days you feel guarded.',
-    'Every note in Softly sits lightly like sunlight across petals, asking nothing noisy in return. Treat your own chest with that same gentle touch tonight.',
-    'Take off whatever heavy armor you wore outside today and rest easy.',
-    'Move gently with your own heart first.'
+    'Softly floats gently like warm breeze through open curtains, proof you never need to turn hard or sharp just because weekdays demand too much.',
+    'Let yourself stay sweet, gentle, and unhurried tonight even if errands tested your patience earlier. Softness suits your spirit best.',
+    'Staying gentle around busy weeks keeps your heart bright.',
+    'Every note in Softly sits effortlessly across golden light, asking zero extra strain from your chest. Treat yourself softly tonight.',
+    'Drop whatever stiff pressure followed you home today and melt smoothly into soft blankets.',
+    'Move gently with your own smile first tonight.'
   ],
   [
     'sd-sofia', 2, 'sd-immunity', 'Sofia',
-    'Sofia shines with that fearless warmth of knowing who you truly care about without letting outside noise talk you out of it.',
-    'Even when days feel messy or ordinary, choosing to stay kind and real with each other never goes out of style.',
-    'Care that stays true does not need anyone else to validate it.',
-    'Behind Sofia\'s bright guitar sits steady honesty, caring deeply enough to stand by it out in the open. Trust what feels warm, safe, and consistent between us.',
-    'You deserve straightforward care that never leaves you second guessing.',
-    'Trust what feels warm, safe, and real to you.'
+    'Sofia shines straight out with fearless warmth, knowing exactly who brings sunshine into your days and smiling brightly over it.',
+    'Even on chaotic weekdays full of chores, holding warmly onto people and laughs that lift your heart keeps everything golden.',
+    'Warm affection shines clearest when kept light, real, and playful.',
+    'Behind Sofia\'s sunny guitar runs breezy confidence: joy feels best when shared openly without shrinking back.',
+    'Expect playful encouragement and warm cheering straight from me whenever today tries wearing you down.',
+    'Lean straight toward whatever feels warm, safe, and cheerful.'
   ],
   [
     'sd-white-flag', 2, 'sd-immunity', 'White Flag',
-    'White Flag is raising your hands softly and deciding you do not need to wrestle with every tired worry until sunrise. Surrendering exhaustion is actually relief.',
-    'Stop fighting yourself for feeling worn down today. Put the shield down and get real sleep tonight.',
-    'Lowering your guard to rest is strength, not surrender.',
-    'Whenever White Flag plays, it reminds me that peace arrives the moment you stop trying to outrun how tired you are. Let tonight be gentle instead of productive.',
-    'Tomorrow will handle tomorrow. Right now, just rest without explaining why.',
-    'You do not have to keep fighting every quiet thought.'
+    'White Flag waves gently for zero shame in calling it a night early when your energy bar hits low battery well before midnight.',
+    'Stop pushing yourself through tired chores out of sheer stubbornness tonight. Calling time-out early is actually taking awesome care of yourself.',
+    'Calling an early bedtime on low battery is sweet self-care.',
+    'Whenever White Flag drifts out from speakers, rest sounds cozy instead of guilty. Tomorrow greets rested people twice as warmly.',
+    'Leave tomorrow for tomorrow; tonight belongs purely to cozy pillows and peace.',
+    'Drop today\'s extra expectations and let real rest win.'
   ],
   [
     'sd-feel-something', 2, 'sd-immunity', 'Feel Something',
-    'Feel Something speaks honestly to those flat, gray afternoons where nothing hurts sharply yet your chest still feels oddly numb and heavy.',
-    'Do not panic on low-battery days just because your feelings seem muffled. Warmth comes back naturally once you stop forcing a smile.',
-    'Numb or tired days pass gently when you stop forcing them.',
-    'Inside Feel Something, staring blankly at your ceiling happens to everybody sooner or later. Sit kindly with a flat mood until color drifts back in.',
-    'Even one quiet check-in or small laugh counts for plenty today.',
-    'Even a small flicker of warmth is enough for today.'
+    'Feel Something sits thoughtfully beside those flat, low-battery afternoons where nothing dramatic happened yet your energy simply feels washed out.',
+    'Zero panic required on sleepy quiet days when upbeat cheer seems far away. Warm giggles sneak back naturally once your head rests.',
+    'Sleepy gray afternoons soften gently the moment you quit forcing smiles.',
+    'Even blank-ceiling evenings inside Feel Something turn gentle with lo-fi warmth and comfort treats nearby.',
+    'Even one silly text or tiny smile today counts as plenty for one evening.',
+    'Small cozy sparks gently wake up sleepy days.'
   ],
   [
     'sd-sinking', 2, 'sd-immunity', 'Sinking',
-    'Sinking sits deep under water when tiredness pools heavier than usual and simple chores feel twice as far away as yesterday.',
-    'When your chest starts pulling downward like Sinking, reach out before you feel underwater by yourself. My hand is right here.',
-    'When your chest feels heavy, reach for one steady hand.',
-    'Nothing inside Sinking demands quick pep talks or fake positivity. Sometimes a tired heart simply needs someone to stay beside it until the water settles.',
-    'You do not have to sink alone tonight, text me anytime.',
-    'You are not sinking alone tonight.'
+    'Sinking ripples under quiet blue tones when tiredness feels twice as heavy as usual and standing up from bed takes Olympic willpower.',
+    'Whenever gravity feels extra strong on tired shoulders, reach out casually so friendly company can help pull the gray blanket back.',
+    'Heavy sleepy evenings get lighter the instant you share cozy company.',
+    'Nothing inside Sinking demands fake bubbly pep talks right away. Sometimes a worn-out afternoon simply wants gentle encouragement beside you.',
+    'Never carry drained afternoons solo when I am one quick text away.',
+    'Float easy tonight knowing steady warmth is right beside you.'
   ],
   [
     'sd-i-wouldnt-ask-you', 2, 'sd-immunity', "I Wouldn't Ask You",
-    "I Wouldn't Ask You closes gently with open air, honest enough to stay warm without making anyone beg for basic kindness.",
-    'Real care shows up willingly, never as a chore or a favor held over your head. I chose to stay in your life because I truly wanted to.',
-    'The best care shows up willingly without making you beg.',
-    "There is quiet comfort inside I Wouldn't Ask You, trusting that sincere affection stays natural rather than forced. Let yourself receive kindness easily tonight.",
-    'I meant every single promise I made to stay steady with you.',
-    'I meant it when I chose to stay beside you.'
+    "I Wouldn't Ask You fades gently across warm keys, holding sweet sincerity that shows up kindly without making anyone chase it.",
+    'Real care arrives happily and willingly, simply glad to add ease and smiles to your day whenever you need a lift.',
+    'Sincere warmth shows up cheerfully without asking anything heavy back.',
+    "Inside I Wouldn't Ask You glows quiet ease, feeling grateful just to wish someone well before heading off to sleep.",
+    'Take tonight gently knowing someone genuinely enjoys brightening your week.',
+    'Receive kind encouragement effortlessly tonight.'
   ],
   // Sling (faces 3 & 4)
   [
     'sd-bambi', 3, 'sd-sling', 'Bambi',
-    'Bambi opens softly with piano and horn warmth, admitting how young and unsteady everyone still feels inside even when the calendar keeps moving.',
-    'Give yourself room to still be figuring life out without expecting flawless composure every day. Softness belongs inside growing up.',
-    'Growing carefully means giving yourself room to still be learning.',
-    'In Bambi, slowing down protects the gentle parts of your heart from noisy days outside. Protect your quiet tonight like something precious.',
-    'Never apologize for taking things thoughtfully at your own pace.',
-    'Softness is worth protecting in a noisy world.'
+    'Bambi opens softly over brass and warm acoustic strings, reminding you everyone still feels brand-new figuring busy weeks out inside.',
+    'Cut yourself massive slack for still learning life smoothly on the fly. Keeping your gentle heart intact matters way more than perfect checklists.',
+    'Staying kind to yourself while figuring days out keeps things bright.',
+    'Every note of Bambi cherishes tender corners of your personality before noisy stress crowds them. Guard your peaceful mood kindly tonight.',
+    'Move thoughtfully at your own comfy speed with zero apologies.',
+    'Your gentle warmth is always worth protecting tenderly.'
   ],
   [
     'sd-amoeba', 3, 'sd-sling', 'Amoeba',
-    'Amoeba turns the mirror inward with zero cruelty, reminding you that noticing your own patterns starts with grace rather than beating yourself up.',
-    'Speak to yourself tonight the exact gentle way you talk when a friend feels low. You are doing the best you can with what today gave you.',
-    'Look at yourself with the same grace you show people you love.',
-    'Even when Amoeba catches your mind picking at little flaws, real growth never comes from tearing yourself down at midnight. Breathe softly and forgive yourself first.',
-    'Tomorrow starts lighter when you quit being your own harshest critic.',
-    'You do not need to be harsh with yourself to grow.'
+    'Amoeba glances kindly in the mirror, reminding perfectionists to trade harsh nitpicking for the exact patience you hand friends right away.',
+    'Speak to yourself tonight just like you comfort somebody you adore when they feel stressed: warmly, brightly, and without scolding.',
+    'Offer yourself the same sweetness you hand everyone else.',
+    'Whenever Amoeba catches tired minds grumbling over tiny things, swap self-criticism for cozy soup, warm tea, and an early bedtime.',
+    'Mornings always glow twice as kind when you lay off harsh grading tonight.',
+    'Grace heals tired days way faster than pressure.'
   ],
   [
     'sd-partridge', 3, 'sd-sling', 'Partridge',
-    'Partridge feels like leaning near a sunlit garden window in late afternoon while dust floats slow and nothing urgent tries to hurry you along.',
-    'Take one unhurried hour just for yourself before bed tonight. Let messages and tomorrow\'s checklist wait outside.',
-    'A quiet afternoon breath is sometimes all the reset you need.',
-    'Everything about Partridge tastes like warm tea and still air, letting the static leave your head gently. You earned a calm break before the night ends.',
-    'Let whatever irritated you earlier stay outside the bedroom door.',
-    'Let the rush wait outside for an hour.'
+    'Partridge feels like warm sunbeams landing softly across wooden floors while dust dances slow and clocks stop nagging altogether.',
+    'Claim one peaceful hour strictly for yourself before bedtime tonight, letting notifications wait patiently outside your door.',
+    'One slow sunlit breather restores bright focus effortlessly.',
+    'Everything inside Partridge hums softly like chamomile tea after long errands, rinsing stale stress right out of your mood.',
+    'Leave noisy worries outside the room while you unwind nicely tonight.',
+    'Let busy clocks wait peacefully outside for an hour.'
   ],
   [
     'sd-zinnias', 3, 'sd-sling', 'Zinnias',
-    'Zinnias smells like dirt on your palms and bright petals opening slowly in real time, proof that nothing healthy blooms on panic or deadlines.',
-    'Even tiny, quiet efforts you put into resting and talking honestly add up like sunlight on stubborn stems.',
-    'Good things bloom on their own timeline, not on pressure.',
-    'In Zinnias, tending small things gently every day builds way stronger roots than exhausting sprints once a month. Notice the quiet warmth growing between us too.',
-    'Thank you for sticking with patience while both of us kept learning.',
-    'Small care every day grows deeper roots than rushing.'
+    'Zinnias smells like fresh garden soil and patient pink petals lifting steadily toward sunlight, zero hurrying required.',
+    'Tiny caring habits like eating well, resting eyes early, and enjoying playful laughs bloom into brighter weeks faster than stressful sprinting.',
+    'Sweet blooms open happiest on calm, unhurried schedules.',
+    'In Zinnias, tending small joyful details every afternoon builds bright happiness naturally around you.',
+    'Keep watering what makes your heart smile gently every single week.',
+    'Little daily kindnesses bloom into bright seasons ahead.'
   ],
   [
     'sd-blouse', 3, 'sd-sling', 'Blouse',
-    'Blouse whispers softly yet sits right on the truth, nobody should feel invisible or brushed off when their heart actually needs to be heard.',
-    'Around me, you never have to swallow what hurts just to look easygoing. What weighs on your heart genuinely matters here.',
-    'Your feelings deserve to be heard gently, never brushed off.',
-    'Listening to Blouse feels like deciding once and for all that your voice deserves quiet respect, never rushed interruptions or excuses.',
-    'Whenever you feel not yourself, talk to me honestly, because a word is truly enough.',
-    'You never have to shrink your voice here.'
+    'Blouse sings softly yet firmly enough to remind you how deeply your feelings, ideas, and everyday stories deserve warm listening.',
+    'Around me, never fold your joy or worries tiny just to save five seconds. Share whatever sits on your heart freely.',
+    'Your voice and comfort always deserve real attentive care.',
+    'Putting on Blouse affirms clearly that gentle people deserve bright respect, thoughtful replies, and genuine warmth back.',
+    'Whenever today felt lonely or brushed past, sit comfortably here where every word matters.',
+    'Never tuck away your bright voice or real feelings.'
   ],
   [
     'sd-wade', 3, 'sd-sling', 'Wade',
-    'Wade knows what heavy water around your ankles feels like when walking through a stressful week takes twice the effort.',
-    'Taking small shallow steps on drained evenings still counts as forward motion. Do not grade a heavy day like it was effortless.',
-    'Slowly wading through a heavy week still counts as moving forward.',
-    'Even the warm hum in Wade lets you pause mid-stream when your legs get tired. Stand still, catch your breath, and keep moving only when ready.',
-    'Go gently tonight, one small step is plenty.',
-    'Take the shallow steps first when energy runs thin.'
+    'Wade knows what tired ankles feel like moving carefully through busy schedules when even simple chores drag smoothly past dusk.',
+    'Small gentle steps on exhausted weekdays still move you cleanly forward. Never measure a heavy week as if it cost zero effort.',
+    'Gentle slow steps through busy days still move beautifully forward.',
+    'Those steady guitars inside Wade let you pause right mid-afternoon to shake stiffness out cleanly before strolling again.',
+    'Take easy shallow steps tonight until comfort catches back up.',
+    'Small calm steps count hugely when battery runs low.'
   ],
   [
     'sd-harbor', 4, 'sd-sling', 'Harbor',
-    'Harbor is quiet water tucked safe behind stone walls while open wind blows past outside. Every person needs somewhere safe where they do not have to brace.',
-    'Let these notes and my corner of your life feel like a warm harbor whenever the week gets loud.',
-    'Let this space be a quiet harbor whenever the tide gets rough.',
-    'There are zero expectations waiting inside Harbor, just still air and gentle company while the rough tide drops.',
-    'Drop anchor here tonight and rest without needing an excuse.',
-    'Rest here without needing an excuse.'
+    'Harbor holds still glassy water tucked cozy behind stone walls while noisy gusts sweep past far outside in the dark.',
+    'Let these notes and cheerful messages feel like calm harbor water whenever outside days feel noisy or rushed.',
+    'Consider this little space your cozy harbor whenever weeks feel loud.',
+    'Zero pressure waits anywhere inside Harbor, just friendly company, light jokes, and easy stillness while hectic tides drop down.',
+    'Drop anchor warmly tonight and enjoy peaceful rest without excuses.',
+    'Sink safely into calm comfort right here tonight.'
   ],
   [
     'sd-just-for-today', 4, 'sd-sling', 'Just For Today',
-    'Just For Today keeps things humble and breathable, shrinking next month down until all you have to handle is right now and bedtime.',
-    'You do not have to map out the next six months tonight. Just getting safely through today gently is completely enough.',
-    'You only have to get through today, one gentle hour at a time.',
-    'Listening to Just For Today takes half the heavy weight off your shoulders, reminding you to stay kind inside this single evening.',
-    'Leave next week where it belongs and rest warmly tonight.',
-    'Leave next week where it belongs and breathe right now.'
+    'Just For Today keeps goals bite-sized and kind, shrinking big upcoming worries until all tonight asks is warm food and comfortable rest.',
+    'Forget sorting next month cleanly tonight. Wrapping up today gently with one relaxed smile is plenty victory.',
+    'Focusing calmly on just tonight keeps everything wonderfully manageable.',
+    'Humming along with Just For Today relieves tight shoulders fast, turning big overwhelming calendars back into simple cozy hours.',
+    'Tuck tomorrow cleanly inside morning\'s drawer and enjoy tonight freely.',
+    'Leave tomorrow where it belongs and smile gently right now.'
   ],
   [
     'sd-joanie', 4, 'sd-sling', 'Joanie',
-    'Joanie is pure wordless warmth, just gentle keys and soft companionship sitting on the rug beside you on an ordinary afternoon.',
-    'Never overlook small loyal comforts when a day feels flat, a favorite drink, warm blankets, or hearing from somebody who stays.',
-    'Small loyal comforts make even plain evenings feel warmer.',
-    'Sometimes instrumental songs like Joanie comfort more than big speeches because nobody asks you to reply neatly when tired.',
-    'Find one small comfort to keep close tonight while you wind down.',
-    'Find one tiny comfort to keep close tonight.'
+    'Joanie needs zero words at all, purely warm upright piano and sweet companionship curling softly beside you on the living room rug.',
+    'Never overlook tiny joyful anchors on plain days: tasty snacks, fuzzy blankets, playful pets, or goofy videos shared together.',
+    'Cozy little comforts brighten plain afternoons right away.',
+    'Listening to Joanie works wonders when sleepy ears feel tired of words, offering gentle quiet applause just for getting through today.',
+    'Keep one favorite small treat close by tonight while relaxing properly.',
+    'Wrap tonight up in simple cozy comforts.'
   ],
   [
     'sd-reaper', 4, 'sd-sling', 'Reaper',
-    'Reaper walks past old winter fears with surprising calm, realizing hard chapters you feared before turned out survivable after all.',
-    'Do not let past hurts dictate how scared you feel about tomorrow morning. You have grown steadier than old worries want to admit.',
-    'Letting go of old fears frees up room for gentler mornings.',
-    'Every warm bar in Reaper loosens the grip of things that kept you anxious months ago. Your hardest days do not define who you are.',
-    'Sleep gently tonight with lighter shoulders.',
-    'You are not defined by your hardest days.'
+    'Reaper walks past old winter stress with calm sunshine in its chords, grinning softly over past hurdles you already cleared gracefully.',
+    'Let go of worrying whether tomorrow might overwhelm you too. Look how smoothly stronger and brighter you grew past last season.',
+    'Clear brighter mornings grow fast once old fears let go.',
+    'Every mellow verse of Reaper brushes dust off old anxious habits, handing you fresher lighter hours right ahead.',
+    'Rest easy tonight knowing brighter cheerful air already blew in.',
+    'Your hardest days never define your brightest smiles.'
   ],
   [
     'sd-little-changes', 4, 'sd-sling', 'Little Changes',
-    'Little Changes proves you never have to reinvent your entire personality overnight just to feel lighter. Small, patient tweaks shift whole seasons slowly.',
-    'Look at all the tiny honest improvements we made in how we talk and check in with each other. Every gentle step counts.',
-    'Tiny, steady adjustments change more than overnight perfection.',
-    'Inside Little Changes, choosing one kinder habit tonight beats promising dramatic perfection tomorrow. Be soft and patient with how slowly real shifts take root.',
-    'I am proud of every gentle step you keep taking.',
-    'Every gentle step you take matters.'
+    'Little Changes celebrates micro-upgrades like drinking extra water, catching sunset light, or pausing mid-stress to laugh once.',
+    'Small cheerful routines brighten entire months way more reliably than huge stressful makeovers overnight.',
+    'Tiny gentle upgrades stack up into genuinely bright weeks.',
+    'Listening to Little Changes inspires cozy tweaks you actually enjoy keeping, one cheerful breath and sweet habit at a time.',
+    'Proud of every little happy habit you nurture for yourself daily.',
+    'Every small cheerful step counts more than you know.'
   ],
   [
     'sd-management', 4, 'sd-sling', 'Management',
-    'Management closes Sling with calm perspective, learning where your own energy runs thin before pouring the very last drop out for others.',
-    'Listening to your own tired body early is wisdom, not laziness. Turn the noise down earlier tonight.',
-    'Listening to your own limits is a kind of wisdom.',
-    'Even steady hearts like Management need real maintenance before hitting empty. Drink water, step back from extra obligations, and protect your rest.',
-    'Take good care of yourself first tonight, alright?',
-    'Rest before you hit empty.'
+    'Management closes Sling on wise soft light, encouraging busy helpers to refill their own sunny cups long before running completely dry.',
+    'Listening early when eyes feel sleepy or schedules feel overstuffed shows wise self-care, never laziness.',
+    'Knowing when to pause keeps your cheerful sparkle glowing steady.',
+    'Like gentle reminders inside Management, protecting your own peace makes every bright moment afterward ten times sweeter.',
+    'Pamper yourself nicely tonight first, okay?',
+    'Rest cheerfully long before hitting empty.'
   ],
   // Charm (face 5)
   [
     'sd-nomad', 5, 'sd-charm', 'Nomad',
-    'Nomad knows how restless nights feel when you stay moving out of habit, yet even a wanderer still wants somewhere warm to finally set their bag down.',
-    'Whenever your mind feels scattered or guarded, remember you still have a steady place right here with me.',
-    'Even when you feel restless, you still have somewhere safe to land.',
-    'Behind Nomad\'s breezy chords sits quiet relief at no longer pretending you prefer going everywhere alone. You do not have to carry heavy nights solo anymore.',
-    'Come sit still for a while whenever you feel worn out.',
-    'You do not have to wander through hard thoughts alone.'
+    'Nomad smiles softly at restless weeks spent rushing everywhere solo, reminding you cozy warmth always waits whenever you feel like setting your bag down.',
+    'Whenever busy routines tire you out, remember you have steady cheerleaders right here rooting warmly for your happiness.',
+    'Even busy travelers always have cozy warmth waiting safely nearby.',
+    'Behind Nomad\'s breezy chords hides sweet comfort in sharing small moments instead of pushing silently through tired evenings alone.',
+    'Come rest comfortably anytime life turns loud.',
+    'You never have to wander through dull afternoons solo.'
   ],
   [
     'sd-sexy-to-someone', 5, 'sd-charm', 'Sexy to Someone',
-    'Sexy to Someone glows warm and confident without trying hard, capturing that simple sweetness of being genuinely wanted right down to your quiet everyday self.',
-    'You never have to change how you laugh, talk, or feel just to hold my attention. Simply being yourself already means plenty to me.',
-    'Feeling appreciated for who you actually are is quiet magic.',
-    'Listening to Sexy to Someone feels lighthearted and sincere all at once. Do not forget on tired days that you are deeply appreciated exactly as you are.',
-    'Never settle for half-hearted effort when you deserve sincere warmth.',
-    'Never settle for less than sincere warmth.'
+    'Sexy to Someone dances effortlessly upbeat and charmed, capturing that sweet boost of feeling genuinely adored down to every little quirk.',
+    'You never have to tweak your laugh, style, or mood to earn bright affection. Your genuine everyday self already charms easily.',
+    'Being warmly adored exactly as yourself feels bright like sunshine.',
+    'Putting on Sexy to Someone lifts gray moods instantaneously because lighthearted sincerity feels fun and wonderfully human.',
+    'Keep expecting sincere smiles and playful warmth on every weekday.',
+    'Never settle for anything less than warm genuine joy.'
   ],
   [
     'sd-second-nature', 5, 'sd-charm', 'Second Nature',
-    'Second Nature hums along like checking on someone you love without even thinking about it, easy, natural, zero scorecard in sight.',
-    'Thinking of you and wanting your evening to feel peaceful has honestly turned into second nature for me.',
-    'Caring about you comes naturally even on quiet days.',
-    'What feels best in Second Nature is how calm steady affection can be when nobody needs drama to prove they care.',
-    'Even in quiet hours between busy days, my fondness stays steady.',
-    'Some things stay steady without needing drama.'
+    'Second Nature hums breezily along like cheering up someone sweet without even glancing at a calendar, completely natural and easy.',
+    'Checking how your day went and hoping you catch big smiles has genuinely turned into comfortable second nature for me.',
+    'Wishing bright joy on your evening comes naturally every day.',
+    'What feels loveliest inside Second Nature is effortless warmth humming lightly in the background of ordinary afternoons.',
+    'Even in quiet spaces between busy classes or work, warm fondness stays bright.',
+    'Easy affection stays bright without needing huge speeches.'
   ],
   [
     'sd-slow-dance', 5, 'sd-charm', 'Slow Dance',
-    'Slow Dance wraps the whole garden theme right around its chorus, not everything real has to sprint, and moving gently gives both hearts room to actually breathe.',
-    'Let us keep taking our time honestly without pressure or rush. What we are growing stays sweeter when we tend it softly.',
-    'Take your time with everything good, nothing real needs to rush.',
-    'When Slow Dance plays through warm pink air, you realize rushing through feelings only blurs the best parts. Slow down tonight and let calm warmth catch up.',
-    'Move at whatever gentle pace keeps your heart comfortable, I am right in step.',
-    'Move at a gentle pace that lets your heart breathe.'
+    'Slow Dance sways calmly across Charm\'s olive-and-pink garden, proving delightful days unfold sweetest when nobody pushes the tempo.',
+    'Give good afternoons plenty of room to breathe and bloom gently. Nothing joyful ever loses sparkle by moving softly.',
+    'Unhurried days let every sweet detail shine clearly.',
+    'Listening to Slow Dance feels like drifting barefoot across warm lily petals with zero alarm clocks ringing nearby.',
+    'Move at whichever gentle speed keeps your smile effortless tonight.',
+    'Move gently enough for every happy note to linger.'
   ],
   [
     'sd-thank-you', 5, 'sd-charm', 'Thank You',
-    'Thank You sits humble and openhearted, looking straight at someone who stayed patient through awkward mornings and quiet growing pains.',
-    'I really am thankful for having you as a friend and everything deeper we have been growing into. Every patient talk brought us closer.',
-    'Thankful for every patient conversation that brought us closer.',
-    'Even plain evenings glow warmer inside Thank You when you realize how lucky you are to still have honest people around you.',
-    'Thank you for never walking away when things took a little extra patience.',
-    'Gratitude makes even ordinary evenings glow.'
+    'Thank You bows happily over warm bass and keyboards, appreciating small kindnesses and steady smiles that quietly sweeten the whole year.',
+    'Honestly thankful for your warm heart, playful sense of humor, and every pleasant memory we keep adding along the way.',
+    'Quiet gratitude wraps ordinary afternoons in warm golden light.',
+    'Putting on Thank You softens stressful edges right away because recognizing bright company brings instant calm grins.',
+    'Thank you simply for making ordinary Tuesdays feel noticeably sweeter.',
+    'Appreciation makes even sleepy evenings glow warmly.'
   ],
   [
     'sd-terrapin', 5, 'sd-charm', 'Terrapin',
-    'Terrapin walks gently on four steady feet with zero hurry, making peace with growing slowly inside an impatient world.',
-    'There is zero deadline on feeling bright and rested again after a rough week. Stay gentle at your own steady speed.',
-    'Slow and steady hearts make the safest homes.',
-    'Nothing inside Terrapin rushes a calm tune just to finish early. Let your heart unfold carefully at the exact pace that feels safe.',
-    'Slowness never scared me away, I am staying right here.',
-    'There is no deadline on feeling calm again.'
+    'Terrapin ambles unhurried across mellow keys with adorable calm, totally unfazed by everybody else sprinting through crowded mornings.',
+    'Take zero shame in cozy slow evenings right after exhausting weeks. Unhurried comfort lets sunny energy regrow properly.',
+    'Slow, steady hearts stay happiest and safest over long stretches.',
+    'Nothing inside Terrapin forces blooms early before warm weather arrives naturally. Trust your own comfy cadence tonight.',
+    'Slow cozy steps always stay welcome right here.',
+    'There is zero timer on recovering bright, cheerful peace.'
   ],
   [
     'sd-juna', 5, 'sd-charm', 'Juna',
-    'Juna floats bright and playful with brass warmth, that clean feeling when you drop your guard and finally stop keeping score.',
-    'Being completely yourself without rehearsing every text is one of the best gifts we can give each other. Stay easy around me.',
-    'Being fully yourself without keeping score feels lighter.',
-    'When Juna catches the room light, bracing for the worst melts away. Let genuine warmth in today without expecting a catch underneath.',
-    'I really meant everything kind I ever told you, simple as that.',
-    'Let warmth in without bracing for the worst.'
+    'Juna sparkles bright with warm horns and playful ease, capturing that breezy joy when you drop guard and giggle freely.',
+    'Being completely silly, candid, and unedited around me honestly keeps everything sunny. Stay delightfully comfortable whenever we talk.',
+    'Unfiltered easy laughter lightens up whole afternoons immediately.',
+    'Whenever Juna kicks in cheerfully, stuffy overthinking melts fast beneath playful sunshine. Welcome good laughs freely tonight.',
+    'Hope your evening holds lots of light giggles and zero stiff stress.',
+    'Let sunny laughter walk cleanly through tired rooms.'
   ],
   [
     'sd-add-up-my-love', 5, 'sd-charm', 'Add Up My Love',
-    'Add Up My Love sits right beside Slow Dance on the seven-inch single for good reason, quiet check-ins, patient listening, and small efforts add up faster than grand gestures.',
-    'Notice all the tiny ways care keeps showing up steadily on plain weekdays. None of those small efforts go wasted between us.',
-    'Every small effort and check-in adds up to something real.',
-    'Listening to Add Up My Love reminds me that staying honest on ordinary Tuesdays matters far more than holiday speeches alone.',
-    'Count on me in the small everyday details, not only big moments.',
-    'Care shows up in the quiet details.'
+    'Add Up My Love spins cheerful beside Slow Dance on vinyl, showing how small friendly texts, warm playlists, and quiet cheering add up effortlessly.',
+    'Count every little smile, snack, and gentle check-in across this week; sweet everyday details quickly outshine minor stress.',
+    'Little caring details stack smoothly into big comfort.',
+    'Listening to Add Up My Love brings upbeat pep straight back into plain weekdays through tiny thoughtful surprises.',
+    'Expect bright cheering and playful warmth tucked cleanly inside ordinary days.',
+    'Small daily warmth keeps things wonderfully glowing.'
   ],
   [
     'sd-echo', 5, 'sd-charm', 'Echo',
-    'Echo lingers softly long after the last guitar chord rings out, just like gentle words someone stays remembering well after a hard afternoon.',
-    'When doubtful thoughts start getting noisy tonight, let honest, warm memories echo louder than passing insecurities.',
-    'Kind words linger long after a hard day ends.',
-    'Even soft reassurance in Echo carries farther than harsh worry if you let it settle in before sleeping.',
-    'Keep this simple truth echoing tonight, I still care deeply about you.',
-    'Let gentle truths echo louder than doubts.'
+    'Echo lets warm acoustic melodies float softly across dusk, just like comforting words lingering cheerfully hours past a stressful afternoon.',
+    'Whenever doubtful whispers try stealing evening calm, replay bright affectionate words louder until confidence feels cozy again.',
+    'Encouraging words stay softly echoing long past sunset.',
+    'Notice how soothing Echo feels right before bed, wrapping sleepy thoughts up safely with gentle assurance.',
+    'Keep this simple smile echoing cleanly tonight: you are genuinely appreciated.',
+    'Let warm encouragement echo far louder than tired doubts.'
   ],
   [
     'sd-glory-of-the-snow', 5, 'sd-charm', 'Glory of the Snow',
-    'Glory of the Snow blooms pale blue and white straight through late chill, reminding tired hearts that quiet growth already works beneath frozen mornings.',
-    'Even if this stretch feels dull or cold, better mornings are already growing quietly under the surface.',
-    'Even in cold seasons, early lilies still find a way to bloom.',
-    'Putting on Glory of the Snow feels like spotting first buds right when winter seemed stuck forever. Do not lose heart mid-season.',
-    'Warm weather always returns gently, one petal at a time.',
-    'Brighter mornings are already growing beneath the surface.'
+    'Glory of the Snow opens crisp tiny blooms right through chilly leftovers of winter, joyful proof bright turns already start growing underneath gray.',
+    'Even when days feel dull or busy right now, lively bright highlights are quietly lining up right around your corner.',
+    'Little lilies always pop joyfully past cool cloudy mornings.',
+    'Hearing Glory of the Snow lifts spirits delicately like spotting bright pastel buds along green lawn edges.',
+    'Sunny ease returns lightly one petal at a time.',
+    'Brighter afternoons already bloom beneath sleepy days.'
   ],
   [
     'sd-pier-4', 5, 'sd-charm', 'Pier 4',
-    'Pier 4 stands barefoot beside quiet water at dusk, watching small ripples flatten out smoothly once nobody stirs them up.',
-    'Stop stirring old thoughts up before bed tonight. Breathe slow and let the water behind your eyes finally go still.',
-    'Standing still beside calm water helps clear the whole mind.',
-    'Charm ends gently on Pier 4 with open air and soft acceptance. Give yourself permission to simply exist calmly without fixing anything tonight.',
-    'Sleep well when you head to bed, I am right here tomorrow too.',
-    'Take a deep breath and let the ripples settle.'
+    'Pier 4 rests calmly beside warm sunset ripples watching busy water go glassy and serene before starry evening settles in.',
+    'Stop stirring daytime errands around inside tired thoughts before sleeping. Let cool breeze calm everything cleanly down.',
+    'Letting ripples go still restores soft serenity before midnight.',
+    'Charm ends smoothly on Pier 4 in pure peaceful acceptance, gifting you soft breath and gentle dreams tonight.',
+    'Sleep deeply and warmly tonight; bright sunshine visits tomorrow too.',
+    'Exhale cleanly and watch busy ripples settle smooth.'
   ],
   // diary 001 (face 6)
   [
     'sd-hello', 6, 'sd-diary', 'Hello? (feat. Rejjie Snow)',
-    'Hello? starts casually and sweet, reminding you how half the awkward tension in quiet days melts away the moment somebody breaks the silence with a simple hi.',
-    'Next time you feel quiet or distant for no clear reason, remember you never need a grand speech to text me. Hello is plenty.',
-    'Saying a simple hello breaks half the heaviness of distance.',
-    'In Hello?, warmth shows up right inside everyday conversation, nothing stiff or rehearsed. Whenever your mind feels clouded, one short word opens the door cleanly.',
-    'I am always happy whenever your name pops up on my screen.',
-    'Whenever you are quiet, one small word is always welcome.'
+    'Hello? bounces cheerfully into the room like a sunny afternoon text breaking quiet boredom right away with bright playful rhythm.',
+    'Whenever a day drags endlessly slow, remember how fast one silly hi or cute photo flips boring afternoons cheerful.',
+    'One lighthearted hello flips sleepy days bright fast.',
+    'Listening to Hello? reminds me nothing stiff is ever needed for easy warmth, just spontaneous fun company.',
+    'Always happy seeing your name shine cheerfully across my screen.',
+    'One bright hi brings instant warmth anytime.'
   ],
   [
     'sd-flaming-hot-cheetos', 6, 'sd-diary', 'Flaming Hot Cheetos',
-    'Flaming Hot Cheetos stays honest, playful, and completely unfiltered, zero pretending you have every adult emotion sorted out cleanly.',
-    'If today just felt annoying or random and you want to vent without sounding philosophical, go right ahead. Sweet, simple honesty always works.',
-    'You do not have to overcomplicate how you feel right now.',
-    'Even bedroom-pop honesty like Flaming Hot Cheetos proves real closeness leaves room for silly moods right alongside serious ones.',
-    'Tell me plainly what made you smile or sigh today, small stuff included.',
-    'Sweet, simple honesty goes a long way.'
+    'Flaming Hot Cheetos stays wonderfully goofy, candid, and bedroom-cozy, celebrating unedited feelings snacks and honest laughs.',
+    'Feel free anytime to vent randomly, grab your favorite crunchy snacks, and keep life pleasantly lighthearted tonight.',
+    'Sweet, silly honesty refreshes tired afternoons fast.',
+    'Even playful classics like Flaming Hot Cheetos prove joyful warmth lives happily right next to everyday messiness.',
+    'Tell me whichever random snack or silly meme made your day better.',
+    'Lighthearted honesty always keeps spirits high.'
   ],
   [
     'sd-bomd', 6, 'sd-diary', 'B.O.M.D. (feat. Danny L Harle)',
-    'B.O.M.D. bursts open bright and playful like sunny color interrupting an overcast week out of nowhere. Good moods are allowed to visit even during busy months.',
-    'Let yourself smile freely at small good things today without waiting for the next stress to ruin it.',
-    'Lighter days are allowed to interrupt heavy weeks.',
-    'Listening to B.O.M.D. reminds you joy does not ask permission from your to-do list first. Enjoy light moments warmly whenever they land.',
-    'Hope something little brightens your evening tonight, you deserve it.',
-    'Let yourself smile at small good moments without guilt.'
+    'B.O.M.D. bursts out shimmering with upbeat synth joy like unexpected glitter breaking playfully across a routine week.',
+    'Go ahead and smile widely over every small treat or funny moment today without holding cheerful feelings back.',
+    'Playful sparkles are always welcome right inside ordinary weeks.',
+    'Every lively beat in B.O.M.D. practically invites spontaneous dancing around your room for two minutes just to shake off stress.',
+    'Wishing bright unexpected laughs pop cleanly into your night.',
+    'Grab small cheerful moments happily whenever they sparkle.'
   ],
   [
     'sd-4ever', 6, 'sd-diary', '4EVER',
-    '4EVER pairs upbeat brightness with earnest loyalty, staying true through ordinary moods rather than fading the second schedules get messy.',
-    'Tired weeks do not erase serious intentions. I meant what I said when I stayed, and that has not changed one bit.',
-    'Sincere intentions do not fade just because a day gets tiring.',
-    'What feels grounding inside 4EVER is choosing honesty long past day one. Even on quiet Tuesdays, you still mean everything I said.',
-    'Stay steady tonight, I am still firmly in your corner.',
-    'I am still serious about staying in your corner.'
+    '4EVER pairs bouncy indie brightness with sincere affection that stays cheerful through sleepy moods and busy weeks alike.',
+    'Exhausting schedules can never flatten warm appreciation for your bright heart. Counting on your smile stays joyful everyday.',
+    'Sunny affection stays strong across busy schedules too.',
+    'Listening to 4EVER leaves lingering grin warmth knowing good company stays genuine past day one.',
+    'Keep smiling nicely tonight; somebody right here always roots loudly for you.',
+    'Warm cheer stays firmly in your corner always.'
   ],
   [
     'sd-pretty-girl', 6, 'sd-diary', 'Pretty Girl',
-    'Pretty Girl stays honest in bedroom static, calling out anyone who wants a polished act instead of caring for the real tired person underneath.',
-    'You never have to dress up your personality or hide bad moods to be cared for properly by me. Real affection sees you on drained evenings too.',
-    'You never need to change who you are to be cared for.',
-    'The warmth inside Pretty Girl starts when you quit shrinking into somebody else\'s expectations. Stay completely yourself here, sleepy or bright.',
-    'Real care shows up for all of you, never just the easy highlights.',
-    'Real affection sees you on tired days too.'
+    'Pretty Girl glows warmly in lo-fi bedroom comfort, smiling away fake perfection so real cozy you can relax completely.',
+    'Sleepy eyes, messy hair, tired yawns, you never need fancy polish to feel completely appreciated and cared for here.',
+    'Real affection cheers warmly for genuine cozy you every day.',
+    'Every gentle loop inside Pretty Girl celebrates letting comfortable authenticity take front seat.',
+    'Show up completely relaxed and real anytime, because you are lovely either way.',
+    'Warm care loves every candid, cozy side of you.'
   ],
   [
     'sd-how-demo', 6, 'sd-diary', 'How (demo)',
-    'How (demo) leaves tape hiss and quiet guitar rough around the edges on purpose, gentle proof that unfinished drafts are still worth listening to.',
-    'Even if your life or feelings right now feel halfway finished and unpolished, stop apologizing for still being mid-chapter.',
-    'Unfinished days and unpolished feelings are still completely valid.',
-    'Just like How (demo), real tenderness does not wait until every room is spotless before welcoming you inside. Be soft with yourself while things are still in progress.',
-    'Go get real rest tonight, we have plenty of tomorrows ahead.',
-    'Be gentle with yourself while things are still in progress.'
+    'How (demo) leaves soft acoustic warmth gently unpolished on purpose, sweet proof half-finished days still sound comforting and lovely.',
+    'Even if tonight feels mid-way through messy tasks and sleepy yawns, drop perfection expectations and smile kindly at yourself.',
+    'Unfinished days and gentle vibes are still completely worthy of rest.',
+    'Just like How (demo), heartfelt warmth loves relaxed imperfect moments long before everything looks tidy.',
+    'Go soak up sweet peaceful rest tonight; tomorrow arrives warmly.',
+    'Treat yourself tenderly while every good chapter unfolds.'
   ],
 ];
 
@@ -1894,6 +1914,7 @@ const dom = {
   holidayBadgeText: document.getElementById('holidayBadgeText'),
   holidayHeadline: document.getElementById('holidayHeadline'),
   holidaySubtext: document.getElementById('holidaySubtext'),
+  holidayContinueBtn: document.getElementById('holidayContinueBtn'),
   sortingOverlay: document.getElementById('sortingOverlay'),
   sortingCloseX: document.getElementById('sortingCloseX'),
   sortingTitle: document.getElementById('sortingTitle'),
@@ -2082,7 +2103,7 @@ const AUDIO_FILES = {
 
 const AUDIO_GAIN_CONFIG = {
   'slow-dance': {
-    butterfly: 1.0,
+    butterfly: 1.32,
   },
 };
 
@@ -2640,7 +2661,7 @@ const audioEngine = (() => {
     }
   }
 
-  function playSfxClip(path, { gain = SFX_BASE_GAIN, maxDuration = null, delaySec = 0, playbackRate = 1, onFallback = null } = {}) {
+  function playSfxClip(path, { gain = SFX_BASE_GAIN, maxDuration = null, delaySec = 0, playbackRate = 1, fadeIn = null, fadeOut = null, onFallback = null } = {}) {
     if (isMuted) return;
     if (!path) {
       if (typeof onFallback === 'function') onFallback();
@@ -2659,8 +2680,12 @@ const audioEngine = (() => {
           const avail = Math.max(0.12, (cached.buffer.duration - offset) / playbackRate);
           const playDur = maxDuration ? Math.min(maxDuration, avail) : avail;
 
-          const fadeInSec = Math.min(0.05, Math.max(0.018, playDur * 0.14));
-          const fadeOutSec = Math.min(0.22, Math.max(0.08, playDur * 0.28));
+          const fadeInSec = (fadeIn !== null && Number.isFinite(fadeIn))
+            ? Math.min(playDur * 0.35, Math.max(0.01, fadeIn))
+            : Math.min(0.05, Math.max(0.018, playDur * 0.14));
+          const fadeOutSec = (fadeOut !== null && Number.isFinite(fadeOut))
+            ? Math.min(playDur * 0.45, Math.max(0.03, fadeOut))
+            : Math.min(0.22, Math.max(0.08, playDur * 0.28));
           const fadeStart = Math.max(startAt + fadeInSec + 0.005, startAt + playDur - fadeOutSec);
           const endAt = Math.max(fadeStart + 0.03, startAt + playDur);
 
@@ -2733,7 +2758,9 @@ const audioEngine = (() => {
               if (typeof onFallback === 'function') onFallback();
             });
           }
-          // Smooth HTMLAudio fade-in (0 -> targetVol over ~45ms) and fade-out over final ~160ms
+          // Smooth HTMLAudio fade-in and fade-out ramps
+          const fadeInMs = (fadeIn !== null && Number.isFinite(fadeIn)) ? Math.max(15, fadeIn * 1000) : 45;
+          const fadeOutMs = (fadeOut !== null && Number.isFinite(fadeOut)) ? Math.max(40, fadeOut * 1000) : 160;
           const startedMs = performance.now();
           el._fadeTimer = setInterval(() => {
             if (el.paused || el.ended) {
@@ -2744,11 +2771,11 @@ const audioEngine = (() => {
             const elapsed = performance.now() - startedMs;
             const naturalDurMs = (Number.isFinite(el.duration) && el.duration > 0) ? (el.duration * 1000) / playbackRate : 0;
             const activeDurMs = maxDuration ? (naturalDurMs ? Math.min(maxDuration * 1000, naturalDurMs) : maxDuration * 1000) : naturalDurMs;
-            if (elapsed < 45) {
-              el.volume = Math.max(0.01, targetVol * (elapsed / 45));
-            } else if (activeDurMs > 220 && elapsed >= activeDurMs - 160) {
+            if (elapsed < fadeInMs) {
+              el.volume = Math.max(0.01, targetVol * (elapsed / fadeInMs));
+            } else if (activeDurMs > (fadeInMs + fadeOutMs + 20) && elapsed >= activeDurMs - fadeOutMs) {
               const rem = Math.max(0, activeDurMs - elapsed);
-              el.volume = Math.max(0.005, targetVol * (rem / 160));
+              el.volume = Math.max(0.005, targetVol * (rem / fadeOutMs));
               if (rem <= 0) {
                 clearInterval(el._fadeTimer);
                 el._fadeTimer = null;
@@ -2972,14 +2999,17 @@ const audioEngine = (() => {
     }
   }
 
-  function playButterflyFlap({ gain = AUDIO_GAIN_CONFIG['slow-dance'].butterfly, maxDuration = 3.2 } = {}) {
+  function playButterflyFlap({ gain = AUDIO_GAIN_CONFIG['slow-dance'].butterfly, maxDuration = 3.2, fadeIn = 0.03, fadeOut = 0.16, delaySec = 0 } = {}) {
     unlock();
     const files = AUDIO_FILES['slow-dance'];
     if (files && files.butterfly) {
       playSfxClip(files.butterfly, {
         gain,
         maxDuration,
-        onFallback: () => playFilteredNoise({ duration: 0.45, gain: 0.14, freq: 900, freqEnd: 1600 }),
+        fadeIn,
+        fadeOut,
+        delaySec,
+        onFallback: () => playFilteredNoise({ duration: 0.45, gain: 0.16, freq: 900, freqEnd: 1600 }),
       });
     }
   }
@@ -5281,22 +5311,109 @@ audioEngine.init();
 
 const initialAuthReadyPromise = Promise.race([initSupabaseAuth(), wait(2200)]);
 
+let hasShownHolidaySplashThisVisit = false;
+
+function waitForHolidayStepDismiss(holdMs, interactive = false) {
+  return new Promise((resolve) => {
+    let settled = false;
+    let tid = null;
+    const cleanup = () => {
+      if (tid !== null) { clearTimeout(tid); tid = null; }
+      if (dom.holidayContinueBtn) dom.holidayContinueBtn.removeEventListener('click', onContinue);
+      dom.holidaySplashOverlay.removeEventListener('click', onOverlayClick);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+    const done = () => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      resolve();
+    };
+    const onContinue = (e) => {
+      if (e) e.stopPropagation();
+      done();
+    };
+    const onOverlayClick = () => {
+      if (interactive) done();
+    };
+    const onKeyDown = (e) => {
+      if (!interactive) return;
+      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        done();
+      }
+    };
+    if (interactive) {
+      if (dom.holidayContinueBtn) dom.holidayContinueBtn.addEventListener('click', onContinue);
+      dom.holidaySplashOverlay.addEventListener('click', onOverlayClick);
+      document.addEventListener('keydown', onKeyDown);
+    }
+    if (holdMs > 0) tid = setTimeout(done, holdMs);
+  });
+}
+
+async function runHolidaySplashCard({ badge, headline, subtext, holdMs, buttonText = '', interactive = false }) {
+  dom.holidayBadgeText.textContent = badge;
+  dom.holidayHeadline.textContent = headline;
+  dom.holidaySubtext.textContent = subtext;
+  if (dom.holidayContinueBtn) {
+    dom.holidayContinueBtn.textContent = buttonText || 'Continue';
+    dom.holidayContinueBtn.hidden = !interactive;
+  }
+  dom.holidaySplashOverlay.classList.toggle('is-interactive', interactive);
+  dom.holidaySplashOverlay.classList.remove('is-fading-out', 'is-visible');
+  dom.holidaySplashOverlay.setAttribute('aria-hidden', interactive ? 'false' : 'true');
+  dom.holidaySplashOverlay.hidden = false;
+  void dom.holidaySplashOverlay.offsetWidth;
+  dom.holidaySplashOverlay.classList.add('is-visible');
+  if (interactive && dom.holidayContinueBtn && !dom.holidayContinueBtn.hidden) {
+    requestAnimationFrame(() => dom.holidayContinueBtn.focus({ preventScroll: true }));
+  }
+
+  await waitForHolidayStepDismiss(holdMs, interactive);
+
+  dom.holidaySplashOverlay.classList.remove('is-visible', 'is-interactive');
+  dom.holidaySplashOverlay.classList.add('is-fading-out');
+  await wait(prefersReducedMotion() ? 200 : CUTSCENE_TIMINGS.holidayFadeOutMs);
+  dom.holidaySplashOverlay.hidden = true;
+  dom.holidaySplashOverlay.setAttribute('aria-hidden', 'true');
+  dom.holidaySplashOverlay.classList.remove('is-fading-out');
+  if (dom.holidayContinueBtn) dom.holidayContinueBtn.hidden = true;
+}
+
 (async function runStartupSequence() {
   await initialAuthReadyPromise;
   maybeSendVisitNoticeOnOpen();
   const ctx = getPHTContext();
-  if (ctx.holiday) {
-    dom.holidayBadgeText.textContent = `${ctx.holiday.category} • ${ctx.weekday} (PHT)`;
-    dom.holidayHeadline.textContent = ctx.holiday.headline;
-    dom.holidaySubtext.textContent = ctx.holiday.subtext;
-    dom.holidaySplashOverlay.hidden = false;
-    void dom.holidaySplashOverlay.offsetWidth;
-    dom.holidaySplashOverlay.classList.add('is-visible');
-    await wait(CUTSCENE_TIMINGS.holidayHoldMs);
-    dom.holidaySplashOverlay.classList.remove('is-visible');
-    dom.holidaySplashOverlay.classList.add('is-fading-out');
-    await wait(CUTSCENE_TIMINGS.holidayFadeOutMs);
-    dom.holidaySplashOverlay.hidden = true;
+  if (ctx.holiday && !hasShownHolidaySplashThisVisit) {
+    hasShownHolidaySplashThisVisit = true;
+    if (ctx.holiday.isBirthday && ctx.holiday.followUp) {
+      await runHolidaySplashCard({
+        badge: `${ctx.holiday.category} • ${ctx.weekday} (PHT)`,
+        headline: ctx.holiday.headline,
+        subtext: ctx.holiday.subtext,
+        holdMs: 2200,
+        buttonText: 'Next ✨',
+        interactive: true,
+      });
+      await wait(CUTSCENE_TIMINGS.postHolidayPauseMs);
+      await runHolidaySplashCard({
+        badge: ctx.holiday.followUp.badge,
+        headline: ctx.holiday.followUp.headline,
+        subtext: ctx.holiday.followUp.subtext,
+        holdMs: 7500,
+        buttonText: 'Open Envelopes ✨',
+        interactive: true,
+      });
+    } else {
+      await runHolidaySplashCard({
+        badge: `${ctx.holiday.category} • ${ctx.weekday} (PHT)`,
+        headline: ctx.holiday.headline,
+        subtext: ctx.holiday.subtext,
+        holdMs: CUTSCENE_TIMINGS.holidayHoldMs,
+        interactive: false,
+      });
+    }
   }
   if (getActiveDesignTheme().hasHouses && (!currentSupabaseSession || !state.houseChosen)) {
     openSortingHatOverlay({ allowClose: false });
