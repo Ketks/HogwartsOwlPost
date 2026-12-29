@@ -2849,6 +2849,27 @@ button:focus-visible {
   border-color: rgba(130, 96, 48, 0.55);
 }
 
+.auth-actions-row .mini-ghost-btn {
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  color: var(--parchment-ink);
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(130, 96, 48, 0.55);
+}
+
+.auth-actions-row .mini-ghost-btn:hover:not(:disabled) {
+  border-color: var(--house-solid);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.auth-actions-row .mini-ghost-btn:disabled,
+.auth-actions-row .close-letter-btn:disabled,
+.auth-actions-row .completion-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
 .auth-sync-card .share-feedback {
   color: var(--parchment-subtle);
 }

@@ -670,6 +670,7 @@ const dom = {
   authPasswordInput: document.getElementById('authPasswordInput'),
   authSignInPasswordBtn: document.getElementById('authSignInPasswordBtn'),
   authSignUpPasswordBtn: document.getElementById('authSignUpPasswordBtn'),
+  authResetPasswordBtn: document.getElementById('authResetPasswordBtn'),
   supabaseSetupBox: document.getElementById('supabaseSetupBox'),
   supabaseUrlInput: document.getElementById('supabaseUrlInput'),
   supabaseAnonKeyInput: document.getElementById('supabaseAnonKeyInput'),
@@ -2063,20 +2064,125 @@ dom.saveSupabaseConfigBtn.addEventListener('click', async () => {
   dom.syncFeedback.textContent = 'Supabase connected.';
 });
 
+let emailCooldownTimer = null;
+let emailCooldownRemaining = 0;
+
+function getDefaultButtonLabel(btn, fallback) {
+  if (!btn) return fallback;
+  if (!btn.dataset.defaultLabel) btn.dataset.defaultLabel = (btn.textContent || fallback).trim();
+  return btn.dataset.defaultLabel;
+}
+
+function renderEmailCooldownButtons() {
+  const buttons = [
+    [dom.authSendOtpBtn, 'Send Magic Link / Code'],
+    [dom.authResetPasswordBtn, 'Forgot / Set Password'],
+  ];
+  for (const [btn, fallback] of buttons) {
+    if (!btn) continue;
+    const base = getDefaultButtonLabel(btn, fallback);
+    if (emailCooldownRemaining > 0) {
+      btn.disabled = true;
+      btn.textContent = `${base} (${emailCooldownRemaining}s)`;
+    } else {
+      btn.disabled = false;
+      btn.textContent = base;
+    }
+  }
+}
+
+function startEmailCooldown(seconds = 60) {
+  clearInterval(emailCooldownTimer);
+  emailCooldownTimer = null;
+  emailCooldownRemaining = Math.max(0, Math.floor(seconds));
+  renderEmailCooldownButtons();
+  if (emailCooldownRemaining <= 0) return;
+
+  emailCooldownTimer = setInterval(() => {
+    emailCooldownRemaining -= 1;
+    if (emailCooldownRemaining <= 0) {
+      clearInterval(emailCooldownTimer);
+      emailCooldownTimer = null;
+      emailCooldownRemaining = 0;
+    }
+    renderEmailCooldownButtons();
+  }, 1000);
+}
+
+function isEmailRateLimitError(err) {
+  const msg = (err && typeof err.message === 'string' ? err.message : '').toLowerCase();
+  const code = (err && typeof err.code === 'string' ? err.code : '').toLowerCase();
+  const status = err && typeof err.status === 'number' ? err.status : 0;
+  return (
+    status === 429 ||
+    code === 'over_email_send_rate_limit' ||
+    code === 'over_request_rate_limit' ||
+    msg.includes('rate limit') ||
+    msg.includes('too many requests') ||
+    msg.includes('for security purposes')
+  );
+}
+
+function extractCooldownSeconds(err, fallback = 60) {
+  const msg = err && typeof err.message === 'string' ? err.message : '';
+  const match = msg.match(/after\s+(\d+)\s*seconds?/i);
+  if (match) {
+    const parsed = parseInt(match[1], 10);
+    if (Number.isFinite(parsed) && parsed > 0) return parsed;
+  }
+  return fallback;
+}
+
+function formatAuthError(err, context = 'signin') {
+  const rawMsg = (err && typeof err.message === 'string' ? err.message : '').trim();
+  const code = (err && typeof err.code === 'string' ? err.code : '').toLowerCase();
+  const lower = rawMsg.toLowerCase();
+
+  if (lower.includes('invalid login credentials') || code === 'invalid_credentials') {
+    return 'Invalid email or password. If you previously signed in with Magic Link / OTP, your account may not have a password yet — click "Forgot / Set Password" to set one.';
+  }
+
+  if (isEmailRateLimitError(err)) {
+    return 'Email rate limit or cooldown reached. Wait a moment, check your Spam/Promotions folder for an earlier email, or manage/reset the user in Supabase Dashboard -> Authentication -> Users.';
+  }
+
+  if (lower.includes('email not confirmed') || code === 'email_not_confirmed') {
+    return 'Your email address is not confirmed yet. Check your inbox (and Spam/Promotions) for the confirmation link, or sign in using Magic Link / OTP.';
+  }
+
+  if (rawMsg) return rawMsg;
+  if (context === 'otp') return 'Could not send magic link.';
+  if (context === 'verify') return 'Invalid code.';
+  if (context === 'signup') return 'Sign-up failed.';
+  if (context === 'reset') return 'Could not send password reset email.';
+  return 'Sign-in failed.';
+}
+
 dom.authOtpForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const client = getSupabaseClient();
   if (!client) { dom.supabaseSetupBox.hidden = false; return; }
   const email = dom.authOtpEmailInput.value.trim();
+  if (!email) { dom.syncFeedback.textContent = 'Enter your email address first.'; return; }
+  if (emailCooldownRemaining > 0) {
+    dom.syncFeedback.textContent = `Please wait ${emailCooldownRemaining}s before requesting another email.`;
+    return;
+  }
   dom.authSendOtpBtn.disabled = true;
   try {
     const { error } = await client.auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.origin + window.location.pathname } });
     if (error) throw error;
     dom.authOtpCodeWrap.hidden = false;
-    dom.syncFeedback.textContent = `Check ${email} for your magic link or 6-digit code.`;
+    startEmailCooldown(60);
+    dom.syncFeedback.textContent = `Check ${email} for your magic link or 6-digit code (and Spam/Promotions if you do not see it).`;
   } catch (err) {
-    dom.syncFeedback.textContent = err.message || 'Could not send magic link.';
-  } finally { dom.authSendOtpBtn.disabled = false; }
+    if (isEmailRateLimitError(err) && emailCooldownRemaining <= 0) {
+      startEmailCooldown(extractCooldownSeconds(err, 60));
+    }
+    dom.syncFeedback.textContent = formatAuthError(err, 'otp');
+  } finally {
+    if (emailCooldownRemaining <= 0) dom.authSendOtpBtn.disabled = false;
+  }
 });
 
 dom.authVerifyOtpBtn.addEventListener('click', async () => {
@@ -2090,7 +2196,7 @@ dom.authVerifyOtpBtn.addEventListener('click', async () => {
     if (error) throw error;
     if (data && data.session) { await applySupabaseSession(data.session); dom.syncFeedback.textContent = `Signed in as ${email}!`; }
   } catch (err) {
-    dom.syncFeedback.textContent = err.message || 'Invalid code.';
+    dom.syncFeedback.textContent = formatAuthError(err, 'verify');
   } finally { dom.authVerifyOtpBtn.disabled = false; }
 });
 
@@ -2107,7 +2213,7 @@ dom.authPasswordForm.addEventListener('submit', async (e) => {
     await applySupabaseSession(data.session);
     dom.syncFeedback.textContent = `Signed in as ${email}!`;
   } catch (err) {
-    dom.syncFeedback.textContent = err.message || 'Sign-in failed.';
+    dom.syncFeedback.textContent = formatAuthError(err, 'signin');
   } finally { dom.authSignInPasswordBtn.disabled = false; }
 });
 
@@ -2116,16 +2222,60 @@ dom.authSignUpPasswordBtn.addEventListener('click', async () => {
   if (!client) { dom.supabaseSetupBox.hidden = false; return; }
   const email = dom.authEmailInput.value.trim();
   const password = dom.authPasswordInput.value;
+  if (!email) { dom.syncFeedback.textContent = 'Enter your email address first.'; dom.authEmailInput.focus(); return; }
   if (password.length < 6) { dom.syncFeedback.textContent = 'Password must be at least 6 characters.'; return; }
   dom.authSignUpPasswordBtn.disabled = true;
   try {
     const { data, error } = await client.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin + window.location.pathname } });
     if (error) throw error;
-    if (data && data.session) await applySupabaseSession(data.session);
-    dom.syncFeedback.textContent = `Account ready for ${email}.`;
+    if (data && data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+      dom.syncFeedback.textContent = `An account for ${email} already exists. Sign in, use Magic Link / OTP, or click "Forgot / Set Password".`;
+      return;
+    }
+    if (data && data.session) {
+      await applySupabaseSession(data.session);
+      dom.syncFeedback.textContent = `Account ready for ${email}.`;
+    } else {
+      startEmailCooldown(60);
+      dom.syncFeedback.textContent = `Account created! Check ${email} (including Spam/Promotions) for your confirmation link.`;
+    }
   } catch (err) {
-    dom.syncFeedback.textContent = err.message || 'Sign-up failed.';
+    if (isEmailRateLimitError(err) && emailCooldownRemaining <= 0) {
+      startEmailCooldown(extractCooldownSeconds(err, 60));
+    }
+    dom.syncFeedback.textContent = formatAuthError(err, 'signup');
   } finally { dom.authSignUpPasswordBtn.disabled = false; }
+});
+
+dom.authResetPasswordBtn.addEventListener('click', async () => {
+  const client = getSupabaseClient();
+  if (!client) { dom.supabaseSetupBox.hidden = false; return; }
+  const email = (dom.authEmailInput.value || dom.authOtpEmailInput.value || '').trim();
+  if (!email) {
+    dom.syncFeedback.textContent = 'Enter your email address first to receive a password setup/reset link.';
+    dom.authEmailInput.focus();
+    return;
+  }
+  if (emailCooldownRemaining > 0) {
+    dom.syncFeedback.textContent = `Please wait ${emailCooldownRemaining}s before requesting another email.`;
+    return;
+  }
+  dom.authResetPasswordBtn.disabled = true;
+  try {
+    const { error } = await client.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin + window.location.pathname,
+    });
+    if (error) throw error;
+    startEmailCooldown(60);
+    dom.syncFeedback.textContent = `Password setup/reset link sent to ${email}. Check your inbox (and Spam/Promotions).`;
+  } catch (err) {
+    if (isEmailRateLimitError(err) && emailCooldownRemaining <= 0) {
+      startEmailCooldown(extractCooldownSeconds(err, 60));
+    }
+    dom.syncFeedback.textContent = formatAuthError(err, 'reset');
+  } finally {
+    if (emailCooldownRemaining <= 0) dom.authResetPasswordBtn.disabled = false;
+  }
 });
 
 dom.supabaseSyncNowBtn.addEventListener('click', () => syncWithSupabase('smart', false));
