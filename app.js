@@ -637,6 +637,8 @@ const dom = {
   backToDiceBtn: document.getElementById('backToDiceBtn'),
   activeBoardTitle: document.getElementById('activeBoardTitle'),
   renameBoardBtn: document.getElementById('renameBoardBtn'),
+  clearBoardBtn: document.getElementById('clearBoardBtn'),
+  removeBoardBtn: document.getElementById('removeBoardBtn'),
   boardCapacityText: document.getElementById('boardCapacityText'),
   typeNoteBtn: document.getElementById('typeNoteBtn'),
   boardTabs: document.getElementById('boardTabs'),
@@ -1328,6 +1330,13 @@ dom.completionEndlessBtn.addEventListener('click', () => {
   saveState(); syncModeUI(); updateMetaUI(); renderEndlessList(); closeCompletionModal();
 });
 
+function getTimeMatchedBannerText(period) {
+  if (period === 'morning') return 'For quiet mornings & heavy hearts';
+  if (period === 'afternoon') return 'For quiet afternoons & heavy hearts';
+  if (period === 'late_night') return 'For quiet nights & heavy hearts';
+  return 'For quiet evenings & heavy hearts';
+}
+
 function syncModeUI() {
   const isEndless = state.mode === 'endless' && state.endlessUnlocked;
   const onBoard = !dom.bulletinView.hidden;
@@ -1340,7 +1349,8 @@ function syncModeUI() {
     dom.modeBannerText.textContent = 'Endless Mode • Every note kept for you';
   } else {
     dom.endlessPanel.hidden = true;
-    dom.modeBannerText.textContent = `For quiet evenings & heavy hearts • Batch ${state.batchNumber + 1}`;
+    const baseText = getTimeMatchedBannerText(getPHTContext().period);
+    dom.modeBannerText.textContent = state.batchNumber > 0 ? `${baseText} • Batch ${state.batchNumber + 1}` : baseText;
   }
 }
 
@@ -1458,6 +1468,12 @@ function renderBulletinBoard() {
   dom.bulletinSurface.setAttribute('data-board-style', board.style || 'cork');
   dom.boardFullBanner.hidden = !isFull;
   dom.typeNoteBtn.disabled = isFull;
+  if (dom.clearBoardBtn) dom.clearBoardBtn.disabled = count === 0;
+  if (dom.removeBoardBtn) {
+    dom.removeBoardBtn.title = boardState.boards.length <= 1
+      ? 'Only one board left — clicking this clears its letters instead'
+      : 'Delete this board and all its letters';
+  }
 
   dom.boardStylePicker.querySelectorAll('[data-board-style]').forEach((dot) => {
     dot.classList.toggle('is-active', dot.dataset.boardStyle === (board.style || 'cork'));
@@ -1525,6 +1541,44 @@ dom.renameBoardBtn.addEventListener('click', () => {
   const board = getActiveBoard();
   const nextName = window.prompt('Rename this bulletin board:', board.name);
   if (nextName && nextName.trim()) { board.name = nextName.trim().slice(0, 32); saveBoardState(); renderBulletinBoard(); }
+});
+
+dom.clearBoardBtn.addEventListener('click', () => {
+  const board = getActiveBoard();
+  if (!board.notes.length) return;
+  if (!window.confirm(`Remove all ${board.notes.length} letter(s) from "${board.name}"?`)) return;
+  board.notes = [];
+  if (!dom.boardNoteModal.hidden) closeBoardNoteModal();
+  saveBoardState();
+  renderBulletinBoard();
+  dom.shareFeedback.textContent = `Cleared all letters from "${board.name}".`;
+});
+
+dom.removeBoardBtn.addEventListener('click', () => {
+  const board = getActiveBoard();
+  if (boardState.boards.length <= 1) {
+    if (!board.notes.length) {
+      dom.shareFeedback.textContent = 'Only one board exists and it is already empty.';
+      return;
+    }
+    if (!window.confirm(`"${board.name}" is your only board. Clear all ${board.notes.length} letter(s) instead?`)) return;
+    board.notes = [];
+    if (!dom.boardNoteModal.hidden) closeBoardNoteModal();
+    saveBoardState();
+    renderBulletinBoard();
+    dom.shareFeedback.textContent = `Cleared all letters from "${board.name}".`;
+    return;
+  }
+
+  if (!window.confirm(`Delete "${board.name}" and all ${board.notes.length} pinned letter(s)?`)) return;
+  const idx = boardState.boards.findIndex((b) => b.id === board.id);
+  boardState.boards = boardState.boards.filter((b) => b.id !== board.id);
+  const nextBoard = boardState.boards[Math.max(0, idx - 1)] || boardState.boards[0];
+  boardState.activeBoardId = nextBoard.id;
+  if (!dom.boardNoteModal.hidden) closeBoardNoteModal();
+  saveBoardState();
+  renderBulletinBoard();
+  dom.shareFeedback.textContent = `Removed board "${board.name}".`;
 });
 
 dom.boardStylePicker.addEventListener('click', (e) => {
@@ -1971,12 +2025,15 @@ function scheduleCloudAutoPush() {
   syncDebounceTimer = setTimeout(() => { syncWithSupabase('push', true); }, 500);
 }
 
-// Flush pending saves when tab hides or closes
+// Flush pending saves when tab hides or closes, and refresh time banner on return
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden' && accountState.signedIn && currentSupabaseSession && accountState.pendingSync) {
     syncWithSupabase('push', true);
+  } else if (document.visibilityState === 'visible') {
+    syncModeUI();
   }
 });
+setInterval(syncModeUI, 60000);
 window.addEventListener('beforeunload', () => {
   saveState(true);
   saveBoardState(true);

@@ -1980,9 +1980,28 @@ button:focus-visible {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  transition: border-color 0.25s ease, transform 0.2s ease;
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.2s ease, opacity 0.2s ease;
 }
-.mini-ghost-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+.mini-ghost-btn:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
+.mini-ghost-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+[data-theme="dark"] .mini-danger-btn {
+  color: #e99a9e;
+  border-color: rgba(214, 96, 102, 0.38);
+}
+[data-theme="dark"] .mini-danger-btn:hover:not(:disabled) {
+  border-color: rgba(233, 134, 140, 0.72);
+  background: rgba(158, 36, 44, 0.22);
+}
+
+[data-theme="light"] .mini-danger-btn {
+  color: #8e1922;
+  border-color: rgba(142, 25, 34, 0.34);
+}
+[data-theme="light"] .mini-danger-btn:hover:not(:disabled) {
+  border-color: rgba(142, 25, 34, 0.68);
+  background: rgba(142, 25, 34, 0.09);
+}
 
 .bulletin-top-actions {
   display: flex;
